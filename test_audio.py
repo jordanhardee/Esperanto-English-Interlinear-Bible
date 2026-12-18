@@ -20,3 +20,15 @@ with tempfile.TemporaryDirectory() as tmp:
     write_json(output,{'version':1,'tracks':tracks})
     assert json.loads(output.read_text())['tracks']==tracks
 print('PASS audio mapping, coverage, invalid bounds, duplicates, nested paths')
+
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)
+    for n in PROVISIONAL:
+        (root/n).write_bytes(b'fixture')
+    (root/'01-genezo-50-22-27.mp3').write_bytes(b'fixture')
+    tracks, report=scan(root,books,groups)
+    assert len(tracks)==3 and all(t['provisional'] for t in tracks)
+    assert report['verses_covered']==27 and report['provisional_verse_occurrences']==27
+    assert len(report['rejected'])==1 and len(report['provisional'])==3
+    assert report['missing']['RUT 1']==list(range(1,16))
+print('PASS three exact provisional mappings, unrelated out-of-bounds file still rejected')

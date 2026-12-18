@@ -150,8 +150,29 @@ function say(text,v,continuous){
  u.onerror=()=>{if(token===serial)msg.textContent='Unable to play this voice.'}
  speech.speak(u)
 }
-async function playAt(v){
- halt();let n=+v.ref.split(':')[1],t=[...tracks.values()].filter(t=>t.k===key&&t.start<=n&&t.end>=n).sort((a,b)=>b.start-a.start)[0]
+// Choose the sequence that covers the longest uninterrupted stretch, then
+// minimizes repeated/extraneous verses and prefers non-provisional recordings.
+// No audio timestamps are inferred; overlapping clips play in full.
+function audioPlan(clips,n,limit){
+ const memo=new Map()
+ function best(v){
+  if(v>limit)return {end:limit,extra:0,uncertain:0,items:[]}
+  if(memo.has(v))return memo.get(v)
+  let result={end:v-1,extra:0,uncertain:0,items:[]}
+  for(const t of clips){
+   if(t.start>v||t.end<v)continue
+   const tail=best(t.end+1)
+   const candidate={end:Math.min(limit,Math.max(t.end,tail.end)),extra:v-t.start+Math.max(0,t.end-limit)+tail.extra,uncertain:Number(!!t.provisional)+tail.uncertain,items:[t,...tail.items]}
+   if(candidate.end>result.end || candidate.end===result.end&&(candidate.extra<result.extra||candidate.extra===result.extra&&(candidate.uncertain<result.uncertain||candidate.uncertain===result.uncertain&&candidate.items.length<result.items.length)))result=candidate
+  }
+  memo.set(v,result);return result
+ }
+ return best(n).items
+}
+const chapterTracks=()=>[...tracks.values()].filter(t=>t.k===key)
+function trackAt(n,limit){return audioPlan(chapterTracks(),n,Math.min(limit,groups.get(key).length))[0]}
+async function playAt(v,continuing=false){
+ halt();let n=+v.ref.split(':')[1],t=trackAt(n,playLimit)
  if(!t){if(hostedLoading){$('feedback').textContent='Loading recording index. Please try again in a moment.';return}if(tracks.size){$('feedback').textContent='No recording available for this passage.';return}$('importer').open=true;say(v.text,v,true);return}
  let token=serial
  try{
@@ -160,11 +181,16 @@ async function playAt(v){
   active=t;audio.src=src;audio.playbackRate=+$('speed').value
   $('listen').textContent='Audio'
   audio.onerror=()=>{if(token===serial){clearLight();$('feedback').textContent='Recording unavailable. Check your connection and try again.';$('listen').textContent='Listen'}}
-  highlight(t.start,t.end);$('feedback').textContent=(t.start<n||t.end>playLimit)?'Playing the complete recorded clip; it includes verses outside your selection.':'Recorded Esperanto audio'
+  highlight(t.start,t.end)
+  const messages=[]
+  if(t.provisional)messages.push('Approximate filename mapping · recording not yet verified.')
+  if(continuing&&t.start<n)messages.push('Recording ranges overlap; some verses may repeat.')
+  else if(t.start<n||t.end>playLimit)messages.push('Playing the complete recorded clip; it includes verses outside your selection.')
+  $('feedback').textContent=messages.join(' ')||'Recorded Esperanto audio'
   audio.onended=()=>{if(token!==serial)return
    if($('repeat').checked){audio.currentTime=0;audio.play().catch(()=>{});return}
-   const next=[...tracks.values()].filter(x=>x.k===key&&x.start===t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
-   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
+   const next=t.end<playLimit&&t.end<groups.get(key).length&&trackAt(t.end+1,playLimit)
+   if(next)playAt(groups.get(key)[t.end],true);else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
   await audio.play()
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this track. Try the extracted MP3.'}
 }
@@ -194,11 +220,17 @@ if(document.querySelectorAll){
 }
 function sectionOptions(){
  const vs=groups.get(key),sel=$('sectionRange'),prior=sel.value
- const clips=[...tracks.values()].filter(t=>t.k===key).sort((a,b)=>a.start-b.start||a.end-b.end)
- let ranges=[],end=0
- for(const t of clips){if(t.start>end+1)ranges.push([end+1,t.start-1]);if(t.end>end){ranges.push([t.start,t.end]);end=t.end}}
- for(let i=end+1;i<=vs.length;i+=10)ranges.push([i,Math.min(i+9,vs.length)])
- options(sel,[['all','Entire chapter'],...ranges.map(([a,b])=>[a+'-'+b,'Verses '+a+'–'+b])])
+ const clips=chapterTracks()
+ let ranges=[],n=1
+ while(n<=vs.length){
+  const t=audioPlan(clips,n,vs.length)[0]
+  if(t){ranges.push([t.start,t.end,t.provisional?' · unverified':'']);n=t.end+1}
+  else{
+   const next=Math.min(vs.length+1,...clips.filter(t=>t.start>n).map(t=>t.start))
+   const end=Math.min(n+9,next-1);ranges.push([n,end,tracks.size?' · no audio':'']);n=end+1
+  }
+ }
+ options(sel,[['all','Entire chapter'],...ranges.map(([a,b,note])=>[a+'-'+b,'Verses '+a+'–'+b+note])])
  sel.value=[...sel.children].some(x=>x.value===prior)?prior:'all'
  applyRange()
 }
@@ -251,7 +283,7 @@ function loadHosted(items){
   else{
    const {k,start,end}=item,rows=groups.get(k)
    if(!rows||!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>rows.length)continue
-   tracks.set('hosted:'+src,{k,start,end,src:url})
+   tracks.set('hosted:'+src,{k,start,end,src:url,provisional:item.provisional===true})
   }
  }
  if(tracks.size)loadedTracks()

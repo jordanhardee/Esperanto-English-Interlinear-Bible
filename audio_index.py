@@ -8,6 +8,13 @@ import re
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+# Exact exceptions from the VPS coverage report. These are proposed mappings,
+# not a certification of the recording contents. Do not globally clamp ranges.
+PROVISIONAL = {
+    '08-rut-01-16-23.mp3': ('RUT 1', 16, 22, 'Filename ends at 23; source ends at 22.'),
+    '19-psalmaro-003-01-09.mp3': ('PSA 3', 1, 8, 'Full psalm; heading may be counted separately.'),
+    '19-psalmaro-005-01-13.mp3': ('PSA 5', 1, 12, 'Full psalm; heading may be counted separately.'),
+}
 
 def chapters(source):
     groups = defaultdict(int)
@@ -47,6 +54,7 @@ def parse(name, books, groups):
 def scan(root, books, groups):
     tracks, rejected, duplicates = [], [], []
     seen = set()
+    provisional = []
     for path in sorted(root.rglob('*')):
         if path.suffix.lower() != '.mp3' or not path.is_file():
             continue
@@ -57,6 +65,9 @@ def scan(root, books, groups):
             rejected.append(str(rel))
             continue
         parsed = parse(path.name, books, groups)
+        note = PROVISIONAL.get(path.name.lower())
+        if not parsed and note and note[0] in groups and note[2] == groups[note[0]]:
+            parsed = note[:3]
         if not parsed or path.stat().st_size == 0:
             rejected.append(str(rel))
             continue
@@ -65,7 +76,11 @@ def scan(root, books, groups):
             duplicates.append(str(rel))
             continue
         seen.add(parsed)
-        tracks.append(dict(k=k, start=start, end=end, src='audio/'+rel.as_posix()))
+        track = dict(k=k, start=start, end=end, src='audio/'+rel.as_posix())
+        if note:
+            track['provisional'] = True
+            provisional.append(dict(path=str(rel), k=k, start=start, end=end, reason=note[3]))
+        tracks.append(track)
     tracks.sort(key=lambda t: (books.index(t['k'].split()[0]), int(t['k'].split()[1]), t['start'], t['end']))
     covered = defaultdict(set)
     for t in tracks:
@@ -74,7 +89,8 @@ def scan(root, books, groups):
     overlaps = sum(t['end']-t['start']+1 for t in tracks)-sum(map(len,covered.values()))
     report = dict(tracks=len(tracks), verses_covered=sum(map(len,covered.values())),
                   verses_total=sum(groups.values()), rejected=rejected, duplicates=duplicates,
-                  overlapping_verse_occurrences=overlaps, missing=missing)
+                  overlapping_verse_occurrences=overlaps, missing=missing, provisional=provisional,
+                  provisional_verse_occurrences=sum(r["end"]-r["start"]+1 for r in provisional))
     return tracks, report
 
 def write_json(path, data):
@@ -100,13 +116,14 @@ def main():
     print(f"{report['tracks']} clips; {report['verses_covered']}/{report['verses_total']} verses covered; "
           f"{len(report['rejected'])} rejected; {len(report['duplicates'])} duplicate ranges; "
           f"{report['overlapping_verse_occurrences']} overlapping verse occurrences")
+    print(f"{len(report['provisional'])} provisional clips ({report['provisional_verse_occurrences']} verse occurrences) require listening verification")
     print(f"Coverage report: {args.report}")
     if not tracks:
         p.error('No usable MP3s; existing manifest left unchanged')
     write_json(args.output, dict(version=1, tracks=tracks))
     print(f"Manifest: {args.output}")
-    if report['missing'] or report['rejected'] or report['overlapping_verse_occurrences']:
-        print('Review the coverage report before public release. No missing ranges were invented.')
+    if report['missing'] or report['rejected'] or report['overlapping_verse_occurrences'] or report['provisional']:
+        print('Review the coverage report before public release. Provisional mappings are marked; other gaps remain unfilled.')
 
 if __name__ == '__main__':
     main()

@@ -1,6 +1,6 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 14 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 14.1 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 ## Website build
 
@@ -25,7 +25,7 @@ After rights verification, configure Caddy to serve the static website from `/va
 
 The recording redistribution rights must be established independently: the Internet Archive collection listing alone does not grant permission. No recordings are bundled, downloaded, or published by the build or index script.
 
-Select a section using Read, then tap Listen. For Genesis 50, the expected recording ranges are 1–11, 12–21 and 22–26. Entire chapter advances through consecutive clips; selecting a section plays only its clip(s). Tapping a verse number and then Listen plays its enclosing clip, not an invented individual-verse cut. Playback highlights the actual recorded range; speed and loop controls are provided. Tapping outside the player hides the controls without stopping the recording; reopen Listen for pause/seek/stop. Missing recordings are reported instead of skipping over missing verses.
+Select a section using Read, then tap Listen. For Genesis 50, the expected recording ranges are 1–11, 12–21 and 22–26. Entire chapter advances through consecutive clips; selecting a section plays only its clip(s). Tapping a verse number and then Listen plays its enclosing clip, not an invented individual-verse cut. Playback highlights the actual recorded range; speed and loop controls are provided. Tapping outside the player hides the controls without stopping the recording; reopen Listen for pause/seek/stop. Missing recordings are reported instead of skipping over missing verses. For overlapping clip ranges, the player chooses a continuous route with the fewest repeated verses; if overlap is unavoidable the whole recording plays and the player warns that verses may repeat. Three exact filename exceptions (Ruth 1:16–22, Psalms 3 and 5) are exposed as provisional mappings, not verified recordings. The manifest, coverage report and UI label them as unverified until checked against the actual audio. Other gaps remain unfilled.
 
 For optional private offline use, Listen → Add recordings also supports original extracted MP3s or ZIPs on the reader’s own device (no upload). Chromium can retain the selected directory handle, subject to browser permission.
 
