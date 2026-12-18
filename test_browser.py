@@ -14,19 +14,19 @@ with sync_playwright() as p:
   page.locator('#size').evaluate('(e)=>{e.value=32;e.dispatchEvent(new Event("input"))}');assert page.locator('.pair').first.evaluate('(e)=>getComputedStyle(e).fontSize')=='32px'
   page.reload();assert page.locator('#heading').inner_text()=='John 3';assert page.locator('html').get_attribute('data-theme')=='dark'
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
-  assert page.locator('#translation').input_value()=='net'
-  assert 'For this is the way' in page.locator('.unit .asv').nth(15).inner_text()
+  assert page.locator('#translation').input_value()=='bsb'
+  assert 'For God so loved' in page.locator('.unit .asv').nth(15).inner_text()
   page.locator('#settingsButton').click()
   page.select_option('#translation','asv')
   assert 'For God so loved' in page.locator('.unit .asv').nth(15).inner_text()
   page.reload()
   assert page.locator('#translation').input_value()=='asv'
   page.locator('#settingsButton').click()
-  page.select_option('#translation','net')
+  page.select_option('#translation','bsb')
   page.select_option('#book','2CO')
   page.select_option('#chapter','2CO 13')
   assert page.locator('.unit .asv').nth(13).inner_text().startswith('The grace')
-  assert page.locator('#netCredit a').is_visible()
+  assert page.locator('#edition').inner_text()=='Berean Standard Bible'
   assert not errors,errors
   print('PASS Chromium',width,height,'navigation, dictionary, toggles, typography, persistence, viewport, no JS errors')
   page.close()

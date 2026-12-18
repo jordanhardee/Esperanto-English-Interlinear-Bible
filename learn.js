@@ -11,8 +11,7 @@ function afterRender(){
 function go(r){key=r.split(':')[0];render();$('verse').value=String(+r.split(':')[1]-1);$('verse').onchange()}
 function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
- $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.net)||'No main-text verse at this number.'
- if($('translation').value!=='asv'&&v.net){let link=el('a',' (NET)');link.href='https://netbible.org/';$('reveal').append(link)}
+ $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.bsb)||'No main-text verse at this number.'
  let on=db.marks.includes(v.ref)
  $('bookmark').textContent=on?'Remove bookmark':'Bookmark'
  $('bookmark').onclick=()=>{db.marks=on?db.marks.filter(r=>r!==v.ref):[v.ref,...db.marks];store();$('verseActions').close()}
@@ -49,10 +48,10 @@ let searchIndex
 function search(){
  list.replaceChildren();let q=fold($('query').value.trim())
  if(!q){$('matches').textContent='Search both languages, or enter a reference like John 3:16.';return}
- searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.net,v.asv].map(fold))
+ searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.bsb,v.asv].map(fold))
  let total=0
  searchIndex.forEach((a,i)=>{let n=a.findIndex(s=>s.includes(q));if(n<0||++total>60)return
- let v=DATA.verses[i];result(v.ref,label(v.ref),n===2?v.net:n===3?v.asv+' (ASV)':v.text);if(n===2){let credit=el('a','(NET)');credit.href='https://netbible.org/';list.append(credit)}})
+ let v=DATA.verses[i];result(v.ref,label(v.ref),n===2?v.bsb+' (BSB)':n===3?v.asv+' (ASV)':v.text)})
  $('matches').textContent=total+(total===1?' match':' matches')+(total>60?' · first 60 shown':'')
 }
 $('query').oninput=search

@@ -20,9 +20,9 @@ while(true){
  const v=DATA.verses[seen++],[l,en]=unit.children
  assert.equal(l.dataset.ref,v.ref)
  assert.equal(en.dataset.ref,v.ref)
- assert.equal(en.children.length,v.netNote?2:1)
+ assert.equal(en.children.length,1)
  assert.equal(l.children.slice(1).map(c=>c.children[0].textContent).join(' '),v.text.trim().replace(/\\s+/g,' '))
- if(v.net)assert.equal(en.children[0],v.net)
+ if(v.bsb)assert.equal(en.children[0],v.bsb)
  else assert(en.children[0].includes('No main-text'))
  }
  if($('next').disabled)break

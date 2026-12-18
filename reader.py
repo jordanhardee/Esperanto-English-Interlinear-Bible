@@ -74,7 +74,7 @@ print(report)
 data=dict(names=dict(zip(books,names)),entries=[list(e) for e in entries],verses=verses)
 from reading import compile_choices
 print(compile_choices(data,P/"reading-choices.csv"))
-from net_layer import attach
+from bsb_layer import attach
 attach(data)
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 assert json.loads(payload)==data

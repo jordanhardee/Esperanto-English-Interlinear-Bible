@@ -1,12 +1,12 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 11 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 12 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 ## Website build
 
-Run `python3 build.py` from this repository. It restores the public-domain text and dictionary inputs from the numbered archive parts, retrieves the NET Bible from Bible.org if necessary, generates the reader, and creates Biblio-By-Verse.zip. Extract the ZIP to the root of a static web host such as GitHub Pages. No application server is required. The generated index.html is the website entry point. Open Interactive.html for private offline use.
+Run `python3 build.py` from this repository. It restores the public-domain text and dictionary inputs from the numbered archive parts, retrieves the pinned public-domain BSB snapshot from BereanBible.com if necessary, generates the reader, and creates Biblio-By-Verse.zip. Extract the ZIP to the root of a static web host such as GitHub Pages. No application server is required. The generated index.html is the website entry point. Open Interactive.html for private offline use.
 
-This source repository excludes the NET text and recorded audio. The published website should be free and noncommercial. The generated reader includes the publisher's acknowledgement and linked chapter attribution. See https://netbible.com/copyright/; confirm that the chapter-level attribution satisfies the publisher's website/app wording before publicly deploying the NET edition. The NET text is not included in any open license for code or dictionary data.
+The website uses the public-domain Berean Standard Bible (BSB) as the trial default and includes ASV as an alternative. No NET text or recorded audio is bundled in the source or generated website. See https://berean.bible/terms.htm. The BSB source is checked by SHA-256; if the publisher updates it, use the reviewed snapshot or explicitly update the pin.
 
 ## Audio
 
@@ -18,4 +18,4 @@ For Genesis 50, Play chapter advances through clips 1–11, 12–21 and 22–26.
 
 ## Sources
 
-Londona Biblio and ASV from https://ebible.org/ (public domain). The NET Bible is retrieved from https://labs.bible.org/api_web_service. Dictionary-derived learning aids are AI-assisted and provisional. See ATTRIBUTION.md for prior source credits and license details.
+Londona Biblio and ASV from https://ebible.org/ (public domain). The BSB is supplied by https://bereanbible.com/bsb.txt (public domain). Dictionary-derived learning aids are AI-assisted and provisional. See ATTRIBUTION.md for prior source credits and license details.

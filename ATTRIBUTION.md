@@ -19,15 +19,11 @@ Run python upgrade.py before python reader.py to combine base9.html, learn.css, 
 
 ## Acknowledgements
 
-The Scriptures quoted are from the NET Bible® http://netbible.com copyright ©1996, 2019 used with permission from Biblical Studies Press, L.L.C. All rights reserved.
-
-NET Bible® text from https://labs.bible.org/api_web_service without the translators’ notes. This release is for free noncommercial use. The NET text is excluded from any open licenses for dictionary content. Each chapter is presented as a single continuous quotation interleaved with the Esperanto, with a linked NET credit at its end. See https://netbible.com/copyright/ for app terms and commercial licensing. The publisher has not reviewed this layout. Obtain confirmation before public redistribution if relying on chapter-level attribution. Do not use this edition in fundraising or for sales without applicable permission.
+The Berean Standard Bible is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. The text is public domain; see https://berean.bible/terms.htm and https://bereanbible.com/bsb.txt.
 
 ## Alignment
 
-The engine reads the archived API responses in net-source. Run python fetch_net.py with a new directory path for a separate data refresh after building. The audit in net-audit.json includes checksums and the 16 absent main-text references. For 2 Corinthians 13 the app splits NET 13:12 at the sentence boundary and displays NET 13:13 under Esperanto 13:14. The test in net_layer.py rejoins the two parts and verifies every nonempty source verse. The previous ASV-based reading clues stay fixed across translation switches. No text is inferred for missing verses.
-
-After packaging run python test_net.py with the path to Biblio-Website-v8.1.zip for the differential. Run python test_browser.py with Playwright and CHROMIUM set to a local browser path for optional UI tests.
+The pinned BSB snapshot has exactly the same 31,102 verse references as the Esperanto corpus, including 16 blank BSB main-text verses. No verse is inferred, split, or silently filled. The ASV-based vocabulary choices remain fixed; the BSB is a parallel reading translation, not a source for the glosses. 
 
 Extract the website archive and open Interactive.html in a browser. Settings → Word meanings switches between Reading and All meanings. Select a word to see the available alternatives. Start.html offers offline chapter pages with expandable notes.
 

@@ -3,7 +3,7 @@ from pathlib import Path
 decisions={(r['reference'],r['form']):r for r in csv.DictReader((Path(__file__).parent/'inputs/eight.csv').open(encoding='utf8'))}
 def revise(ref,w,g,n,why,key):
  if w.lower() in ("cidaro","cidaron"):
-  note="A turban is a cloth head covering. The NET uses “turban” and the ASV uses “mitre.”"
+  note="A turban is a cloth head covering. The BSB uses “turban” and the ASV uses “mitre.”"
   if w.lower()=="cidaron":note+=" Base word — cidaro. The ending -n marks the accusative. After sur it can indicate movement onto something."
   return "turban",note,"corrected"
  if w.lower() in family and why not in ("different senses","check derivation"):
