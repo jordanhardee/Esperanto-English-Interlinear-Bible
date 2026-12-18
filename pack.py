@@ -16,7 +16,7 @@ head='''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 @media(prefers-color-scheme:dark){:root{--paper:#151e1a;--ink:#f1eee0;--accent:#9bd4ae;--sub:#cccac1;--line:#42504b}}
 body{max-width:48rem;margin:2em auto;background:var(--paper);color:var(--ink);padding:0 5%;font:1.13rem/1.6 Georgia,serif}
 a,sup{color:var(--accent)}a{display:inline-block;padding:.4em .6em}nav,aside,small,label,summary{font: .88rem/1.6 system-ui;color:var(--sub)}nav{display:flex;justify-content:space-between;flex-wrap:wrap;border-block:1px solid var(--line)}h1,h2{font-weight:400;margin-bottom:.4em}h2{font-size:1.35rem}section{border-bottom:1px solid var(--line);padding:1rem 0}div{display:flex;flex-wrap:wrap;gap:.55em .7em;margin:.9em 0}b{display:flex;flex-direction:column;align-items:center;max-width:100%;font:1.24em/1.3 Georgia,serif;overflow-wrap:anywhere}small{max-width:13em;text-align:center}strong{font:600 .7rem system-ui;color:var(--accent);letter-spacing:.09em;margin-right:.4rem}section{break-inside:avoid;padding:.5rem 0}sup{font: .75rem system-ui}#gl:not(:checked)~section small,#as:not(:checked)~section article{display:none}input{accent-color:var(--accent)}label{margin-right:1rem}summary{cursor:pointer}p{margin:.45em 0}aside{margin:1rem 0}details.word{max-width:100%;min-width:0}details.word summary{list-style:none;cursor:pointer;color:var(--ink)}details.word summary::-webkit-details-marker{display:none}details.word[open]{flex-basis:100%;border:1px solid var(--line);padding:.5em}details.word[open] summary{display:inline-block}details.word p{white-space:pre-line;font:.85rem/1.5 system-ui;overflow-wrap:anywhere}</style>'''
-foot='<aside>Esperanto · Londona Biblio &nbsp; / &nbsp; English · Berean Standard Bible (<a href="https://berean.bible/terms.htm">public domain</a>)<br>Small English words are draft vocabulary meanings, not a translation. Tap a word for its meaning. Slashes around sounds show the pronunciation of the word beside them. Adapted from Paul Denisowski’s ESPDIC via Zach Low · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a>.</aside>'
+foot='<aside>Esperanto · Londona Biblio &nbsp; / &nbsp; English · World English Bible (US) (<a href="https://ebible.org/engwebp/copyright.htm">public domain</a>)<br>Small English words are draft vocabulary meanings, not a translation. Tap a word for its meaning. Slashes around sounds show the pronunciation of the word beside them. Adapted from Paul Denisowski’s ESPDIC via Zach Low · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a>.</aside>'
 idx=head+'<title>La Sankta Biblio</title><h1>La Sankta Biblio</h1><p>Esperanto · English &nbsp; / &nbsp; 66 books</p><aside>Choose a chapter below for the basic reader. For font sliders and dictionary lookups, open the <a href="Interactive.html">interactive reader</a>.</aside>'
 with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  z.writestr('Interactive.html',src)
@@ -28,7 +28,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Start.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
-  page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · Berean Standard Bible</label>'
+  page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · World English Bible (US)</label>'
   for a in range(0,len(chap[k]),1):
    top=bottom=''
    for v in chap[k][a:a+1]:
@@ -42,7 +42,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
       g=brief
      top+=f'<details class=word><summary><b>{h(w)}<small lang=en>{h(g)}</small></b></summary><p class=definition lang=en>{h(status or g)}</p></details>'
     top+='</div>'
-    bottom+='<p>'+(h(v['bsb']) or '<em>No main-text verse at this number in the English source. The Esperanto text is retained above.</em>')+'</p>'
+    bottom+='<p>'+(h(v['web']) or '<em>No main-text verse at this number in the English source. The Esperanto text is retained above.</em>')+('<small> · WEB '+h(title(v['webRef'].split(':')[0])+':'+v['webRef'].split(':')[1])+'</small>' if v.get('webRef') else '')+'</p>'
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   z.writestr('chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
@@ -54,7 +54,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
   m+=x.count('No main-text verse')
   assert x.count('<section>')==len(chap[k])
   for v,unit in zip(chap[k],x.split('<section>')[1:]):
-   assert "<article><p>"+h(v["bsb"]) in unit if v["bsb"] else "No main-text verse" in unit
+   assert "<article><p>"+h(v["web"]) in unit if v["web"] else "No main-text verse" in unit
    assert "ASV" not in unit.split("<article>")[1].split("</article>")[0] and unit.index('<div lang=eo>')<unit.index('<article>')
    n+=1
  print(n,m)

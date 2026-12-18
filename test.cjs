@@ -7,10 +7,11 @@ class Element{
  showModal(){} load(){} pause(){} removeAttribute(){} addEventListener(){} setAttribute(){}
 }
 const nodes={},document={addEventListener(){},documentElement:new Element(),getElementById:id=>nodes[id]??=new Element(),createElement:()=>new Element(),createTextNode:t=>t,querySelectorAll:()=>[]}
-const location={protocol:"file:"},window={scrollTo(){}},localStorage={getItem(){return '{}'},setItem(){}}
+const location={protocol:"file:"},window={scrollTo(){}},localStorage={getItem(k){return k==='eo-verse-reader'?'{"translation":"bsb"}':'{}'},setItem(){}}
 document.getElementById('count').value='5'
 const js=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 eval(js+`
+assert.equal($('translation').value,'web');
 let seen=0,pages=0;
 while(true){
  pages++
@@ -20,9 +21,10 @@ while(true){
  const v=DATA.verses[seen++],[l,en]=unit.children
  assert.equal(l.dataset.ref,v.ref)
  assert.equal(en.dataset.ref,v.ref)
- assert.equal(en.children.length,1)
+ assert.equal(en.children.length,v.webRef?2:1)
+ if(v.webRef)assert(en.children[1].textContent.includes("WEB Romans 14:"))
  assert.equal(l.children.slice(1).map(c=>c.children[0].textContent).join(' '),v.text.trim().replace(/\\s+/g,' '))
- if(v.bsb)assert.equal(en.children[0],v.bsb)
+ if(v.web)assert.equal(en.children[0],v.web)
  else assert(en.children[0].includes('No main-text'))
  }
  if($('next').disabled)break
