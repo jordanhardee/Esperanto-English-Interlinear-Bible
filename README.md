@@ -134,3 +134,15 @@ python3 export_esperanto_candidates.py "$HOME/biblio-audio" \
 ```
 
 Use `--limit 10` instead for a small test. The exporter reads the original MP3 and uses the candidate start and end times, encoding mono at 48 kbps by default (32 or 64 are optional). Example: `01-GEN/001/01-GEN-001-001.mp3`. It requires a new output directory, checks source and text hashes, excludes ambiguous overlapping and unresolved references, and writes an explicitly unverified manifest. It does not overwrite source audio or publish anything. A pilot using all three source clips generated 17 previews without export errors. Actual listening verification and a reviewed production export/index remain separate steps. For storage-limited deployments, prefer the reviewed timestamp index over a second copy of the audio.
+
+### Experimental GPU forced-alignment pilot
+
+The first ten Genesis recordings gave 45/77 Vosk candidates on the user's worker; 21 internal boundaries lacked confident word anchors. Test a second method before running the corpus. This pilot uses the Esperanto-specific Apache-2.0 [XLSR-53 Wav2Vec2 acoustic model](https://huggingface.co/mrm8488/wav2vec2-large-xlsr-53-esperanto) on local CUDA. It aligns the known text using CTC Viterbi timestamps, and independently compares the model's unconstrained greedy decode, character acoustic support, and waveform pauses. This is not a proof of accurate timing: forced alignment can place text even when the narrator deviates from it. Keep thresholds provisional and compare to the Vosk pilot. No full batch, production export, or publication is enabled here.
+
+In a fresh Python virtual environment on the GPU worker (tested dependency setup: Debian 13, Python 3.13, PyTorch 2.9.1 CUDA 12.6), install FFmpeg, PyTorch and `transformers==4.57.3 numpy`. Put the same ten original Genesis MP3s in a separate sample directory and restore `inputs/epo_vpl.txt` from the archive as above. Then:
+
+```sh
+python align_esperanto_ctc.py /path/to/sample --output ctc-pilot.json --limit 10
+```
+
+The first run downloads model weights; inference is local. `--chunk-seconds 10` reduces device memory usage if necessary. The report contains provisional intervals, per-verse metrics, acoustic boundaries, input hashes, and errors; no audio is modified. The CTC path implementation was exercised on synthetic repeated-letter data, but the model and thresholds have not yet been validated on real recordings.
