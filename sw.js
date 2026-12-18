@@ -1,0 +1,10 @@
+const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v11';
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(['Interactive.html','Start.html','reader.webmanifest','icon192.png','icon512.png'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+ let name=e.request.url.slice(self.registration.scope.length).split('?')[0];
+ if(!name||name==='index.html')name='Interactive.html';
+ if(name.startsWith('chapters/')){e.respondWith(fetch(e.request).catch(()=>Response.redirect(new URL('../Interactive.html',e.request.url))));return}
+ if(['Interactive.html','Start.html','reader.webmanifest','icon192.png','icon512.png'].includes(name))e.respondWith(caches.open(cacheName).then(async c=>await c.match(name)||fetch(e.request)))
+})

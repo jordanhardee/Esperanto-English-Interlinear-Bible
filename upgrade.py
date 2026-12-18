@@ -1,0 +1,12 @@
+from pathlib import Path
+s=Path('base9.html').read_text()
+s=s.replace('<button id="settingsButton" aria-expanded="false">Aa · Settings</button>','<a href="Start.html">Books</a>').replace('</style>',Path('learn.css').read_text()+'</style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"><meta name="theme-color" content="#315b49">')
+s=s.replace('<article class="page">','<div id="passageBar"><label for="sectionRange">Read</label><select id="sectionRange"><option value="all">Entire chapter</option></select><button id="prevRange" aria-label="Previous passage">‹</button><button id="nextRange" aria-label="Next passage">›</button></div><article class="page">')
+s=s.replace('<dialog id="dict">',Path('tools.html').read_text()+'<dialog id="dict">').replace('<p id="meaning"></p>','<p id="meaning"></p><button id="keepWord">Save word</button> <button id="speakWord">Hear word</button><p id="voiceMsg" role="status"></p>')
+s=s.replace('class="settings" hidden>', '''class="settings" hidden><label>Learning mode <select id="mode"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>''')
+s=s.replace("line.append(el('span',v.ref.split(':')[1],'num'));","const num=el('button',v.ref.split(':')[1],'num');num.title='Save, listen or show English';num.onclick=()=>verseMenu(v);line.append(num);")
+s=s.replace("pair.onclick=()=>{","pair.onclick=()=>{wordMenu(v,eo,en);")
+s=s.replace("const item=items[Number($('verse').value)];","const item=items[Number($('verse').value)];if(item.hidden){$('sectionRange').value='all';applyRange()}")
+s=s.replace("function render(){","function render(){beforeRender();").replace('applySettings();save()}\nfunction applySettings','applySettings();save();afterRender()}\nfunction applySettings')
+s=s.replace('render();\nif(Number(saved.verse)', Path('learn.js').read_text()+'\nrender();\nif(Number(saved.verse)')
+Path('reader.html').write_text(s)

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+desktop/dist/
+desktop/site/
+audio/
+net-source/
+index.html
+Biblio-By-Verse.zip
+*.log

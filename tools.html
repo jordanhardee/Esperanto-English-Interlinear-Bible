@@ -1,0 +1,17 @@
+<div class="dock">
+<button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton" aria-expanded="false">Aa</button>
+</div>
+<dialog id="panel"><form method="dialog"><button style="float:right">Close</button></form><h2 id="ptitle"></h2>
+<div id="searchBox"><input type="search" id="query" placeholder="Esperanto or English" aria-label="Search Bible"><p id="matches"></p></div>
+<div id="tabs"><button id="marks">Verses</button> <button id="words">Words</button> <button id="historyTab">History</button></div>
+<div id="results"></div></dialog>
+<dialog id="verseActions"><form method="dialog"><button style="float:right">Close</button></form><h2 id="vtitle"></h2><button id="bookmark"></button> <button id="hear">Listen</button><p id="reveal" lang="en"></p></dialog>
+<div id="player" hidden>
+<div class="row"><strong id="now">Esperanto audio</strong><button id="hidePlayer">Close</button></div>
+<details id="importer" open><summary>Add recordings</summary>
+<p>Connect the extracted La Aŭdebla Biblio folder once. Your recordings stay on your device.</p>
+<input id="folderChoice" type="file" webkitdirectory multiple aria-label="Choose extracted audio folder"><button id="localAudio">Connect audio folder</button><small id="folderHelp">Use the extracted recordings with their original filenames.</small><input id="music" type="file" accept=".mp3,.zip" multiple><p id="stats" role="status"></p></details>
+<audio id="sound" controls preload="metadata"></audio>
+<div class="row"><button id="playHere">Play chapter</button><button id="playPassage">Play passage</button><button id="stop">Stop</button><label><input type="checkbox" id="repeat"> Loop</label><select aria-label="Speed" id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></div>
+<p id="feedback" role="status"></p>
+</div>

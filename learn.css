@@ -1,0 +1,46 @@
+header{padding-block:10px}header h1{font-size:22px}header small:first-child,#notice,#scope{display:none}
+main{padding-top:0;padding-bottom:60px}footer{padding-bottom:100px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 5.4rem 4.6rem;gap:7px}.toolbar select{width:100%}.toolbar label{min-width:0;font-size:12px}
+.page{margin:6px 0;padding-top:14px}.heading h2{font-size:25px}
+.dock,#player{position:fixed;bottom:0;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);border:1px solid var(--line);z-index:5;width:min(100%,610px);border-radius:15px 15px 0 0;box-shadow:0 -6px 22px #15261512;padding:5px 5px calc(6px + env(safe-area-inset-bottom))}
+.dock{display:flex}.dock button{flex:1;border:none;color:var(--accent);font-size:14px;padding:4px}
+#player{z-index:6;padding:12px 15px calc(10px + env(safe-area-inset-bottom));max-height:60dvh;overflow:auto;font-size:14px}
+#player p{margin:.4em 0}audio,#music{width:100%;margin:6px auto}summary{cursor:pointer;color:var(--accent)}.row{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#settings{position:fixed;bottom:64px;left:50%;transform:translateX(-50%);max-height:68dvh;overflow:auto;width:min(96%,480px);box-shadow:0 0 26px #0002;background:var(--paper);z-index:4;padding:18px;border-radius:14px;border:1px solid var(--line)}
+#settings label{justify-content:space-between;flex:1 1 100%}#settings input[type=range]{width:55%}
+#panel{width:min(96vw,550px);max-height:85dvh;padding:18px}dialog h2{margin-bottom:18px;font-size:23px;padding-top:6px}
+#query{border:1px solid var(--line);background:var(--bg);padding:12px;width:100%;border-radius:8px;font-size:16px}
+#results button{margin-top:6px;text-align:left;width:100%;line-height:1.5}#results b{display:block;color:var(--accent)}
+.num{padding:3px;min-width:28px;min-height:30px;border:0;background:var(--wash);font-size:13px}
+.pair{min-height:36px;min-width:24px}.verse{row-gap:12px}.playing{background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+.sounding{outline:2px solid var(--accent)}.quiet header,.quiet .toolbar,.quiet .dock button:not(#focus),.quiet footer{display:none}.quiet .dock{width:105px}.quiet .unit{scroll-margin-top:15px}
+#tabs [aria-pressed=true],#playHere{background:var(--accent);color:var(--paper)}
+@media print{.dock,#player,#settings{display:none}}
+/* Paper-like reading surface. */
+body{background:var(--paper)}
+header{max-width:800px;border-bottom:1px solid var(--line);padding-block:18px}
+header h1{font-family:Georgia,serif;font-size:26px;letter-spacing:-.025em}
+main{max-width:800px;padding-inline:clamp(16px,5vw,46px)}
+.toolbar{background:var(--paper);border-bottom:1px solid var(--line);padding:9px 0;z-index:2}
+.toolbar label{font:12px system-ui;color:var(--muted)}
+.toolbar select{border:0;background:transparent;padding:5px 2px;font:16px Georgia,serif;border-radius:0}
+.page{border:0;box-shadow:none;border-radius:0;padding:16px 0 0;margin:0;background:transparent}
+.heading{padding-top:6px;margin:0 0 8px;align-items:baseline}
+.heading h2{font-size:31px;font-style:italic}
+.unit{padding:1.05rem 0 1.25rem}
+.unit+.unit{border-color:var(--line)}
+.verse{gap:10px 12px}
+.num{min-width:19px;min-height:28px;background:transparent;padding:2px 3px;color:var(--accent);font:italic 13px Georgia,serif;border-bottom:1px dotted var(--accent)}
+.pair{min-width:0;min-height:34px;padding:0 1px;gap:1px}
+.gloss{font-family:Georgia,serif;font-size:var(--gloss);color:var(--muted)}
+.asv{font-style:normal;color:var(--ink);margin-top:10px}
+.dock{box-shadow:none;border-radius:0;border-inline:0;border-bottom:0;background:var(--paper);max-width:800px}
+.dock button{font-family:Georgia,serif;font-size:15px}
+#player{box-shadow:0 -8px 30px #0002}
+#passageBar{display:flex;align-items:center;gap:8px;margin:8px 0 0;color:var(--muted);font-size:13px}
+#passageBar select{min-width:0;flex:1;min-height:35px;padding:5px;border:1px solid var(--line);font-size:13px}
+#passageBar button{min-height:35px;padding:4px 10px}
+#player small{display:block}#folderChoice{display:block;width:100%;margin-block:6px}
+dialog{font-family:Georgia,serif}
+dialog button{font-family:system-ui}
+@media(max-width:480px){header{padding:13px 18px}main{padding-inline:19px}.heading h2{font-size:28px}.verse{gap:10px 10px}}
+@media print{#passageBar{display:none}}

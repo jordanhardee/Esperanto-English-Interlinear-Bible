@@ -1,0 +1,253 @@
+const list=$('results'),panel=$('panel'),audio=$('sound'),player=$('player'),books=Object.keys(names),tracks=new Map(),speech=window.speechSynthesis;
+let db={marks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart=null;
+try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}
+function store(){try{localStorage.setItem('learn10',JSON.stringify(db))}catch{alert('Changes are only available until reload. Browser storage is unavailable.')}}
+const label=r=>names[r.split(' ')[0]]+' '+r.split(' ')[1], current=()=>groups.get(key)[+$('verse').value||0]
+function beforeRender(){halt();$('settings').hidden=true}
+function afterRender(){
+ if(db.recent[0]!==key){db.recent=[key,...db.recent.filter(k=>k!==key)].slice(0,50);store()}
+ $('mode').value=$('showGloss').checked?'Beginner':$('showASV').checked?'Intermediate':'Advanced'
+}
+function go(r){key=r.split(':')[0];render();$('verse').value=String(+r.split(':')[1]-1);$('verse').onchange()}
+function verseMenu(v){
+ $('verse').value=String(+v.ref.split(':')[1]-1);save()
+ $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.net)||'No main-text verse at this number.'
+ if($('translation').value!=='asv'&&v.net){let link=el('a',' (NET)');link.href='https://netbible.org/';$('reveal').append(link)}
+ let on=db.marks.includes(v.ref)
+ $('bookmark').textContent=on?'Remove bookmark':'Bookmark'
+ $('bookmark').onclick=()=>{db.marks=on?db.marks.filter(r=>r!==v.ref):[v.ref,...db.marks];store();$('verseActions').close()}
+ $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];playAt(v)}
+ $('verseActions').showModal()
+}
+function wordMenu(v,eo,en){
+ let word=eo.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')
+ const test=t=>t.word===word&&t.ref===v.ref,on=db.words.some(test)
+ $('voiceMsg').textContent=''
+ $('keepWord').textContent=on?'Remove word':'Save word'
+ $('keepWord').onclick=()=>{db.words=on?db.words.filter(t=>!test(t)):[{word,en,ref:v.ref},...db.words];store();$('dict').close()}
+ $('speakWord').onclick=()=>say(word,null,false)
+}
+$('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
+for(const id of ['showASV','showGloss'])$(id).oninput=()=>{applySettings();afterRender();save()}
+$('focus').onclick=()=>{$('settings').hidden=true;$('focus').textContent=document.body.classList.toggle('quiet')?'Exit focus':'Focus'}
+function openPanel(find){$('settings').hidden=true;$('searchBox').hidden=!find;$('tabs').hidden=find;$('ptitle').textContent=find?'Search':'Saved';list.replaceChildren();panel.showModal()}
+function result(r,heading,text){
+ let btn=el('button');btn.append(el('b',heading),document.createTextNode(text));btn.onclick=()=>{panel.close();go(r)};list.append(btn)
+}
+function shelf(id){
+ list.replaceChildren()
+ for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
+ if(id==='words')for(let t of db.words)result(t.ref,t.word+' · '+t.en,label(t.ref))
+ else for(let ref of id==='marks'?db.marks:db.recent.map(k=>k+':1'))result(ref,label(ref),groups.get(ref.split(':')[0])[+ref.split(':')[1]-1].text)
+ if(!list.children.length)list.textContent=id==='marks'?'Tap a verse number to bookmark it.':'Tap a word to save it here.'
+}
+for(let id of ['marks','words','historyTab'])$(id).onclick=()=>shelf(id)
+$('library').onclick=()=>{openPanel(false);shelf('marks')}
+$('find').onclick=()=>{openPanel(true);$('query').focus();search()}
+const fold=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+let searchIndex
+function search(){
+ list.replaceChildren();let q=fold($('query').value.trim())
+ if(!q){$('matches').textContent='Search both languages, or enter a reference like John 3:16.';return}
+ searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.net,v.asv].map(fold))
+ let total=0
+ searchIndex.forEach((a,i)=>{let n=a.findIndex(s=>s.includes(q));if(n<0||++total>60)return
+ let v=DATA.verses[i];result(v.ref,label(v.ref),n===2?v.net:n===3?v.asv+' (ASV)':v.text);if(n===2){let credit=el('a','(NET)');credit.href='https://netbible.org/';list.append(credit)}})
+ $('matches').textContent=total+(total===1?' match':' matches')+(total>60?' · first 60 shown':'')
+}
+$('query').oninput=search
+let touch
+$('interlinear').addEventListener('touchstart',e=>touch=e.touches.length===1?e.touches[0]:null,{passive:true})
+$('interlinear').addEventListener('touchend',e=>{if(!touch)return;let p=e.changedTouches[0],dx=p.clientX-touch.clientX;if(Math.abs(dx)>90&&Math.abs(p.clientY-touch.clientY)<45&&!window.getSelection().toString())move(dx>0?-1:1);touch=null})
+function readTrack(name,read){
+ const f=name.split('/').pop().toLowerCase().replace(/(-mp3)?\.mp3$/,'').replace('-o1-','-01-').replace('-1a-','-01-')
+ const no=+f.slice(0,2),book=books[no-1]
+ if(!book)return
+ let nums=f.slice(3).match(/\d+(?:-\d+)*$/)?.[0].split('-').map(Number)
+ if(!nums)return
+ if([31,57].includes(no)&&nums.length===2)nums.unshift(1)
+ let [c,start=1,end]=nums,k=book+' '+c,rows=groups.get(k)
+ if(!rows)return
+ end=Math.min(end??(nums.length===1?rows.length:start),rows.length)
+ if(start<1||start>end)return
+ tracks.set(f,{k,start,end,read})
+}
+async function directory(file){
+ const bytes=async(at,n)=>new DataView(await file.slice(at,at+n).arrayBuffer())
+ const tail=await bytes(Math.max(file.size-65557,0),65557)
+ let j=tail.byteLength-22
+ while(j>=0&&tail.getUint32(j,true)!==0x06054b50)j--
+ if(j<0)throw Error('ZIP directory missing')
+ const len=tail.getUint32(j+12,true),at=tail.getUint32(j+16,true)
+ if(len>4000000||at+len>file.size)throw Error('Unsupported ZIP')
+ const dir=await bytes(at,len)
+ for(let p=0;p<len;){
+  if(dir.getUint32(p,true)!==0x02014b50)throw Error('Invalid directory')
+  const u=i=>dir.getUint16(p+i,true),d=i=>dir.getUint32(p+i,true)
+  const name=new TextDecoder().decode(new Uint8Array(dir.buffer,p+46,u(28))),offset=d(42),size=d(20),raw=d(24),method=u(10)
+  if(/\.mp3$/i.test(name)&&[0,8].includes(method)&&raw<=80000000&&size<=80000000&&!(u(8)&1)){
+   readTrack(name,async()=>{
+    let h=await bytes(offset,30)
+    if(h.getUint32(0,true)!==0x04034b50)throw Error('Invalid track')
+    let pos=offset+30+h.getUint16(26,true)+h.getUint16(28,true),part=file.slice(pos,pos+size,'audio/mpeg')
+    if(!method)return part
+    if(!window.DecompressionStream)throw Error('Extract the MP3s first on this browser.')
+    const stream=part.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+    let chunks=[],used=0
+    for(;;){let {value,done}=await stream.read();if(done)break
+     if((used+=value.length)>raw){await stream.cancel();throw Error('Oversized track')}
+     chunks.push(value)}
+    if(used!==raw)throw Error('Incomplete track')
+    return new Blob(chunks,{type:'audio/mpeg'})
+   })
+  }
+  p+=46+u(28)+u(30)+u(32)
+ }
+}
+$('music').onchange=async e=>{
+ let bad=0
+ for(const file of e.target.files)try{
+  if(/\.zip$/i.test(file.name))await directory(file)
+  else if(/\.mp3$/i.test(file.name))readTrack(file.name,async()=>file)
+ }catch{bad++}
+ $('stats').textContent=tracks.size+' tracks'+(bad?' · '+bad+' unreadable archives':'')
+ $('feedback').textContent=tracks.size?'Choose a verse number or press Play here.':'Select the original ZIP or named MP3 files.'
+ if(tracks.size&&!bad)$('importer').open=false
+ sectionOptions()
+}
+function openPlayer(){player.hidden=false;$('settings').hidden=true;$('importer').open=!tracks.size}
+$('listen').onclick=()=>{if(!player.hidden)player.hidden=true;else openPlayer()}
+function clearLight(){document.querySelectorAll('.playing,.sounding').forEach(e=>e.classList.remove('playing','sounding'))}
+function halt(){
+ serial++;speech?.cancel();audio.pause();audio.onended=null;audio.removeAttribute('src');audio.load()
+ if(blobURL)URL.revokeObjectURL(blobURL)
+ blobURL=null;active=null;clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
+}
+$('hidePlayer').onclick=()=>{halt();player.hidden=true}
+$('stop').onclick=halt
+$('speed').onchange=()=>audio.playbackRate=+$('speed').value
+function highlight(s,e){
+ const [start,end]=range();if(s<start||e>end){$('sectionRange').value='all';applyRange()}
+ clearLight();const rows=$('interlinear').children
+ for(let i=s-1;i<e;i++)rows[i].classList.add('playing')
+ rows[s-1].scrollIntoView({block:'start'});$('verse').value=String(s-1);save()
+ $('now').textContent=label(key+':'+s)+(s===e?'':'–'+e)
+}
+function say(text,v,continuous){
+ halt();let token=serial,voice=speech?.getVoices().find(x=>/^eo(-|$)/i.test(x.lang))
+ let msg=v?$('feedback'):$('voiceMsg')
+ if(!voice){msg.textContent=v?'No recording for this verse or Esperanto voice installed. Add a ZIP or MP3 above.':'No Esperanto voice installed on this device.';return}
+ let u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=+$('speed').value
+ msg.textContent='Device voice · '+voice.name
+ if(v){
+  let n=+v.ref.split(':')[1];highlight(n,n)
+  u.onboundary=e=>{if(serial!==token||e.name!=='word')return
+   let i=text.slice(0,e.charIndex).split(/\s+/).length
+   document.querySelectorAll('.sounding').forEach(b=>b.classList.remove('sounding'))
+   $('interlinear').children[n-1].children[0].children[i]?.classList.add('sounding')}
+  u.onend=()=>{if(token!==serial)return;let next=$('repeat').checked?v:continuous&&n<playLimit&&groups.get(key)[n];if(next)say(next.text,next,true);else halt()}
+ }
+ u.onerror=()=>{if(token===serial)msg.textContent='Unable to play this voice.'}
+ speech.speak(u)
+}
+async function playAt(v){
+ halt();let n=+v.ref.split(':')[1],t=[...tracks.values()].filter(t=>t.k===key&&t.start<=n&&t.end>=n).sort((a,b)=>b.start-a.start)[0]
+ if(!t){$('importer').open=true;say(v.text,v,true);return}
+ let token=serial
+ try{
+  let blob=await t.read();if(token!==serial)return
+  active=t;audio.src=blobURL=URL.createObjectURL(blob);audio.playbackRate=+$('speed').value
+  highlight(t.start,t.end);$('feedback').textContent='Recorded passage · '+tracks.size+' tracks available'
+  audio.onended=()=>{if(token!==serial)return
+   if($('repeat').checked){audio.currentTime=0;audio.play().catch(()=>{});return}
+   const next=[...tracks.values()].filter(x=>x.k===key&&x.start<=t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
+   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
+  await audio.play()
+ }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this track. Try the extracted MP3.'}
+}
+$('playHere').onclick=()=>playAt(current())
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(location.protocol!=='file:'){
+ const anchor=document.querySelector('header a')
+ window.addEventListener('offline',()=>anchor.hidden=true)
+ window.addEventListener('online',()=>anchor.hidden=false)
+ anchor.hidden=!navigator.onLine
+}
+
+// Light dismissal for modal backdrops, plus non-modal panels.
+if(document.querySelectorAll){
+ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()
+ })
+ document.addEventListener('pointerdown',e=>{
+  if(!player.hidden&&!player.contains(e.target)&&!$('listen').contains(e.target)&&!e.target.closest('dialog')){
+   player.hidden=true // Playback continues when reading.
+  }
+  if(!$('settings').hidden&&!$('settings').contains(e.target)&&!$('settingsButton').contains(e.target))$('settings').hidden=true
+ })
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){player.hidden=true;$('settings').hidden=true}})
+}
+function sectionOptions(){
+ const vs=groups.get(key),sel=$('sectionRange'),prior=sel.value
+ const clips=[...tracks.values()].filter(t=>t.k===key).sort((a,b)=>a.start-b.start||a.end-b.end)
+ let ranges=[],end=0
+ for(const t of clips){if(t.start>end+1)ranges.push([end+1,t.start-1]);if(t.end>end){ranges.push([t.start,t.end]);end=t.end}}
+ for(let i=end+1;i<=vs.length;i+=10)ranges.push([i,Math.min(i+9,vs.length)])
+ options(sel,[['all','Entire chapter'],...ranges.map(([a,b])=>[a+'-'+b,'Verses '+a+'–'+b])])
+ sel.value=[...sel.children].some(x=>x.value===prior)?prior:'all'
+ applyRange()
+}
+function range(){let s=$('sectionRange').value;return s&&s!=='all'?s.split('-').map(Number):[1,groups.get(key).length]}
+function applyRange(){
+ let [s,e]=range()
+ Array.from($('interlinear').children).forEach((row,i)=>row.hidden=i<s-1||i>e-1)
+ $('prevRange').disabled=$('sectionRange').selectedIndex<=1
+ $('nextRange').disabled=$('sectionRange').selectedIndex===$('sectionRange').children.length-1
+}
+$('sectionRange').onchange=()=>{halt();applyRange();$('verse').value=String(range()[0]-1)}
+function stepRange(d){let sel=$('sectionRange');sel.selectedIndex=Math.max(0,Math.min(sel.children.length-1,sel.selectedIndex+d));sel.onchange()}
+$('prevRange').onclick=()=>stepRange(-1)
+$('nextRange').onclick=()=>stepRange(1)
+const previousAfter=afterRender
+afterRender=()=>{previousAfter();$('sectionRange').value='all';sectionOptions()}
+$('folderChoice').onchange=async e=>{for(const f of e.target.files)if(/\.mp3$/i.test(f.name))readTrack(f.name,async()=>f);loadedTracks()}
+function loadedTracks(){
+ $('stats').textContent=tracks.size+' tracks ready'
+ $('feedback').textContent=tracks.size?'Choose Play chapter or Play passage.':'No matching recordings found.'
+ if(tracks.size)$('importer').open=false
+ sectionOptions()
+}
+// Native app and supported browser folder access. Never upload recordings.
+const audioDB=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('biblio-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('folders');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function folderRecord(value){
+ const db=await audioDB();
+ return new Promise((resolve,reject)=>{const tx=db.transaction('folders',value?'readwrite':'readonly'),store=tx.objectStore('folders'),r=value?store.put(value,'audio'):store.get('audio');tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>{db.close();reject(tx.error)}})
+}
+async function walkFolder(dir){for await(const [name,entry] of dir.entries()){if(entry.kind==='directory')await walkFolder(entry);else if(/\.mp3$/i.test(name))readTrack(name,()=>entry.getFile())}}
+async function nativeTracks(choose=false){
+ const files=await window.biblioAudio.list(choose)
+ for(const {id,name} of files)readTrack(name,async()=>new Blob([await window.biblioAudio.read(id)],{type:'audio/mpeg'}))
+ loadedTracks()
+}
+$('localAudio').onclick=async()=>{
+ try{
+  if(window.biblioAudio){await nativeTracks(true);return}
+  if(!window.showDirectoryPicker){$('folderChoice').click();return}
+  let dir;try{dir=await folderRecord()}catch{}
+  if(dir&&await dir.queryPermission({mode:'read'})!=='granted'&&await dir.requestPermission({mode:'read'})!=='granted')dir=null
+  if(!dir)dir=await window.showDirectoryPicker({mode:'read'})
+  await walkFolder(dir);try{await folderRecord(dir)}catch{}
+  loadedTracks()
+ }catch(e){if(e.name!=='AbortError')$('feedback').textContent=e.message}
+}
+if(typeof window.addEventListener==='function')window.addEventListener('load',async()=>{
+ try{
+  if(window.biblioAudio){$('folderHelp').textContent='Put the extracted MP3 folders inside audio beside the application, or connect another folder.';await nativeTracks();return}
+  if(window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
+ }catch{}
+})
+let playLimit=Infinity
+$('playHere').onclick=()=>{ $('sectionRange').value='all';applyRange();playLimit=Infinity;playAt(groups.get(key)[0]) }
+$('playPassage').onclick=()=>{const [s,e]=range();playLimit=$('sectionRange').value==='all'?( [...tracks.values()].filter(t=>t.k===key&&t.start<=+current().ref.split(':')[1]&&t.end>=+current().ref.split(':')[1]).sort((a,b)=>b.start-a.start)[0]?.end ?? +current().ref.split(':')[1]):e;playAt($('sectionRange').value==='all'?current():groups.get(key)[s-1])}
