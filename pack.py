@@ -2,6 +2,18 @@ from pathlib import Path
 from html import escape as h
 from collections import defaultdict
 import json,zipfile
+from stat import S_IFREG
+from time import localtime
+
+
+def write_html(archive, name, content):
+    # ZipFile.writestr otherwise defaults to owner-only permissions.
+    entry = zipfile.ZipInfo(name, date_time=localtime()[:6])
+    entry.create_system = 3  # Store the file mode as Unix permissions.
+    entry.external_attr = (S_IFREG | 0o644) << 16
+    archive.writestr(entry, content, compress_type=archive.compression)
+
+
 src=Path('index.html').read_text()
 data=json.JSONDecoder().raw_decode(src.split('const DATA=',1)[1])[0]
 chap=defaultdict(list)
@@ -19,12 +31,12 @@ a,sup{color:var(--accent)}a{display:inline-block;padding:.4em .6em}nav,aside,sma
 foot='<aside>Esperanto · Londona Biblio &nbsp; / &nbsp; English · World English Bible (US) (<a href="https://ebible.org/engwebp/copyright.htm">public domain</a>)<br>Small English words are draft vocabulary meanings, not a translation. Tap a word for its meaning. Slashes around sounds show the pronunciation of the word beside them. Adapted from Paul Denisowski’s ESPDIC via Zach Low · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a>.</aside>'
 idx=head+'<title>La Sankta Biblio</title><h1>La Sankta Biblio</h1><p>Esperanto · English &nbsp; / &nbsp; 66 books</p><aside>Choose a chapter below for the basic reader. For font sliders and dictionary lookups, open the <a href="Interactive.html">interactive reader</a>.</aside>'
 with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
- z.writestr('Interactive.html',src)
+ write_html(z,'Interactive.html',src)
  for b,name in data['names'].items():
   if b in ('GEN','MAT'):idx+='<h2>'+('Old' if b=='GEN' else 'New')+' Testament</h2>'
   idx+=f'<details id="{b}"><summary style="font-size:1rem;padding:.6em 0;border-top:1px solid var(--line)">{name}</summary>'+''.join(f'<a href="chapters/{filename(k)}">{k.split()[1]}</a>' for k in keys if k.startswith(b+' '))+'</details>'
- z.writestr('Start.html',idx+foot)
- z.writestr('index.html',src)
+ write_html(z,'Start.html',idx+foot)
+ write_html(z,'index.html',src)
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Start.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
@@ -44,9 +56,11 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
     top+='</div>'
     bottom+='<p>'+(h(v['web']) or '<em>No main-text verse at this number in the English source. The Esperanto text is retained above.</em>')+('<small> · WEB '+h(title(v['webRef'].split(':')[0])+':'+v['webRef'].split(':')[1])+'</small>' if v.get('webRef') else '')+'</p>'
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
-  z.writestr('chapters/'+filename(k),page+nav+foot)
+  write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert z.testzip() is None and len(z.namelist())==1196
+ assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)
+            for entry in z.infolist() if entry.filename.endswith('.html'))
  n=m=0
  for k in keys:
   x=z.read('chapters/'+filename(k)).decode()
