@@ -59,7 +59,7 @@ $('query').oninput=search
 let touch
 $('interlinear').addEventListener('touchstart',e=>touch=e.touches.length===1?e.touches[0]:null,{passive:true})
 $('interlinear').addEventListener('touchend',e=>{if(!touch)return;let p=e.changedTouches[0],dx=p.clientX-touch.clientX;if(Math.abs(dx)>90&&Math.abs(p.clientY-touch.clientY)<45&&!window.getSelection().toString())move(dx>0?-1:1);touch=null})
-function readTrack(name,read){
+function readTrack(name,read,src){
  const f=name.split('/').pop().toLowerCase().replace(/(-mp3)?\.mp3$/,'').replace('-o1-','-01-').replace('-1a-','-01-')
  const no=+f.slice(0,2),book=books[no-1]
  if(!book)return
@@ -70,7 +70,7 @@ function readTrack(name,read){
  if(!rows)return
  end=Math.min(end??(nums.length===1?rows.length:start),rows.length)
  if(start<1||start>end)return
- tracks.set(f,{k,start,end,read})
+ if(!tracks.has(f)||src)tracks.set(f,{k,start,end,read,src})
 }
 async function directory(file){
  const bytes=async(at,n)=>new DataView(await file.slice(at,at+n).arrayBuffer())
@@ -119,9 +119,9 @@ function openPlayer(){player.hidden=false;$('settings').hidden=true;$('importer'
 $('listen').onclick=()=>{if(!player.hidden)player.hidden=true;else openPlayer()}
 function clearLight(){document.querySelectorAll('.playing,.sounding').forEach(e=>e.classList.remove('playing','sounding'))}
 function halt(){
- serial++;speech?.cancel();audio.pause();audio.onended=null;audio.removeAttribute('src');audio.load()
+ serial++;speech?.cancel();audio.pause();audio.onended=null;audio.onerror=null;audio.removeAttribute('src');audio.load()
  if(blobURL)URL.revokeObjectURL(blobURL)
- blobURL=null;active=null;clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
+ blobURL=null;active=null;$('listen').textContent='Listen';clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
 }
 $('hidePlayer').onclick=()=>{halt();player.hidden=true}
 $('stop').onclick=halt
@@ -152,16 +152,19 @@ function say(text,v,continuous){
 }
 async function playAt(v){
  halt();let n=+v.ref.split(':')[1],t=[...tracks.values()].filter(t=>t.k===key&&t.start<=n&&t.end>=n).sort((a,b)=>b.start-a.start)[0]
- if(!t){$('importer').open=true;say(v.text,v,true);return}
+ if(!t){if(hostedLoading){$('feedback').textContent='Loading recording index. Please try again in a moment.';return}if(tracks.size){$('feedback').textContent='No recording available for this passage.';return}$('importer').open=true;say(v.text,v,true);return}
  let token=serial
  try{
-  let blob=await t.read();if(token!==serial)return
-  active=t;audio.src=blobURL=URL.createObjectURL(blob);audio.playbackRate=+$('speed').value
-  highlight(t.start,t.end);$('feedback').textContent='Recorded passage · '+tracks.size+' tracks available'
+  let src=t.src
+  if(!src){let blob=await t.read();if(token!==serial)return;src=blobURL=URL.createObjectURL(blob)}
+  active=t;audio.src=src;audio.playbackRate=+$('speed').value
+  $('listen').textContent='Audio'
+  audio.onerror=()=>{if(token===serial){clearLight();$('feedback').textContent='Recording unavailable. Check your connection and try again.';$('listen').textContent='Listen'}}
+  highlight(t.start,t.end);$('feedback').textContent=(t.start<n||t.end>playLimit)?'Playing the complete recorded clip; it includes verses outside your selection.':'Recorded Esperanto audio'
   audio.onended=()=>{if(token!==serial)return
    if($('repeat').checked){audio.currentTime=0;audio.play().catch(()=>{});return}
-   const next=[...tracks.values()].filter(x=>x.k===key&&x.start<=t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
-   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
+   const next=[...tracks.values()].filter(x=>x.k===key&&x.start===t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
+   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
   await audio.play()
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this track. Try the extracted MP3.'}
 }
@@ -236,21 +239,41 @@ $('localAudio').onclick=async()=>{
   loadedTracks()
  }catch(e){if(e.name!=='AbortError')$('feedback').textContent=e.message}
 }
+let hostedLoading=location.protocol==='https:'||location.protocol==='http:'
+function loadHosted(items){
+ if(!Array.isArray(items))return
+ for(const item of items){
+  // The manifest contains raw relative filesystem paths, never external URLs.
+  const src=typeof item==='string'?item:item?.src
+  if(typeof src!=='string'||!src.startsWith('audio/')||!/[.]mp3$/i.test(src)||src.split('/').some(p=>!p||p==='.'||p==='..'||p.includes('\\')))continue
+  const url=src.split('/').map(encodeURIComponent).join('/')
+  if(typeof item==='string')readTrack(src,null,url)
+  else{
+   const {k,start,end}=item,rows=groups.get(k)
+   if(!rows||!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>rows.length)continue
+   tracks.set('hosted:'+src,{k,start,end,src:url})
+  }
+ }
+ if(tracks.size)loadedTracks()
+}
 if(typeof window.addEventListener==='function')window.addEventListener('load',async()=>{
  try{
   if(location.protocol==='https:'||location.protocol==='http:'){
    const res=await fetch('audio-index.json',{cache:'no-store'});
    if(res.ok&&res.headers.get('content-type')?.includes('json')){
     const items=await res.json();
-    for(const src of items){if(typeof src!=='string'||!src.startsWith('audio/')||src.includes('..')||!src.endsWith('.mp3'))continue;readTrack(src,async()=>{const r=await fetch(src);if(!r.ok)throw Error('Audio unavailable');return r.blob()})}
-    if(tracks.size)loadedTracks();
+    loadHosted(Array.isArray(items)?items:items?.tracks)
    }
   }
- }catch{}
+ }catch{}finally{hostedLoading=false}
  try{
-  if(window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
+  if(!tracks.size&&window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
  }catch{}
 })
 let playLimit=Infinity
 $('playHere').onclick=()=>{ $('sectionRange').value='all';applyRange();playLimit=Infinity;playAt(groups.get(key)[0]) }
-$('playPassage').onclick=()=>{const [s,e]=range();playLimit=$('sectionRange').value==='all'?( [...tracks.values()].filter(t=>t.k===key&&t.start<=+current().ref.split(':')[1]&&t.end>=+current().ref.split(':')[1]).sort((a,b)=>b.start-a.start)[0]?.end ?? +current().ref.split(':')[1]):e;playAt($('sectionRange').value==='all'?current():groups.get(key)[s-1])}
+function playSelection(){
+ const [s,e]=range();playLimit=e;openPlayer();playAt(groups.get(key)[s-1])
+}
+$('playPassage').onclick=playSelection
+$('playSelection').onclick=playSelection

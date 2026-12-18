@@ -49,7 +49,7 @@ dialog{font-family:Georgia,serif}
 dialog button{font-family:system-ui}
 @media(max-width:480px){header{padding:13px 18px}main{padding-inline:19px}.heading h2{font-size:28px}.verse{gap:10px 10px}}
 @media print{#passageBar{display:none}}
-</style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"><meta name="theme-color" content="#315b49"></head><body><header><div><small>ESPERANTO · ENGLISH</small><h1>La Sankta Biblio</h1><small>Londona Biblio · <span id="edition">World English Bible (US)</span></small></div><a href="Start.html">Books</a></header><main><div class="toolbar"><label>Book <select id="book"></select></label><label>Chapter <select id="chapter"></select></label><label>Verse<select id="verse"></select></label><span id="scope" class="muted"></span></div><section id="settings" class="settings" hidden><label>Learning mode <select id="mode"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Esperanto <input id="size" type="range" min="16" max="42" value="24"></label><label>Gloss <input id="glossSize" type="range" min="10" max="24" value="14"></label><label>English size <input id="englishSize" type="range" min="12" max="30" value="17"></label><label><input id="showGloss" type="checkbox" checked> Glosses</label><label><input id="showASV" type="checkbox" checked> English</label><label>Translation <select id="translation"><option value="web">World English Bible (US)</option><option value="asv">ASV (1901)</option></select></label><label>Word meanings <select id="glossMode"><option value="reading">Reading</option><option value="all">All meanings</option></select></label><label>Theme <select id="theme"><option value="light">Paper</option><option value="dark">Dark</option></select></label></section><p id="notice" class="notice"></p><div id="passageBar"><label for="sectionRange">Read</label><select id="sectionRange"><option value="all">Entire chapter</option></select><button id="prevRange" aria-label="Previous passage">‹</button><button id="nextRange" aria-label="Next passage">›</button></div><article class="page"><div class="heading"><h2 id="heading"></h2><small id="range"></small></div><section id="interlinear" lang="eo"></section></article><nav class="nav"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></nav></main><div class="dock">
+</style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"><meta name="theme-color" content="#315b49"></head><body><header><div><small>ESPERANTO · ENGLISH</small><h1>La Sankta Biblio</h1><small>Londona Biblio · <span id="edition">World English Bible (US)</span></small></div><a href="Start.html">Books</a></header><main><div class="toolbar"><label>Book <select id="book"></select></label><label>Chapter <select id="chapter"></select></label><label>Verse<select id="verse"></select></label><span id="scope" class="muted"></span></div><section id="settings" class="settings" hidden><label>Learning mode <select id="mode"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Esperanto <input id="size" type="range" min="16" max="42" value="24"></label><label>Gloss <input id="glossSize" type="range" min="10" max="24" value="14"></label><label>English size <input id="englishSize" type="range" min="12" max="30" value="17"></label><label><input id="showGloss" type="checkbox" checked> Glosses</label><label><input id="showASV" type="checkbox" checked> English</label><label>Translation <select id="translation"><option value="web">World English Bible (US)</option><option value="asv">ASV (1901)</option></select></label><label>Word meanings <select id="glossMode"><option value="reading">Reading</option><option value="all">All meanings</option></select></label><label>Theme <select id="theme"><option value="light">Paper</option><option value="dark">Dark</option></select></label></section><p id="notice" class="notice"></p><div id="passageBar"><label for="sectionRange">Read</label><select id="sectionRange"><option value="all">Entire chapter</option></select><button id="prevRange" aria-label="Previous passage">‹</button><button id="nextRange" aria-label="Next passage">›</button><button id="playSelection" aria-label="Listen to selected passage">▶ Listen</button></div><article class="page"><div class="heading"><h2 id="heading"></h2><small id="range"></small></div><section id="interlinear" lang="eo"></section></article><nav class="nav"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></nav></main><div class="dock">
 <button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton" aria-expanded="false">Aa</button>
 </div>
 <dialog id="panel"><form method="dialog"><button style="float:right">Close</button></form><h2 id="ptitle"></h2>
@@ -58,12 +58,12 @@ dialog button{font-family:system-ui}
 <div id="results"></div></dialog>
 <dialog id="verseActions"><form method="dialog"><button style="float:right">Close</button></form><h2 id="vtitle"></h2><button id="bookmark"></button> <button id="hear">Listen</button><p id="reveal" lang="en"></p></dialog>
 <div id="player" hidden>
-<div class="row"><strong id="now">Esperanto audio</strong><button id="hidePlayer">Close</button></div>
+<div class="row"><strong id="now" aria-live="polite">Esperanto audio</strong><button id="hidePlayer">Close</button></div>
 <details id="importer" open><summary>Add recordings</summary>
 <p>Connect the extracted La Aŭdebla Biblio folder once. Your recordings stay on your device.</p>
 <input id="folderChoice" type="file" webkitdirectory multiple aria-label="Choose extracted audio folder"><button id="localAudio">Connect audio folder</button><small id="folderHelp">Use the extracted recordings with their original filenames.</small><input id="music" type="file" accept=".mp3,.zip" multiple><p id="stats" role="status"></p></details>
 <audio id="sound" controls preload="metadata"></audio>
-<div class="row"><button id="playHere">Play chapter</button><button id="playPassage">Play passage</button><button id="stop">Stop</button><label><input type="checkbox" id="repeat"> Loop</label><select aria-label="Speed" id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></div>
+<div class="row"><button id="playHere">Play chapter</button><button id="playPassage">Play selection</button><button id="stop">Stop</button><label><input type="checkbox" id="repeat"> Loop clip</label><select aria-label="Speed" id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></div>
 <p id="feedback" role="status"></p>
 </div>
 <dialog id="dict"><h2 id="term"></h2><p id="meaning"></p><button id="keepWord">Save word</button> <button id="speakWord">Hear word</button><p id="voiceMsg" role="status"></p><form method="dialog"><button>Close</button></form></dialog><footer><div class="credits"><h3>Acknowledgements</h3><p><a href="https://ebible.org/engwebp/copyright.htm">World English Bible</a> · American English, 66-book edition (WEBP), public domain, eBible.org. ASV (1901) · public domain.</p></div><p class="notice">Sources: <a href="https://ebible.org/details.php?id=epo">Londona Biblio</a> · <a href="https://ebible.org/eng-asv/">American Standard Version</a>. Dictionary glosses adapted from Paul Denisowski’s ESPDIC (CSV via Zach Low, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Inflected forms may show a base meaning. Glosses are draft vocabulary aids, not a second translation.  Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer><script>
@@ -167,7 +167,7 @@ $('query').oninput=search
 let touch
 $('interlinear').addEventListener('touchstart',e=>touch=e.touches.length===1?e.touches[0]:null,{passive:true})
 $('interlinear').addEventListener('touchend',e=>{if(!touch)return;let p=e.changedTouches[0],dx=p.clientX-touch.clientX;if(Math.abs(dx)>90&&Math.abs(p.clientY-touch.clientY)<45&&!window.getSelection().toString())move(dx>0?-1:1);touch=null})
-function readTrack(name,read){
+function readTrack(name,read,src){
  const f=name.split('/').pop().toLowerCase().replace(/(-mp3)?\.mp3$/,'').replace('-o1-','-01-').replace('-1a-','-01-')
  const no=+f.slice(0,2),book=books[no-1]
  if(!book)return
@@ -178,7 +178,7 @@ function readTrack(name,read){
  if(!rows)return
  end=Math.min(end??(nums.length===1?rows.length:start),rows.length)
  if(start<1||start>end)return
- tracks.set(f,{k,start,end,read})
+ if(!tracks.has(f)||src)tracks.set(f,{k,start,end,read,src})
 }
 async function directory(file){
  const bytes=async(at,n)=>new DataView(await file.slice(at,at+n).arrayBuffer())
@@ -227,9 +227,9 @@ function openPlayer(){player.hidden=false;$('settings').hidden=true;$('importer'
 $('listen').onclick=()=>{if(!player.hidden)player.hidden=true;else openPlayer()}
 function clearLight(){document.querySelectorAll('.playing,.sounding').forEach(e=>e.classList.remove('playing','sounding'))}
 function halt(){
- serial++;speech?.cancel();audio.pause();audio.onended=null;audio.removeAttribute('src');audio.load()
+ serial++;speech?.cancel();audio.pause();audio.onended=null;audio.onerror=null;audio.removeAttribute('src');audio.load()
  if(blobURL)URL.revokeObjectURL(blobURL)
- blobURL=null;active=null;clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
+ blobURL=null;active=null;$('listen').textContent='Listen';clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
 }
 $('hidePlayer').onclick=()=>{halt();player.hidden=true}
 $('stop').onclick=halt
@@ -260,16 +260,19 @@ function say(text,v,continuous){
 }
 async function playAt(v){
  halt();let n=+v.ref.split(':')[1],t=[...tracks.values()].filter(t=>t.k===key&&t.start<=n&&t.end>=n).sort((a,b)=>b.start-a.start)[0]
- if(!t){$('importer').open=true;say(v.text,v,true);return}
+ if(!t){if(hostedLoading){$('feedback').textContent='Loading recording index. Please try again in a moment.';return}if(tracks.size){$('feedback').textContent='No recording available for this passage.';return}$('importer').open=true;say(v.text,v,true);return}
  let token=serial
  try{
-  let blob=await t.read();if(token!==serial)return
-  active=t;audio.src=blobURL=URL.createObjectURL(blob);audio.playbackRate=+$('speed').value
-  highlight(t.start,t.end);$('feedback').textContent='Recorded passage · '+tracks.size+' tracks available'
+  let src=t.src
+  if(!src){let blob=await t.read();if(token!==serial)return;src=blobURL=URL.createObjectURL(blob)}
+  active=t;audio.src=src;audio.playbackRate=+$('speed').value
+  $('listen').textContent='Audio'
+  audio.onerror=()=>{if(token===serial){clearLight();$('feedback').textContent='Recording unavailable. Check your connection and try again.';$('listen').textContent='Listen'}}
+  highlight(t.start,t.end);$('feedback').textContent=(t.start<n||t.end>playLimit)?'Playing the complete recorded clip; it includes verses outside your selection.':'Recorded Esperanto audio'
   audio.onended=()=>{if(token!==serial)return
    if($('repeat').checked){audio.currentTime=0;audio.play().catch(()=>{});return}
-   const next=[...tracks.values()].filter(x=>x.k===key&&x.start<=t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
-   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
+   const next=[...tracks.values()].filter(x=>x.k===key&&x.start===t.end+1&&x.end>t.end).sort((a,b)=>b.start-a.start)[0]
+   if(next&&t.end<playLimit)playAt(groups.get(key)[t.end]);else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
   await audio.play()
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this track. Try the extracted MP3.'}
 }
@@ -344,24 +347,44 @@ $('localAudio').onclick=async()=>{
   loadedTracks()
  }catch(e){if(e.name!=='AbortError')$('feedback').textContent=e.message}
 }
+let hostedLoading=location.protocol==='https:'||location.protocol==='http:'
+function loadHosted(items){
+ if(!Array.isArray(items))return
+ for(const item of items){
+  // The manifest contains raw relative filesystem paths, never external URLs.
+  const src=typeof item==='string'?item:item?.src
+  if(typeof src!=='string'||!src.startsWith('audio/')||!/[.]mp3$/i.test(src)||src.split('/').some(p=>!p||p==='.'||p==='..'||p.includes('\\')))continue
+  const url=src.split('/').map(encodeURIComponent).join('/')
+  if(typeof item==='string')readTrack(src,null,url)
+  else{
+   const {k,start,end}=item,rows=groups.get(k)
+   if(!rows||!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>rows.length)continue
+   tracks.set('hosted:'+src,{k,start,end,src:url})
+  }
+ }
+ if(tracks.size)loadedTracks()
+}
 if(typeof window.addEventListener==='function')window.addEventListener('load',async()=>{
  try{
   if(location.protocol==='https:'||location.protocol==='http:'){
    const res=await fetch('audio-index.json',{cache:'no-store'});
    if(res.ok&&res.headers.get('content-type')?.includes('json')){
     const items=await res.json();
-    for(const src of items){if(typeof src!=='string'||!src.startsWith('audio/')||src.includes('..')||!src.endsWith('.mp3'))continue;readTrack(src,async()=>{const r=await fetch(src);if(!r.ok)throw Error('Audio unavailable');return r.blob()})}
-    if(tracks.size)loadedTracks();
+    loadHosted(Array.isArray(items)?items:items?.tracks)
    }
   }
- }catch{}
+ }catch{}finally{hostedLoading=false}
  try{
-  if(window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
+  if(!tracks.size&&window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
  }catch{}
 })
 let playLimit=Infinity
 $('playHere').onclick=()=>{ $('sectionRange').value='all';applyRange();playLimit=Infinity;playAt(groups.get(key)[0]) }
-$('playPassage').onclick=()=>{const [s,e]=range();playLimit=$('sectionRange').value==='all'?( [...tracks.values()].filter(t=>t.k===key&&t.start<=+current().ref.split(':')[1]&&t.end>=+current().ref.split(':')[1]).sort((a,b)=>b.start-a.start)[0]?.end ?? +current().ref.split(':')[1]):e;playAt($('sectionRange').value==='all'?current():groups.get(key)[s-1])}
+function playSelection(){
+ const [s,e]=range();playLimit=e;openPlayer();playAt(groups.get(key)[s-1])
+}
+$('playPassage').onclick=playSelection
+$('playSelection').onclick=playSelection
 
 render();
 if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}

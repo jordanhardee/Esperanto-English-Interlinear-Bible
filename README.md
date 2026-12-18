@@ -1,6 +1,6 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 13 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 14 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 ## Website build
 
@@ -8,13 +8,30 @@ Run `python3 build.py` from this repository. It restores the public-domain text 
 
 The website uses the public-domain World English Bible, American English 66-book edition (WEBP), as the default and includes ASV as an alternative. No NET or BSB text or recorded audio is bundled in the source or generated website. See https://ebible.org/engwebp/copyright.htm. The WEB source is bundled in numbered compressed archive parts and checked by SHA-256; if the publisher updates it, use the reviewed snapshot or explicitly update the pin.
 
-## Audio
+## Audio on the VPS
 
-The website can access original extracted La Aŭdebla Biblio MP3s on the reader's own computer. Choose Listen → Connect audio folder once in a supported browser. Chromium can retain the folder handle (it may require reconfirmation). Other browsers use a local folder selection. Files stay on the device. No upload or local web server is required.
+The existing recordings are staged in `/srv/biblio/audio` by the VPS setup script. They do not need to be downloaded again, copied, or checked into Git. Build the reader and index the recordings where they already are:
 
-If recording redistribution rights are established, a website operator can host the files under audio/ using their original names and supply an audio-index.json containing an array of relative MP3 paths. The reader automatically indexes that manifest and only retrieves the recording being played. The Internet Archive collection listing alone does not establish redistribution rights. No audio recordings or remote manifest are bundled in the release.
+```sh
+python3 build.py
+sudo install -d -m 755 /var/www/biblio
+sudo unzip -o Biblio-By-Verse.zip -d /var/www/biblio
+sudo python3 audio_index.py --audio-dir /srv/biblio/audio --output /var/www/biblio/audio-index.json --report /srv/biblio/audio-coverage.json
+```
 
-For Genesis 50, Play chapter advances through clips 1–11, 12–21 and 22–26. Play passage stops after the selected passage. The corresponding verses highlight while a clip plays. No invented word-level timings. Audio controls remain usable after returning to the reading view.
+Run from the repository. This leaves the recordings untouched. Inspect the printed coverage and the private report (`sudo cat /srv/biblio/audio-coverage.json`); rejected filenames, missing ranges and overlapping ranges need review. The index is generated from the original filenames and exact Esperanto chapter/verse bounds, not from estimated durations. The site uses same-origin relative URLs and streams the selected MP3 using native audio controls. It does not load all recordings, and the offline service worker does not cache them. The manifest also accepts the older array-of-paths format.
+
+After rights verification, configure Caddy to serve the static website from `/var/www/biblio` and route `/audio/*` (with the /audio prefix stripped) to `/srv/biblio/audio`. The existing staging directory is private (mode 0700); grant the Caddy service account only the traversal/read access needed for the indexed MP3s, and do not expose `/srv/biblio` as a document root. Do not enable directory listing. Caddy and DNS are intentionally not modified by these commands. Verify that the manifest returns JSON and that MP3 requests with a Range header return HTTP 206 before opening the beta to the public.
+
+The recording redistribution rights must be established independently: the Internet Archive collection listing alone does not grant permission. No recordings are bundled, downloaded, or published by the build or index script.
+
+Select a section using Read, then tap Listen. For Genesis 50, the expected recording ranges are 1–11, 12–21 and 22–26. Entire chapter advances through consecutive clips; selecting a section plays only its clip(s). Tapping a verse number and then Listen plays its enclosing clip, not an invented individual-verse cut. Playback highlights the actual recorded range; speed and loop controls are provided. Tapping outside the player hides the controls without stopping the recording; reopen Listen for pause/seek/stop. Missing recordings are reported instead of skipping over missing verses.
+
+For optional private offline use, Listen → Add recordings also supports original extracted MP3s or ZIPs on the reader’s own device (no upload). Chromium can retain the selected directory handle, subject to browser permission.
+
+## Audio checks
+
+After building, run `python3 test_audio.py` and `node test_audio.cjs`. These use synthetic fixtures for the index, coverage, URL escaping, selection and clip sequencing; they cannot establish the accuracy of real audio filenames or the recording contents. Verify the generated report on the server and listen to a few actual clips before release.
 
 ## Sources
 

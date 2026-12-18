@@ -1,0 +1,49 @@
+const fs=require('fs'),assert=require('assert')
+class Element{
+ constructor(){this.selectedIndex=0;this.children=[];this.dataset={};this.style={setProperty(){}};this.checked=false;this.classList={add(){},remove(){}}}
+ append(...c){this.children.push(...c)}
+ replaceChildren(...c){this.children=c}
+ scrollIntoView(){}
+ showModal(){} load(){} pause(){} play(){return Promise.resolve()} removeAttribute(k){delete this[k]} addEventListener(){} setAttribute(){}
+}
+const nodes={},document={addEventListener(){},documentElement:new Element(),getElementById:id=>nodes[id]??=new Element(),createElement:()=>new Element(),createTextNode:t=>t,querySelectorAll:()=>[]}
+const location={protocol:"file:"},window={scrollTo(){}},localStorage={getItem(k){return k==='eo-verse-reader'?'{"translation":"bsb"}':'{}'},setItem(){}}
+document.getElementById('count').value='5'
+const js=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
+eval(js+`
+(async()=>{
+ $('book').value='GEN';$('book').onchange();$('chapter').value='GEN 50';$('chapter').onchange()
+ const src='audio/Collection #1/01-genezo-50-'
+ loadHosted([
+  {k:'GEN 50',start:1,end:11,src:src+'01-11.mp3'},
+  {k:'GEN 50',start:12,end:21,src:src+'12-21.mp3'},
+  {k:'GEN 50',start:22,end:26,src:src+'22-26.MP3'},
+  {k:'GEN 50',start:27,end:28,src:src+'27-28.mp3'},
+  {k:'GEN 50',start:1,end:1,src:'audio/../bad.mp3'},
+  {k:'GEN 50',start:1,end:1,src:'https://example.org/f.mp3'}
+ ])
+ assert.equal(tracks.size,3)
+ assert.deepEqual($('sectionRange').children.map(x=>x.value),['all','1-11','12-21','22-26'])
+ $('sectionRange').value='12-21';$('sectionRange').onchange()
+ $('playSelection').onclick()
+ assert.equal(active.start,12);assert.equal(active.end,21)
+ assert.equal(audio.src,'audio/Collection%20%231/01-genezo-50-12-21.mp3')
+ assert.equal($('interlinear').children.filter(x=>!x.hidden).length,10)
+ audio.onended();assert.equal($('feedback').textContent,'End of passage.')
+ $('playHere').onclick();assert.equal(active.start,1)
+ audio.onended();assert.equal(active.start,12)
+ audio.onended();assert.equal(active.start,22)
+ audio.onended();assert.equal($('feedback').textContent,'End of chapter.')
+ $('stop').onclick();assert.equal(active,null);assert.equal(audio.src,undefined)
+ playLimit=15;playAt(groups.get(key)[14]);assert.equal(active.start,12)
+ assert($('feedback').textContent.includes('outside your selection'))
+ audio.onerror();assert($('feedback').textContent.includes('unavailable'))
+ $('stop').onclick();tracks.clear()
+ loadHosted(['audio/01-genezo-50-01-11.mp3'])
+ assert.equal(tracks.size,1)
+ $('playHere').onclick();audio.onended()
+ assert.equal($('feedback').textContent,'No following track loaded.')
+ $('stop').onclick()
+ console.log('PASS hosted direct URLs, section playback, continuous chapter, missing clip, boundaries and media error')
+})().catch(e=>{console.error(e);process.exitCode=1});
+`)
