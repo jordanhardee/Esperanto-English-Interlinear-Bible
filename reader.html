@@ -49,6 +49,63 @@ dialog{font-family:Georgia,serif}
 dialog button{font-family:system-ui}
 @media(max-width:480px){header{padding:13px 18px}main{padding-inline:19px}.heading h2{font-size:28px}.verse{gap:10px 10px}}
 @media print{#passageBar{display:none}}
+
+/* A hanging verse number and a shared text column keep the interlinear
+   lines, English verse and playback highlight aligned at every zoom. */
+#interlinear{
+ --verse-gutter:1.8rem;
+ --verse-inset:.55rem;
+}
+#interlinear .unit{
+ padding-block:.85rem 1rem;
+ padding-inline:calc(var(--verse-gutter) + var(--verse-inset)) var(--verse-inset);
+}
+#interlinear .verse{
+ position:relative;
+ font-size:var(--size);
+ gap:clamp(5px,.23em,10px) clamp(5px,.28em,10px);
+ justify-content:flex-start;
+ align-items:flex-start;
+}
+#interlinear .num{
+ position:absolute;
+ inset-inline-start:calc(-1 * var(--verse-gutter));
+ inset-block-start:.15rem;
+ width:calc(var(--verse-gutter) - .35rem);
+ min-width:0;
+ min-height:28px;
+ padding:2px 0;
+ text-align:center;
+}
+#interlinear .pair{
+ flex:0 1 auto;
+ min-width:0;
+ min-height:24px;
+ max-width:100%;
+ padding:0;
+ gap:2px;
+ line-height:1.18;
+}
+#interlinear .pair>span:first-child{
+ max-width:100%;
+ overflow-wrap:anywhere;
+ text-align:center;
+}
+#interlinear .gloss{
+ max-width:9em;
+ line-height:1.24;
+}
+#interlinear .asv{
+ margin-block:.55rem 0;
+ line-height:1.48;
+}
+#interlinear .playing{
+ box-shadow:inset 3px 0 var(--accent);
+}
+@media(max-width:480px){
+ #interlinear{--verse-inset:.35rem;--verse-gutter:1.65rem}
+ #interlinear .unit{padding-block:.7rem .85rem}
+}
 </style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"><meta name="theme-color" content="#315b49"></head><body><header><div><small>ESPERANTO · ENGLISH</small><h1>La Sankta Biblio</h1><small>Londona Biblio · <span id="edition">World English Bible (US)</span></small></div><a href="Start.html">Books</a></header><main><div class="toolbar"><label>Book <select id="book"></select></label><label>Chapter <select id="chapter"></select></label><label>Verse<select id="verse"></select></label><span id="scope" class="muted"></span></div><section id="settings" class="settings" hidden><label>Learning mode <select id="mode"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Esperanto <input id="size" type="range" min="16" max="42" value="24"></label><label>Gloss <input id="glossSize" type="range" min="10" max="24" value="14"></label><label>English size <input id="englishSize" type="range" min="12" max="30" value="17"></label><label><input id="showGloss" type="checkbox" checked> Glosses</label><label><input id="showASV" type="checkbox" checked> English</label><label>Translation <select id="translation"><option value="web">World English Bible (US)</option><option value="asv">ASV (1901)</option></select></label><label>Word meanings <select id="glossMode"><option value="reading">Reading</option><option value="all">All meanings</option></select></label><label>Theme <select id="theme"><option value="light">Paper</option><option value="dark">Dark</option></select></label></section><p id="notice" class="notice"></p><div id="passageBar"><label for="sectionRange">Read</label><select id="sectionRange"><option value="all">Entire chapter</option></select><button id="prevRange" aria-label="Previous passage">‹</button><button id="nextRange" aria-label="Next passage">›</button><button id="playSelection" aria-label="Listen to selected passage">▶ Listen</button></div><article class="page"><div class="heading"><h2 id="heading"></h2><small id="range"></small></div><section id="interlinear" lang="eo"></section></article><nav class="nav"><button id="prev">← Previous</button><span id="position" aria-live="polite"></span><button id="next">Next →</button></nav></main><div class="dock">
 <button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton" aria-expanded="false">Aa</button>
 </div>

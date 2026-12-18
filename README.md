@@ -1,6 +1,6 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 14.1 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 14.2 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 ## Website build
 
