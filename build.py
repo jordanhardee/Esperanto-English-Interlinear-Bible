@@ -1,4 +1,4 @@
-"""Build the website and desktop assets locally, without a server."""
+"""Build the static website files."""
 from pathlib import Path
 import sys,subprocess,zipfile,io
 p=Path(__file__).resolve().parent
@@ -9,5 +9,4 @@ if not (p/'inputs/epo_vpl.txt').exists():
 def run(*args):subprocess.run([sys.executable,*args],cwd=p,check=True)
 if len(list((p/'net-source').glob('*.json')))!=66:run('fetch_net.py','net-source')
 run('upgrade.py');run('reader.py');run('pack.py')
-with zipfile.ZipFile(p/'Biblio-By-Verse.zip') as z:z.extractall(p/'desktop/site')
-print('Built Biblio-By-Verse.zip and desktop/site.')
+print('Built Biblio-By-Verse.zip. Extract its contents to a static web host.')

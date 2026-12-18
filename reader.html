@@ -328,21 +328,15 @@ function loadedTracks(){
  if(tracks.size)$('importer').open=false
  sectionOptions()
 }
-// Native app and supported browser folder access. Never upload recordings.
+// Supported browser folder access. Never upload recordings.
 const audioDB=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('biblio-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('folders');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 async function folderRecord(value){
  const db=await audioDB();
  return new Promise((resolve,reject)=>{const tx=db.transaction('folders',value?'readwrite':'readonly'),store=tx.objectStore('folders'),r=value?store.put(value,'audio'):store.get('audio');tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>{db.close();reject(tx.error)}})
 }
 async function walkFolder(dir){for await(const [name,entry] of dir.entries()){if(entry.kind==='directory')await walkFolder(entry);else if(/\.mp3$/i.test(name))readTrack(name,()=>entry.getFile())}}
-async function nativeTracks(choose=false){
- const files=await window.biblioAudio.list(choose)
- for(const {id,name} of files)readTrack(name,async()=>new Blob([await window.biblioAudio.read(id)],{type:'audio/mpeg'}))
- loadedTracks()
-}
 $('localAudio').onclick=async()=>{
  try{
-  if(window.biblioAudio){await nativeTracks(true);return}
   if(!window.showDirectoryPicker){$('folderChoice').click();return}
   let dir;try{dir=await folderRecord()}catch{}
   if(dir&&await dir.queryPermission({mode:'read'})!=='granted'&&await dir.requestPermission({mode:'read'})!=='granted')dir=null
@@ -353,7 +347,16 @@ $('localAudio').onclick=async()=>{
 }
 if(typeof window.addEventListener==='function')window.addEventListener('load',async()=>{
  try{
-  if(window.biblioAudio){$('folderHelp').textContent='Put the extracted MP3 folders inside audio beside the application, or connect another folder.';await nativeTracks();return}
+  if(location.protocol==='https:'||location.protocol==='http:'){
+   const res=await fetch('audio-index.json',{cache:'no-store'});
+   if(res.ok&&res.headers.get('content-type')?.includes('json')){
+    const items=await res.json();
+    for(const src of items){if(typeof src!=='string'||!src.startsWith('audio/')||src.includes('..')||!src.endsWith('.mp3'))continue;readTrack(src,async()=>{const r=await fetch(src);if(!r.ok)throw Error('Audio unavailable');return r.blob()})}
+    if(tracks.size)loadedTracks();
+   }
+  }
+ }catch{}
+ try{
   if(window.showDirectoryPicker){const dir=await folderRecord();if(dir&&await dir.queryPermission({mode:'read'})==='granted'){await walkFolder(dir);loadedTracks()}else if(dir)$('localAudio').textContent='Reconnect audio folder'}
  }catch{}
 })
