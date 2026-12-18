@@ -1,6 +1,6 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 14.2 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 14.3 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 ## Website build
 
@@ -36,3 +36,38 @@ After building, run `python3 test_audio.py` and `node test_audio.cjs`. These use
 ## Sources
 
 Londona Biblio and ASV from https://ebible.org/ (public domain). The WEB is supplied by https://ebible.org/Scriptures/engwebp_vpl.zip (public domain). WEB Romans 14:24–26 aligns with Esperanto Romans 16:25–27 and is labeled with its original WEB references; four empty WEB main-text verses are retained as gaps. Dictionary-derived learning aids are AI-assisted and provisional. See ATTRIBUTION.md for prior source credits and license details.
+
+## Bilingual audio beta (historical WEB)
+
+The additional **Historical WEB** text is the public-domain edition preserved in [Project Gutenberg #8294](https://www.gutenberg.org/ebooks/8294), not the current WEBP. The pinned source is compressed in `data/historic-web.txt.gz.part*`; `historical_web.py` removes editorial footnotes and maps the Romans doxology to the reader's references. The modern WEBP and ASV remain available.
+
+English narration is David Williams (original recording public domain), verse segmentation by Kyubyong Park in [The World English Bible speech dataset](https://www.kaggle.com/datasets/bryanpark/the-world-english-bible-speech-dataset). The dataset and re-encoded clips are treated as **CC BY-NC-SA 4.0**, for this noncommercial beta. No audio or dataset transcript is bundled in Git. Transcript identity is pinned by SHA-256.
+
+On a Mac with Python 3 and FFmpeg (`brew install ffmpeg`), download the dataset from Kaggle onto local storage, not the VPS. Keep the original ZIP and the separately downloaded transcript ZIP. From this repository:
+
+```sh
+python3 prepare_web_audio.py ~/Downloads/transcript.txt.zip
+# Read web-audio-audit.json first. Small 12-clip listening pilot:
+python3 prepare_web_audio.py ~/Downloads/transcript.txt.zip \
+  --source ~/Downloads/the-world-english-bible-speech-dataset.zip \
+  --output web-audio-pilot --book GEN --limit 12 --accept-gaps
+# After listening/rights review, encode the transcript-matching corpus:
+python3 prepare_web_audio.py ~/Downloads/transcript.txt.zip \
+  --source ~/Downloads/the-world-english-bible-speech-dataset.zip \
+  --output web-audio-staging --accept-gaps
+```
+
+The encoder reads individual WAVs from the ZIP without unpacking the entire collection. Output is mono MP3 at 32 kbps (approximately 1 GiB plus filesystem overhead), with `web-audio-index.json` and attribution. The report identifies the 19 missing nonblank references, two duplicated references, one transcript wording/segmentation mismatch and four blank historical verses. No inferred clips or silently substituted text are published. A transcript match is not a listening verification; review representative samples before release.
+
+After confirming space with `df -h` (reserve at least 1 GiB for the OS), transfer **only** the staged MP3 directory and manifest via Tailscale SFTP or rsync to a staging location on the server. Install the directory as `/var/www/biblio/audio-web` and manifest as `/var/www/biblio/web-audio-index.json` after verifying permissions, license and manifest/MP3 HTTP access. Never expose the original corpus or private audit report. Existing Esperanto audio and Caddy routes are unchanged. The reader offers English only, Esperanto only, English then Esperanto, and the reverse; alternate modes play complete matching Esperanto recorded sections until there are verified verse cuts. Missing audio stops playback with a visible message. The English audio manifest and files are optional; the site still works without them.
+
+## Esperanto verse alignment: offline listening pilot
+
+Do not use an LLM to invent timestamps. The [Vosk Esperanto model](https://alphacephei.com/vosk/models) is a small CPU-based speech recognizer (42 MB, Apache 2.0). Download and extract `vosk-model-small-eo-0.42.zip` from that page on a local machine. Use a Python environment with `pip install vosk` and FFmpeg. First build the site or restore `inputs/epo_vpl.txt`, then choose **one** normally indexed Esperanto recording:
+
+```sh
+python3 align_esperanto.py /path/to/01-genezo-50-01-11.mp3 \
+  --model /path/to/vosk-model-small-eo-0.42
+```
+
+It recognizes word timestamps and compares them to the exact Esperanto text. It emits conservative candidate verse intervals in `esperanto-alignment-pilot.json` with confidence and matching coverage; no source audio is altered, no clips are published and no cloud/LLM calls are made. Listen at the candidate boundaries and check proper names, gaps and truncated words. If the pilot is good, test several speakers/books and then scale up, retaining the original human narration. A larger Esperanto CTC acoustic model is a fallback if Vosk has difficulty. Prefer a reviewed timestamp index or replacement clips rather than keeping duplicate full-size audio on the VPS. The pilot is not yet validated on the real recordings; rights to redistribute the Esperanto recordings and derivatives must still be verified.

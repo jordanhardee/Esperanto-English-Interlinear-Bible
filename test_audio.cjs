@@ -72,6 +72,34 @@ eval(js+`
  $('playHere').onclick();assert($('feedback').textContent.includes('not yet verified'))
  assert($('sectionRange').children[1].textContent.includes('unverified'))
  $('stop').onclick()
+
+ // English-only and paired playback must cover the actual Esperanto clip,
+ // not assume the original recordings have individual verse boundaries.
+ tracks.clear();webTracks.clear()
+ $('book').value='GEN';$('book').onchange();$('chapter').value='GEN 50';$('chapter').onchange()
+ loadHosted([clip('GEN 50',1,2),clip('GEN 50',3,4)])
+ loadWebHosted({version:1,edition:'historical-web',tracks:[
+  {ref:'GEN 50:1',src:'audio-web/GEN/50/1.mp3'},
+  {ref:'GEN 50:2',src:'audio-web/GEN/50/2.mp3'},
+  {ref:'GEN 50:3',src:'https://example.com/3.mp3'}
+ ]})
+ assert.equal(webTracks.size,2)
+ $('audioMode').value='en-eo';$('audioMode').onchange()
+ assert.equal($('translation').value,'historic')
+ $('playHere').onclick()
+ assert.equal(active.language,'English');assert.equal(active.start,1)
+ audio.onended();assert.equal(active.start,2)
+ audio.onended();assert.equal(active.language,'Esperanto');assert.equal(active.end,2)
+ audio.onended();assert($('feedback').textContent.includes('gap'));assert.equal(active,null)
+ $('audioMode').value='eo-en';$('audioMode').onchange();$('playHere').onclick()
+ assert.equal(active.language,'Esperanto')
+ audio.onended();assert.equal(active.language,'English');assert.equal(active.start,1)
+ audio.onended();assert.equal(active.start,2)
+ $('stop').onclick()
+ $('audioMode').value='en';$('audioMode').onchange();playLimit=1;playAt(groups.get(key)[0])
+ assert.equal(active.language,'English');audio.onended();assert.equal($('feedback').textContent,'End of passage.')
+ $('audioMode').value='eo';$('audioMode').onchange()
+ console.log('PASS bilingual order, exact English references, unsafe URL rejection and gap handling')
  console.log('PASS VPS overlap cases, alternate clip choice and provisional notice')
  console.log('PASS hosted direct URLs, section playback, continuous chapter, missing clip, boundaries and media error')
 })().catch(e=>{console.error(e);process.exitCode=1});

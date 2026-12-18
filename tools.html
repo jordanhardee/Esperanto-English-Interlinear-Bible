@@ -11,6 +11,8 @@
 <details id="importer" open><summary>Add recordings</summary>
 <p>Connect the extracted La Aŭdebla Biblio folder once. Your recordings stay on your device.</p>
 <input id="folderChoice" type="file" webkitdirectory multiple aria-label="Choose extracted audio folder"><button id="localAudio">Connect audio folder</button><small id="folderHelp">Use the extracted recordings with their original filenames.</small><input id="music" type="file" accept=".mp3,.zip" multiple><p id="stats" role="status"></p></details>
+<div class="row"><label>Playback <select id="audioMode"><option value="eo">Esperanto only</option><option value="en">English only</option><option value="en-eo">English → Esperanto</option><option value="eo-en">Esperanto → English</option></select></label><label><input type="checkbox" id="continueAudio"> Continue across chapters</label></div>
+<small id="webAudioCredits" hidden>English: David Williams · <a href="https://www.kaggle.com/datasets/bryanpark/the-world-english-bible-speech-dataset">Kyubyong Park dataset</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · compressed, transcript-matched; audio unverified.</small>
 <audio id="sound" controls preload="metadata"></audio>
 <div class="row"><button id="playHere">Play chapter</button><button id="playPassage">Play selection</button><button id="stop">Stop</button><label><input type="checkbox" id="repeat"> Loop clip</label><select aria-label="Speed" id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></div>
 <p id="feedback" role="status"></p>

@@ -11,7 +11,8 @@ function afterRender(){
 function go(r){key=r.split(':')[0];render();$('verse').value=String(+r.split(':')[1]-1);$('verse').onchange()}
 function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
- $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.web)||'No main-text verse at this number.'
+ $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:$('translation').value==='historic'?v.historic:v.web)||'No main-text verse at this number.'
+ if($('translation').value==='historic'&&v.historicRef)$('reveal').append(el('small',' · Historical WEB '+label(v.historicRef),'muted'))
  if($('translation').value==='web'&&v.webRef)$('reveal').append(el('small',' · WEB '+label(v.webRef),'muted'))
  let on=db.marks.includes(v.ref)
  $('bookmark').textContent=on?'Remove bookmark':'Bookmark'
@@ -49,10 +50,10 @@ let searchIndex
 function search(){
  list.replaceChildren();let q=fold($('query').value.trim())
  if(!q){$('matches').textContent='Search both languages, or enter a reference like John 3:16.';return}
- searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.web,v.asv,v.webRef?label(v.webRef):""] .map(fold))
+ searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.web,v.asv,v.webRef?label(v.webRef):"",v.historic||''] .map(fold))
  let total=0
  searchIndex.forEach((a,i)=>{let n=a.findIndex(s=>s.includes(q));if(n<0||++total>60)return
- let v=DATA.verses[i];result(v.ref,label(v.ref),(n===2||n===4)?v.web+(v.webRef?' (WEB '+label(v.webRef)+')':' (WEB)'):n===3?v.asv+' (ASV)':v.text)})
+ let v=DATA.verses[i];result(v.ref,label(v.ref),(n===2||n===4)?v.web+(v.webRef?' (WEB '+label(v.webRef)+')':' (WEB)'):n===3?v.asv+' (ASV)':n===5?v.historic+' (historical WEB)':v.text)})
  $('matches').textContent=total+(total===1?' match':' matches')+(total>60?' · first 60 shown':'')
 }
 $('query').oninput=search
@@ -172,6 +173,7 @@ function audioPlan(clips,n,limit){
 const chapterTracks=()=>[...tracks.values()].filter(t=>t.k===key)
 function trackAt(n,limit){return audioPlan(chapterTracks(),n,Math.min(limit,groups.get(key).length))[0]}
 async function playAt(v,continuing=false){
+ if(audioMode()!=='eo')return playMixed(v);
  halt();let n=+v.ref.split(':')[1],t=trackAt(n,playLimit)
  if(!t){if(hostedLoading){$('feedback').textContent='Loading recording index. Please try again in a moment.';return}if(tracks.size){$('feedback').textContent='No recording available for this passage.';return}$('importer').open=true;say(v.text,v,true);return}
  let token=serial
@@ -190,7 +192,7 @@ async function playAt(v,continuing=false){
   audio.onended=()=>{if(token!==serial)return
    if($('repeat').checked){audio.currentTime=0;audio.play().catch(()=>{});return}
    const next=t.end<playLimit&&t.end<groups.get(key).length&&trackAt(t.end+1,playLimit)
-   if(next)playAt(groups.get(key)[t.end],true);else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
+   if(next)playAt(groups.get(key)[t.end],true);else if(t.end===groups.get(key).length&&advanceAudioChapter())return;else{clearLight();$('listen').textContent='Listen';$('feedback').textContent=t.end>=playLimit?'End of passage.':t.end===groups.get(key).length?'End of chapter.':'No following track loaded.'}}
   await audio.play()
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this track. Try the extracted MP3.'}
 }
@@ -288,9 +290,84 @@ function loadHosted(items){
  }
  if(tracks.size)loadedTracks()
 }
+const webTracks=new Map()
+const audioMode=()=>['en','en-eo','eo-en'].includes($('audioMode').value)?$('audioMode').value:'eo'
+function loadWebHosted(manifest){
+ if(manifest?.version!==1||manifest.edition!=='historical-web'||!Array.isArray(manifest.tracks))return
+ for(const t of manifest.tracks){
+  const m=/^([A-Z0-9]+) (\d+):(\d+)$/.exec(t?.ref||'')
+  if(!m||!groups.get(m[1]+' '+m[2])?.[+m[3]-1])continue
+  if(t.src!=='audio-web/'+m[1]+'/'+m[2]+'/'+m[3]+'.mp3')continue
+  webTracks.set(t.ref,{k:m[1]+' '+m[2],start:+m[3],end:+m[3],src:t.src,language:'English'})
+ }
+ $('webAudioCredits').hidden=!webTracks.size
+}
+async function loadEnglishAudio(){
+ try{
+  const r=await fetch('web-audio-index.json',{cache:'no-store'})
+  if(r.ok&&r.headers.get('content-type')?.includes('json'))loadWebHosted(await r.json())
+ }catch{}
+}
+$('audioMode').onchange=()=>{
+ halt()
+ if(audioMode()!=='eo'&&$('translation').value!=='historic'){
+  $('translation').value='historic';$('translation').oninput()
+ }
+}
+function advanceAudioChapter(){
+ if(playLimit!==Infinity||!$('continueAudio').checked||keys.indexOf(key)===keys.length-1)return false
+ key=keys[keys.indexOf(key)+1];render();playAt(groups.get(key)[0]);return true
+}
+function mixedUnit(n){
+ const mode=audioMode(),eo=mode==='en'?null:trackAt(n,playLimit)
+ if(mode!=='en'&&!eo)return {error:'No Esperanto recording for this passage.'}
+ const start=eo?eo.start:n,end=eo?eo.end:n,english=[]
+ for(let i=start;i<=end;i++){
+  const t=webTracks.get(key+':'+i)
+  if(!t)return {error:'English recording unavailable for '+label(key+':'+i)+'. Playback stopped at the gap.'}
+  english.push(t)
+ }
+ if(mode==='en')return {items:english,start,end}
+ const t={...eo,language:'Esperanto'}
+ return {items:mode==='en-eo'?[...english,t]:[t,...english],start,end,provisional:eo.provisional}
+}
+async function playMixed(v){
+ halt()
+ const n=+v.ref.split(':')[1],plan=mixedUnit(n)
+ if(plan.error){$('feedback').textContent=plan.error;return}
+ const token=serial
+ const warnings=[]
+ if(plan.provisional)warnings.push('Esperanto mapping unverified.')
+ if(plan.start<n||plan.end>playLimit)warnings.push('Full Esperanto recording includes verses outside selection or overlapping verses.')
+ async function step(i){
+  if(token!==serial)return
+  if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}
+  const t=plan.items[i]
+  try{
+   let src=t.src
+   if(!src){const blob=await t.read();if(token!==serial)return;src=blobURL=URL.createObjectURL(blob)}
+   active=t;audio.src=src;audio.playbackRate=+$('speed').value
+   highlight(t.start,t.end);$('now').textContent=t.language+' · '+$('now').textContent
+   $('listen').textContent='Audio'
+   $('feedback').textContent=[t.language==='English'?'Historical WEB · transcript matched, audio unverified.':'Recorded Esperanto audio.',...warnings].join(' ')
+   audio.onerror=()=>{if(token===serial){halt();$('feedback').textContent='Recording unavailable. Playback stopped.'}}
+   audio.onended=()=>{
+    if(token!==serial)return
+    if(i+1<plan.items.length){step(i+1);return}
+    if($('repeat').checked){step(0);return}
+    if(plan.end<playLimit&&plan.end<groups.get(key).length){playMixed(groups.get(key)[plan.end]);return}
+    if(plan.end===groups.get(key).length&&advanceAudioChapter())return
+    halt();$('feedback').textContent=plan.end>=playLimit?'End of passage.':'End of chapter.'
+   }
+   await audio.play()
+  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play recording. Playback stopped.'}
+ }
+ return step(0)
+}
 if(typeof window.addEventListener==='function')window.addEventListener('load',async()=>{
  try{
   if(location.protocol==='https:'||location.protocol==='http:'){
+   void loadEnglishAudio();
    const res=await fetch('audio-index.json',{cache:'no-store'});
    if(res.ok&&res.headers.get('content-type')?.includes('json')){
     const items=await res.json();

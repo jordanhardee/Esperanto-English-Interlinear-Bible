@@ -76,6 +76,8 @@ from reading import compile_choices
 print(compile_choices(data,P/"reading-choices.csv"))
 from web_layer import attach
 attach(data)
+from historical_web import attach as attach_historical
+attach_historical(data)
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 assert json.loads(payload)==data
 (P/'index.html').write_text((P/'reader.html').read_text().replace('__DATA__',payload))

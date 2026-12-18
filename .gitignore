@@ -8,3 +8,7 @@ net-source/
 index.html
 Biblio-By-Verse.zip
 *.log
+web-audio-audit.json
+web-audio-pilot/
+web-audio-staging/
+esperanto-alignment-pilot.json

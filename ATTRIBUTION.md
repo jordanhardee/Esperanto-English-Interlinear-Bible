@@ -63,3 +63,8 @@ ESPDIC by Paul Denisowski via Zach Low (https://www.zachlow.com/), CC BY 3.0 htt
 ReVo contributors, https://github.com/revuloj/revo-fonto/tree/57ef73a06f2464bc56e505e3e9a672895bebb2b5 (see sources/ReVo-LICENSE). To regenerate the compact lookup run python sources/import_revo.py with the extracted revo directory as its argument. A headword can lack English equivalents.
 
 Parseo, https://github.com/Rieselhilfe/parseo/tree/39dbb99168d2a144782188e96416b850a9d7b017 (see sources/parseo/LICENSE). Runtime sources and precomputed analyses included. Optional regeneration uses sources/parse_words.py with lark, fire and rich. A possible segmentation alone cannot establish meaning.
+
+## Historical WEB audio beta
+- Historical World English Bible text: public domain, preserved in Project Gutenberg eBook #8294 (https://www.gutenberg.org/ebooks/8294), pinned source with original Gutenberg notices retained. Verse extraction removes the original editorial footnotes; historical text is displayed separately from the contemporary WEBP. The Romans doxology is cross-referenced to the Esperanto numbering.
+- David Williams narration (public-domain original): https://www.audiotreasure.com/webindex.htm. Verse segmentation by Kyubyong Park: https://www.kaggle.com/datasets/bryanpark/the-world-english-bible-speech-dataset. Dataset license CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); the staged re-encoded MP3s retain that license and credit, and are not included in the repository.
+- Vosk Esperanto model: https://alphacephei.com/vosk/models, Apache 2.0. Used only for the optional local alignment pilot; no model weights or recording derivatives included.
