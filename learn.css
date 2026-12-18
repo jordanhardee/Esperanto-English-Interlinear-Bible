@@ -58,7 +58,7 @@ dialog button{font-family:system-ui}
 #interlinear .verse{
  position:relative;
  font-size:var(--size);
- gap:clamp(5px,.23em,10px) clamp(5px,.28em,10px);
+ gap:clamp(5px,.23em,10px) clamp(4px,.22em,9px);
  justify-content:flex-start;
  align-items:flex-start;
 }
@@ -87,7 +87,11 @@ dialog button{font-family:system-ui}
  text-align:center;
 }
 #interlinear .gloss{
- max-width:9em;
+ /* Let the longest gloss word size the column, then wrap longer phrases. */
+ width:min-content;
+ min-width:100%;
+ max-width:100%;
+ overflow-wrap:break-word;
  line-height:1.24;
 }
 #interlinear .asv{

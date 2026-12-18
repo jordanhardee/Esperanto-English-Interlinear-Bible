@@ -10,6 +10,17 @@ with sync_playwright() as p:
     browser = p.chromium.launch(**args)
     page = browser.new_page()
     page.goto(Path('index.html').resolve().as_uri())
+    page.locator('#glossMode').select_option('all', force=True)
+    word = page.locator('#interlinear .unit').nth(1).locator('.pair').filter(has_text='senforma')
+    wraps = word.evaluate('''pair=>{
+        const gloss=pair.querySelector('.gloss');
+        const range=document.createRange();
+        range.selectNodeContents(gloss);
+        const lines=new Set([...range.getClientRects()].map(rect=>rect.top));
+        return gloss.textContent.includes('/') && lines.size>1 &&
+            pair.getBoundingClientRect().width <= pair.firstElementChild.getBoundingClientRect().width+1;
+    }''')
+    assert wraps, 'The full gloss for senforma should wrap within the Esperanto word width'
     for width in (320, 390, 768, 1280):
         page.set_viewport_size({'width': width, 'height': 800})
         for size, gloss in ((16, 10), (24, 14), (42, 24)):
