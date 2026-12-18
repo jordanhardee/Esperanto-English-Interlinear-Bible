@@ -58,7 +58,7 @@ def main():
             continue
         for v in report['verses']:
             ref=v['ref']
-            if counts[ref]!=1 or v['status']!='candidate_listen_required':
+            if counts[ref]!=1 or ref in summary.get('overlapping_refs',{}) or v['status']!='candidate_listen_required':
                 skipped.append({'ref':ref,'reason':'overlap or unresolved boundary'})
                 continue
             m=re.fullmatch(r'([A-Z0-9]+) (\d+):(\d+)',ref)

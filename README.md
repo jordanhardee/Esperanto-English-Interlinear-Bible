@@ -146,3 +146,14 @@ python align_esperanto_ctc.py /path/to/sample --output ctc-pilot.json --limit 10
 ```
 
 The first run downloads model weights; inference is local. `--chunk-seconds 10` reduces device memory usage if necessary. The report contains provisional intervals, per-verse metrics, acoustic boundaries, input hashes, and errors; no audio is modified. The CTC path implementation was exercised on synthetic repeated-letter data, but the model and thresholds have not yet been validated on real recordings.
+
+### GPU full corpus (provisional)
+
+The first ten Genesis recordings gave 77/77 CTC candidates on the user's GTX 1660 Ti in 24.57 s of processing (17.8 minutes of audio), versus 45/77 Vosk candidates. This is candidate coverage, not measured boundary accuracy. The full batch uses exactly the same score/cut checks and produces an atomic per-track report, resumable by source hash, model revision, text hash and processing settings. It explicitly counts missing references, rejected filenames, overlapping references, and failures. No generated files are published.
+
+```sh
+python download_esperanto_audio.py ~/biblio-audio --downloads ~/biblio-downloads
+python align_esperanto_ctc_batch.py ~/biblio-audio --output ~/biblio-ctc-review --all --offline
+```
+
+Use the existing CUDA environment and cached model. The download checks all five original ZIPs against Archive.org metadata and deletes each ZIP only after extraction. The alignment generates no MP3s; its report format is compatible with the provisional MP3 exporter. Wait for the coverage report before exporting. The full-corpus wrapper has been tested on synthetic discovery and summary fixtures, not on the user's entire corpus.
