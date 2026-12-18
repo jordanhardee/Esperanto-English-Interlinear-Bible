@@ -2,7 +2,7 @@ const {app,BrowserWindow,ipcMain,dialog,shell}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path');
 let window,files=new Map();
 const settings=()=>path.join(app.getPath('userData'),'audio-folder.json');
-const bundledRoot=()=>app.isPackaged?(process.platform==='darwin'?path.resolve(process.execPath,'../../../..'):path.dirname(process.execPath)):path.resolve(__dirname,'..');
+const bundledRoot=()=>process.env.BIBLIO_ROOT||(!process.defaultApp&&app.isPackaged?(process.platform==='darwin'?path.resolve(process.execPath,'../../../..'):path.dirname(process.execPath)):path.resolve(__dirname,'..'));
 async function scan(root){
  const list=[];
  async function walk(dir){let entries;try{entries=await fs.readdir(dir,{withFileTypes:true})}catch{return}

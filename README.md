@@ -3,6 +3,7 @@
 Esperanto–English interlinear Bible, version 11 beta. A book-like reader with tapped definitions, full-chapter and passage reading, search, bookmarks, learning modes and offline operation. All 66 books are supported.
 
 ## Run or build
+nThe prebuilt Apple Silicon bundle opens with Launch-Biblio.command. Put the extracted recording directories in audio/ beside the launcher. Keep Electron.app and Biblio-app beside the launcher. No server or network access is needed for reading.
 
 The website release opens directly with Interactive.html, and can also be deployed to an HTTPS static website. The desktop application runs from local files without a web server.
 
