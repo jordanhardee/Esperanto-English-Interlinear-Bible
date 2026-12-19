@@ -60,17 +60,18 @@ def recover(original,variants,samples):
         timing_agrees=(max(left)-min(left)<=.15 and max(right)-min(right)<=.15)
         voices_ok=all(text_ok(r[i]) and text_ok(r[i+1]) for r in rows)
         compatible=(timing_agrees and overlap_hi>=overlap_lo and voices_ok)
+        diagnostics=dict(timing_agrees=bool(timing_agrees),neighbor_text_ok=bool(voices_ok),mutual_gap_seconds=round(overlap_hi-overlap_lo,3))
         if oldcut is not None:
             # Preserve all original cuts; never move an accepted boundary.
             cuts.append(oldcut)
             evidence.append(dict(after=b["after"],before=b["before"],cut_seconds=oldcut,
-                                 reason="original cut",compatible=bool(compatible and overlap_lo<=oldcut<=overlap_hi)))
+                                 reason="original cut",compatible=bool(compatible and overlap_lo<=oldcut<=overlap_hi),**diagnostics))
             continue
         valley=quiet_valley(samples,overlap_lo,overlap_hi) if compatible else None
         cuts.append(valley["cut_seconds"] if valley else None)
         evidence.append(dict(after=b["after"],before=b["before"],
                              reason="agreed acoustic valley" if valley else "no agreed acoustic valley",
-                             compatible=bool(valley),**(valley or {"cut_seconds":None})))
+                             compatible=bool(valley),**diagnostics,**(valley or {"cut_seconds":None})))
     cuts.append(original["duration_seconds"])
     results=[]
     for i,v in enumerate(old):
