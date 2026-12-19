@@ -63,3 +63,7 @@ ESPDIC by Paul Denisowski via Zach Low (https://www.zachlow.com/), CC BY 3.0 htt
 ReVo contributors, https://github.com/revuloj/revo-fonto/tree/57ef73a06f2464bc56e505e3e9a672895bebb2b5 (see sources/ReVo-LICENSE). To regenerate the compact lookup run python sources/import_revo.py with the extracted revo directory as its argument. A headword can lack English equivalents.
 
 Parseo, https://github.com/Rieselhilfe/parseo/tree/39dbb99168d2a144782188e96416b850a9d7b017 (see sources/parseo/LICENSE). Runtime sources and precomputed analyses included. Optional regeneration uses sources/parse_words.py with lark, fire and rich. A possible segmentation alone cannot establish meaning.
+
+## Esperanto audio recordings
+
+The human recordings are from the [Aŭdebla Biblio](https://archive.org/details/audeblabiblio) volunteer project coordinated by Dr. Ken Caviness at Southern Adventist University (2011–2013). John Beckett and collaborators developed the original listening website. See the [archived original website](https://web.archive.org/web/20130604054641/http://hw.cs.southern.edu/eb/) and the [university's 2012 project article](https://www.southern.edu/administration/marketing/docs/columns/2012_Fall.pdf#page=24). Thanks to every volunteer reader and contributor. Biblio's alignment and segmentation are independent modifications. No explicit license for redistribution or derivatives of the recordings has been located; the public-domain status of the underlying Scripture does not establish the recording rights.
