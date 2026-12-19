@@ -169,3 +169,18 @@ python3 listen_esperanto_pilot.py ~/biblio-audio ~/biblio-compact-decode-integra
 ```
 
 The pilot selects consecutive passages in five areas of the Bible (where eligible), 20 reproducibly random alignment candidates, and every still-unintegrated, exact dual-model Conformer candidate. It checks the report, pinned text and selected source hashes, copies the original recordings unchanged, and cuts 24 kHz mono, 48 kbps MP3s using the same FFmpeg function as `export_esperanto_candidates.py`. The ZIP contains `index.html`, the original recordings, actual verse MP3s and a private manifest. Transfer the ZIP privately to a listening computer and unzip it; open `index.html` to compare each original passage with individual and sequential verse playback. Download listening notes after review. Use a new output name for a repeated pilot. No generated replacement narration is included. Test the encoder/packaging against synthetic audio with `python3 test_listen_pilot.py`; that is not a substitute for listening to the real recordings. Do not publish a pilot or claim human verification based on model scores alone.
+
+### Complete local verse export (staged, not deployed)
+
+After the human listening pilot, use the Debian Esperanto RHVoice package to synthesize the remaining missing verses locally. The voice is Spomenka, a statistical speech synthesizer; listen to the actual synthetic outputs and review its licensing before publication.
+
+```sh
+sudo apt install rhvoice rhvoice-esperanto ffmpeg
+python3 export_esperanto_full.py ~/biblio-audio ~/biblio-compact-decode-integrated \\
+  --conformer ~/biblio-conformer-review.json \\
+  --output ~/biblio-verse-export --jobs 4
+````
+
+The exporter checks the expected plan (31,102 verses, 30,850 human candidates and 252 synthetic replacements); if it differs, it stops before generating files. Use `--synthetic-only` for just the synthetic portion and rerun the identical command without that option to resume. The full command synthesizes the gaps first and writes `synthetic-listening-samples.zip` containing actual exported MP3 samples. It then cuts the human recordings with the same FFmpeg settings as the listening pilot (24 kHz mono, 48 kbps). It retains the original silence within each candidate interval and does not perform silence-removal. Each resulting MP3 is fully decoded, checked and hashed, and interrupted exports resume against an immutable plan. The final `audio-index.json` uses the existing hosted reader's format, with one track per verse and deterministic paths such as `audio/01-GEN/001/01-GEN-001-001.mp3`; the per-track narration kind is included for the next reader update. No site is deployed. Keep the private audit and plan files off the public host. Spot-check synthetic pronunciations and continuous playback in a private staging site, and confirm recording and voice redistribution rights before publication. Independent MP3 loading can introduce pauses on the current browser player even when candidate intervals are contiguous.
+
+Run `python3 test_export_esperanto_full.py` to test the export logic with small generated tones (not actual speech).
