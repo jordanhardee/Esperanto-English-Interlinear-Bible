@@ -21,8 +21,14 @@ from recover_esperanto_anchored import regions, decode_source, clip_samples, ins
 from recover_esperanto_ctc import quiet_valley, text_ok
 from recover_esperanto_ctc_batch import safe, merge
 from recover_esperanto_second_model import MODEL as SECONDARY, edge_matches, short_valley
+from pilot_esperanto_mms import MODEL as MMS, load_mms, inspect_mms
 
 CANDIDATE="candidate_listen_required"
+MODEL_PAIRS={
+    "primary-secondary":(PRIMARY,SECONDARY),
+    "primary-mms":(PRIMARY,MMS),
+    "secondary-mms":(SECONDARY,MMS),
+}
 
 def read(p):
     return json.loads(p.read_text(encoding="utf-8"))
@@ -91,6 +97,7 @@ def isolated_supported(checks):
             and max(c["ratio"] for c in checks)>=.95 and any(c["edge_exact"] for c in checks))
 
 def load_model(model_id):
+    if model_id==MMS:return load_mms(offline=True)
     import torch,transformers
     from transformers import AutoModelForCTC,AutoProcessor
     model=AutoModelForCTC.from_pretrained(model_id,local_files_only=True,trust_remote_code=False).eval().cuda()
@@ -103,15 +110,23 @@ def load_model(model_id):
     meta=dict(model=model_id,revision=revision,chunk_seconds=15,torch=str(torch.__version__),transformers=transformers.__version__)
     return model,processor,blank,meta
 
+def inspect_for_model(model_id,samples,expected,processor,model,blank):
+    if model_id==MMS:
+        _,evidence=inspect_mms(samples,expected,model,processor,blank)
+        return evidence
+    return inspect_region(samples,expected,processor,model,blank,15)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("audio_dir",type=Path);p.add_argument("review_dir",type=Path)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--text",type=Path,default=Path(__file__).resolve().parent/"inputs/epo_vpl.txt")
     p.add_argument("--book",help="Restrict to one reference book code, e.g. MAT")
+    p.add_argument("--pair",choices=tuple(MODEL_PAIRS),default="primary-secondary",help="MMS pairs are for noncommercial use only; require cached FP32 model")
     choice=p.add_mutually_exclusive_group(required=True)
     choice.add_argument("--limit",type=int);choice.add_argument("--all",action="store_true")
     a=p.parse_args()
+    pair=MODEL_PAIRS[a.pair]
     root,review,out=[x.resolve() for x in (a.audio_dir,a.review_dir,a.output)]
     dirs=(root,review,out)
     if out.exists() or any(x.is_relative_to(y) or y.is_relative_to(x) for i,x in enumerate(dirs) for y in dirs[i+1:]):
@@ -132,7 +147,8 @@ def main():
         rs=list(regions(old))
         if a.book:rs=[r for r in rs if all(ref.split()[0]==a.book for ref in r["refs"])]
         # Target regions with at least one known transcript match.
-        rs=[r for r in rs if any(v.get("greedy_similarity",0)>=.85 for v in old["verses"][r["i"]:r["j"]])]
+        if MMS not in pair:
+            rs=[r for r in rs if any(v.get("greedy_similarity",0)>=.85 for v in old["verses"][r["i"]:r["j"]])]
         if not rs:continue
         tasks.append(dict(row=row,old=old,report_sha256=sha(path),regions=rs))
     if a.limit is not None and len(tasks)>a.limit:
@@ -145,7 +161,7 @@ def main():
     import torch
     if not torch.cuda.is_available():p.error("CUDA unavailable")
     evidence={};models=[];errors=[]
-    for mid in (PRIMARY,SECONDARY):
+    for mid in pair:
         model,processor,blank,meta=load_model(mid);models.append(meta)
         ev={}
         for j,t in enumerate(tasks,1):
@@ -155,7 +171,7 @@ def main():
                 for r in t["regions"]:
                     key=(source,r["i"],r["j"])
                     try:
-                        ev[key]=inspect_region(clip_samples(samples,r),[(ref,corpus[ref]) for ref in r["refs"]],processor,model,blank,15)
+                        ev[key]=inspect_for_model(mid,clip_samples(samples,r),[(ref,corpus[ref]) for ref in r["refs"]],processor,model,blank)
                     except Exception as exc:
                         errors.append(dict(source=source,region=r["refs"],model=mid,stage="regional",error=str(exc)))
                         torch.cuda.empty_cache()
@@ -169,8 +185,8 @@ def main():
         source=t["row"]["source"];samples=decode_source(safe(root,source));items=[];bd={}
         for r in t["regions"]:
             key=(source,r["i"],r["j"])
-            if any(key not in evidence[mid] for mid in (PRIMARY,SECONDARY)):continue
-            candidates,details=propose_region(r,clip_samples(samples,r),[evidence[mid][key] for mid in (PRIMARY,SECONDARY)])
+            if any(key not in evidence[mid] for mid in pair):continue
+            candidates,details=propose_region(r,clip_samples(samples,r),[evidence[mid][key] for mid in pair])
             for i,b in enumerate(details,r["i"]):bd[i]=b
             for candidate in candidates:
                 candidate["checks"]=[];items.append(candidate)
@@ -178,7 +194,7 @@ def main():
     evidence.clear()
     print(f"{sum(map(len,grouped.values()))} proposed intervals; now independently re-decoding each isolated slice",flush=True)
     if grouped:
-        for mid,expected_meta in zip((PRIMARY,SECONDARY),models):
+        for mid,expected_meta in zip(pair,models):
             model,processor,blank,meta=load_model(mid)
             if meta!=expected_meta:raise ValueError("Model changed between passes")
             for j,(source,items) in enumerate(grouped.items(),1):
@@ -189,7 +205,7 @@ def main():
                         try:
                             clip=samples[round(v["start"]*RATE):min(len(samples),round(v["end"]*RATE))]
                             if not len(clip):raise ValueError("Empty interval")
-                            ev=inspect_region(clip,[(ref,corpus[ref])],processor,model,blank,15)
+                            ev=inspect_for_model(mid,clip,[(ref,corpus[ref])],processor,model,blank)
                             isolated=ev["verses"][0]
                             c=interval_check(ev,0,0,len(clip)/RATE)
                             c.update(model=mid,text_ok=bool(text_ok(isolated)),recognized=isolated["recognized"])
@@ -245,7 +261,7 @@ def main():
         if not set(missing)<=set(summary["missing_candidate_refs"]):raise ValueError("Prior coverage lost")
         updated=dict(summary,clips=rows,candidates=len(unique),candidate_occurrences=sum(coverage.values()),
                      missing_candidate_refs=missing,unresolved=unresolved,unresolved_reasons=dict(reasons),
-                     continuous_recovery=dict(models=models,counts=dict(counts),errors=errors,book=a.book,limit=a.limit))
+                     continuous_recovery=dict(models=models,pair=a.pair,counts=dict(counts),errors=errors,book=a.book,limit=a.limit))
         write_json(tmp/"continuous-evidence.json",dict(models=models,proposals=grouped,boundaries=boundary_sets,requires_listening_review=True))
         write_json(tmp/"review-summary.json",updated)
         tmp.rename(out)
