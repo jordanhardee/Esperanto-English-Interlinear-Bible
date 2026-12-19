@@ -25,7 +25,7 @@ The World English Bible, American English 66-book edition (WEBP), is public doma
 
 All 31,102 Esperanto references remain intact. The WEB source has 31,103 references including five blank placeholders. The closing doxology is placed at WEB Romans 14:24–26 and is displayed alongside Esperanto Romans 16:25–27, explicitly labeled with its original WEB numbering. The extra blank WEB Romans 16:25 placeholder is not displayed. Four corresponding main-text gaps (Luke 17:36, Acts 8:37, 15:34, 24:7) are identified without substitution. No words have been added, removed, or rewritten in the WEB text. The ASV-based vocabulary choices remain fixed.
 
-Extract the website archive and open Interactive.html in a browser. Settings → Word meanings switches between Reading and All meanings. Select a word to see the available alternatives. Start.html offers offline chapter pages with expandable notes.
+Extract the website archive and open Interactive.html in a browser. Settings → Word meanings switches between Reading and All meanings. Select a word to see the available alternatives. Chapters.html offers offline chapter pages with expandable notes.
 
 Reading mode uses passage overrides, phrases, grammatical cues, common biblical meanings and matches against the ASV verse. A match anywhere in a parallel verse can be incidental. The choices are suggestions. All meanings displays the full stored gloss, which can still omit dictionary senses.
 

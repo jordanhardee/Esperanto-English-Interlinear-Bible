@@ -1,12 +1,14 @@
 # La Sankta Biblio
 
+[Open Biblio at biblio.jordanhardee.com](https://biblio.jordanhardee.com/)
+
 A free Esperanto–English interlinear **website**, version 17 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
 
 The illustrated reader defaults to Burgundy & Gold and interlinear text. Aa offers Esperanto green and Dark. The reading mode and theme are saved in browser local storage. The website streams recordings from the existing audio index. File selection is available only when opening the reader as a local file.
 
 ## Website build
 
-Run `python3 build.py` from this repository. It restores the public-domain text and dictionary inputs from the numbered archive parts, restores the included pinned public-domain WEBP snapshot (originally from eBible.org), generates the reader, and creates Biblio-By-Verse.zip. Extract the ZIP to the root of a static web host such as GitHub Pages. No application server is required. The generated index.html is the website entry point. Open Interactive.html for private offline use.
+Run `python3 build.py` from this repository. It restores the public-domain text and dictionary inputs from the numbered archive parts, restores the included pinned public-domain WEBP snapshot (originally from eBible.org), generates the reader, and creates Biblio-By-Verse.zip. Extract the ZIP to the root of a static web host such as GitHub Pages. No application server is required. The generated index.html is the website entry point. Open Interactive.html for private offline use. The optional script-free chapter directory is in Chapters.html. Start.html redirects old bookmarks to the current reader.
 
 The website uses the public-domain World English Bible, American English 66-book edition (WEBP), as the default and includes ASV as an alternative. No NET or BSB text or recorded audio is bundled in the source or generated website. See https://ebible.org/engwebp/copyright.htm. The WEB source is bundled in numbered compressed archive parts and checked by SHA-256; if the publisher updates it, use the reviewed snapshot or explicitly update the pin.
 

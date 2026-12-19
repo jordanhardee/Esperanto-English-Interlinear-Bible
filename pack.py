@@ -15,8 +15,6 @@ def write_html(archive, name, content):
 
 
 src=Path('index.html').read_text()
-# Only the packaged site includes the basic chapter directory.
-src=src.replace('<strong lang="eo">','<strong lang="eo"><a href="Start.html" aria-label="Books" title="Books" style="color:inherit;text-decoration:none">',1).replace('La Sankta Biblio</strong>','La Sankta Biblio</a></strong>',1)
 data=json.JSONDecoder().raw_decode(src.split('const DATA=',1)[1])[0]
 chap=defaultdict(list)
 for v in data['verses']:chap[v['ref'].split(':')[0]].append(v)
@@ -37,11 +35,13 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  for b,name in data['names'].items():
   if b in ('GEN','MAT'):idx+='<h2>'+('Old' if b=='GEN' else 'New')+' Testament</h2>'
   idx+=f'<details id="{b}"><summary style="font-size:1rem;padding:.6em 0;border-top:1px solid var(--line)">{name}</summary>'+''.join(f'<a href="chapters/{filename(k)}">{k.split()[1]}</a>' for k in keys if k.startswith(b+' '))+'</details>'
- write_html(z,'Start.html',idx+foot)
+ write_html(z,'Chapters.html',idx+foot)
+ # Old bookmarks and existing deployments should open the current reader.
+ write_html(z,'Start.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>La Sankta Biblio</title><a href="index.html">La Sankta Biblio</a>')
  write_html(z,'index.html',src)
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png'):z.write(file)
  for i,k in enumerate(keys):
-  nav='<nav><a href="../Start.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
+  nav='<nav><a href="../Chapters.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
   page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · World English Bible (US)</label>'
   for a in range(0,len(chap[k]),1):
    top=bottom=''
@@ -60,7 +60,9 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1196
+ assert z.testzip() is None and len(z.namelist())==1197
+ assert z.read('index.html') == z.read('Interactive.html') == src.encode()
+ assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)
             for entry in z.infolist() if entry.filename.endswith('.html'))
  n=m=0
