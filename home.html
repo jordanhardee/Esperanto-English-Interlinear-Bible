@@ -1,0 +1,23 @@
+<section id="home" hidden>
+ <form id="homeSearch">
+  <input type="search" id="homeQuery" aria-label="Search the Bible" placeholder="Esperanto, English or John 3:16" required>
+  <button>Search</button>
+ </form>
+ <form id="jump">
+  <label>Book<select id="pickBook" required></select></label>
+  <label>Chapter<select id="pickChapter" disabled></select></label>
+  <label>Verse<select id="pickVerse" disabled></select></label>
+  <button>Read</button>
+ </form>
+ <button id="resume" hidden></button>
+ <article class="page">
+  <div class="heading"><h2>Verse of the Day</h2><time id="today"></time></div>
+  <button id="dailyRef"></button>
+  <section id="daily" lang="eo"></section>
+  <button id="readDaily">Read full chapter →</button>
+ </article>
+ <div id="catalog">
+  <section><h2>Old Testament</h2><div id="oldBooks"></div></section>
+  <section><h2>New Testament</h2><div id="newBooks"></div></section>
+ </div>
+</section>

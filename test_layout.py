@@ -9,7 +9,7 @@ with sync_playwright() as p:
         args['executable_path'] = os.environ['CHROMIUM']
     browser = p.chromium.launch(**args)
     page = browser.new_page()
-    page.goto(Path('index.html').resolve().as_uri())
+    page.goto(Path('index.html').resolve().as_uri()+'#read')
     page.locator('#glossMode').select_option('all', force=True)
     word = page.locator('#interlinear .unit').nth(1).locator('.pair').filter(has_text='senforma')
     wraps = word.evaluate('''pair=>{

@@ -6,6 +6,8 @@ A free Esperanto–English interlinear **website**, version 17 beta. Includes al
 
 The illustrated reader defaults to Burgundy & Gold and interlinear text. Aa offers Esperanto green and Dark. The reading mode and theme are saved in browser local storage. The website streams recordings from the existing audio index. File selection is available only when opening the reader as a local file.
 
+The homepage offers bilingual search, a book, chapter and verse picker, and a complete testament index. Select the site title to return home or open `#read` to resume the reader. The interlinear daily reading uses the local calendar date and the bundled `bible-gateway-votd-2026.json` references. The schedule repeats annually, using February 28 on leap day.
+
 ## Website build
 
 Run `python3 build.py` from this repository. It restores the public-domain text and dictionary inputs from the numbered archive parts, restores the included pinned public-domain WEBP snapshot (originally from eBible.org), generates the reader, and creates Biblio-By-Verse.zip. Extract the ZIP to the root of a static web host such as GitHub Pages. No application server is required. The generated index.html is the website entry point. Open Interactive.html for private offline use. The optional script-free chapter directory is in Chapters.html. Start.html redirects old bookmarks to the current reader.

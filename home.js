@@ -1,0 +1,101 @@
+
+const schedule=__SCHEDULE__
+function passage(reference){
+ const [,name,chapter,parts]=reference.match(/^(.+) (\d+):(.+)$/)
+ const code=books.find(b=>names[b]===(name==='Psalm'?'Psalms':name))
+ const rows=groups.get(code+' '+chapter)
+ return parts.split(',').flatMap(part=>{
+  const [start,end=start]=part.trim().split('-').map(Number)
+  return rows.slice(start-1,end)
+ })
+}
+function refreshDaily(){
+ const date=new Date()
+ const day=[date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+ const ref=schedule[day]||schedule['02-28']
+ const rows=passage(ref)
+ $('today').textContent=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
+ $('dailyRef').textContent=ref
+ $('dailyRef').onclick=$('readDaily').onclick=()=>go(rows[0].ref)
+ renderVerses(rows,$('daily'))
+}
+let midnight
+function showHome(){
+ halt();closeSettings();player.hidden=true
+ document.body.classList.remove('quiet')
+ $('focus').textContent='Focus'
+ document.body.classList.add('home')
+ $('home').hidden=false
+ $('interlinear').replaceChildren()
+ applySettings()
+ document.documentElement.dataset.reading='parallel'
+ $('bookTitle').textContent='La Sankta Biblio'
+ $('londona').hidden=$('edition').hidden=false
+ const last=$('verse').value!==''&&$('verse').value!=null?current():keys.includes(saved.key)?groups.get(key)[Number(saved.verse)||0]:null
+ $('resume').hidden=!last
+ if(last){
+  $('resume').textContent='Continue reading · '+label(last.ref)+' →'
+  $('resume').onclick=()=>go(last.ref)
+ }
+ refreshDaily()
+ const now=new Date()
+ clearTimeout(midnight)
+ midnight=setTimeout(showHome,now.setHours(24,0,0,0)-Date.now()+100)
+}
+function leaveHome(){
+ if(!document.body||$('home').hidden)return
+ clearTimeout(midnight)
+ $('home').hidden=true
+ $('daily').replaceChildren()
+ document.body.classList.remove('home')
+ if(location.hash!=='#read')history.pushState(null,'','#read')
+ window.scrollTo(0,0)
+}
+function openChapter(k){
+ key=k
+ render()
+ window.scrollTo(0,0)
+}
+function setupHome(){
+ const book=$('pickBook'),chapter=$('pickChapter'),verse=$('pickVerse')
+ options(book,[['','Select a book'],...books.map(b=>[b,names[b]])])
+ chapter.onchange=()=>{
+  const rows=groups.get(chapter.value)
+  verse.disabled=!rows
+  options(verse,[['','All'],...(rows||[]).map(v=>[v.ref,v.ref.split(':')[1]])])
+ }
+ book.onchange=()=>{
+  chapter.disabled=!book.value
+  options(chapter,book.value?keys.filter(k=>k.startsWith(book.value+' ')).map(k=>[k,k.split(' ')[1]]):[['','—']])
+  chapter.onchange()
+ }
+ book.onchange()
+ $('jump').onsubmit=e=>{
+  e.preventDefault()
+  if(verse.value)go(verse.value)
+  else openChapter(chapter.value)
+ }
+ books.forEach((b,i)=>{
+  const button=el('button',names[b])
+  button.onclick=()=>openChapter(b+' 1')
+  $(i<39?'oldBooks':'newBooks').append(button)
+ })
+ $('homeSearch').onsubmit=e=>{
+  e.preventDefault()
+  $('query').value=$('homeQuery').value.trim().replace(/^Psalm (?=\d)/i,'Psalms ')
+  $('find').onclick()
+ }
+ window.addEventListener('hashchange',()=>{
+  if(location.hash==='#read'){
+   const v=current()
+   if(v)go(v.ref)
+   else openChapter(key)
+  }else showHome()
+ })
+}
+if(document.body)setupHome()
+if(document.body&&location.hash!=='#read')showHome()
+else {
+ render()
+ if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}
+}

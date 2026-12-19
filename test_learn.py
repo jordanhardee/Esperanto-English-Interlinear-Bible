@@ -6,7 +6,7 @@ with sync_playwright() as p:
  t=b.new_page(viewport={'width':390,'height':844})
  t.set_default_timeout(4500)
  t.on('pageerror',lambda e: print(str(e),flush=True))
- t.goto(Path('index.html').resolve().as_uri())
+ t.goto(Path('index.html').resolve().as_uri()+'#read')
  t.screenshot(path='/tmp/reader10.png')
  t.click('.pair');t.click('#keepWord');t.click('.num');t.click('#bookmark')
  t.click('#library');t.click('#words');t.click('#results button')

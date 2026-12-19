@@ -7,7 +7,7 @@ let db={marks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart
 try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}
 function store(){try{localStorage.setItem('learn10',JSON.stringify(db))}catch{alert('Changes are only available until reload. Browser storage is unavailable.')}}
 const label=r=>names[r.split(' ')[0]]+' '+r.split(' ')[1], current=()=>groups.get(key)[+$('verse').value||0]
-function beforeRender(){halt();closeSettings()}
+function beforeRender(){leaveHome();halt();closeSettings()}
 function afterRender(){
  if(db.recent[0]!==key){db.recent=[key,...db.recent.filter(k=>k!==key)].slice(0,50);store()}
  $('mode').value=$('showGloss').checked?'Beginner':$('showASV').checked?'Intermediate':'Advanced'
@@ -200,13 +200,6 @@ async function playAt(v,continuing=false){
 }
 $('playHere').onclick=()=>playAt(current())
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
-const booksLink=document.querySelectorAll('.dock a')[0]
-if(location.protocol!=='file:'&&booksLink){
- const anchor=booksLink
- window.addEventListener('offline',()=>anchor.hidden=true)
- window.addEventListener('online',()=>anchor.hidden=false)
- anchor.hidden=!navigator.onLine
-}
 
 // Light dismissal for modal backdrops, plus non-modal panels.
 if(document.querySelectorAll){

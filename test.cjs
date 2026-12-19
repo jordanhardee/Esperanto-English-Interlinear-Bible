@@ -12,6 +12,16 @@ document.getElementById('count').value='5'
 const js=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 eval(js+`
 assert.equal($('translation').value,'web');
+assert.equal(Object.keys(schedule).length,365)
+for(const ref of Object.values(schedule)){
+ const [chapter,numbers]=ref.split(':')
+ const expected=[]
+ for(const part of numbers.split(',')){
+  const [first,last=first]=part.split('-').map(Number)
+  for(let n=first;n<=last;n++)expected.push(chapter.replace(/^Psalm /,'Psalms ')+':'+n)
+ }
+ assert.deepEqual(passage(ref).map(v=>label(v.ref)),expected)
+}
 let seen=0,pages=0;
 while(true){
  pages++

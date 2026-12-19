@@ -10,7 +10,7 @@ with sync_playwright() as p:
  t=b.new_page();t.set_default_timeout(10000)
  t.goto('http://127.0.0.1:%s/index.html'%server.server_port)
  t.wait_for_function('Boolean(navigator.serviceWorker.controller)')
- t.context.set_offline(True);t.reload();t.wait_for_selector('.unit');t.select_option('#book','REV');t.select_option('#chapter','REV 22')
+ t.context.set_offline(True);t.reload();t.wait_for_selector('#daily .unit');t.click('#oldBooks button:first-child');t.select_option('#book','REV');t.select_option('#chapter','REV 22')
  assert t.locator('.unit').count()==21
  print('Offline reload and navigation passed')
 server.shutdown()

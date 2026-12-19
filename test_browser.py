@@ -5,7 +5,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
  for width,height in [(390,844),(1280,900)]:
   page=b.new_page(viewport={'width':width,'height':height});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(Path('index.html').resolve().as_uri(),wait_until='load');page.locator('.unit').first.wait_for();assert page.locator('.unit').count()==31
+  page.goto(Path('index.html').resolve().as_uri()+'#read',wait_until='load');page.locator('.unit').first.wait_for();assert page.locator('.unit').count()==31
   assert page.locator('#theme').input_value()=='burgundy'
   assert page.locator('.unit .asv').first.inner_text().startswith('In the beginning')
   page.select_option('#book','JOH');page.select_option('#chapter','JOH 3');assert page.locator('.unit').count()==36

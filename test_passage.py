@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory() as tmp:
   b=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/tmp/chromium11'),args=['--no-sandbox'])
   t=b.new_page(viewport={'width':390,'height':844});t.set_default_timeout(10000)
   errors=[];t.on('pageerror',lambda e:errors.append(str(e)))
-  t.goto(Path('index.html').resolve().as_uri())
+  t.goto(Path('index.html').resolve().as_uri()+'#read')
   t.locator('.pair').first.click();assert t.locator('#dict').is_visible()
   t.mouse.click(3,3);assert not t.locator('#dict').is_visible()
   t.click('#listen');t.mouse.click(3,3);assert not t.locator('#player').is_visible()

@@ -47,22 +47,22 @@ dialog button{font-family:system-ui}
 
 /* A hanging verse number and a shared text column keep the interlinear
    lines, English verse and playback highlight aligned at every zoom. */
-#interlinear{
+:is(#daily,#interlinear){
  --verse-gutter:1.8rem;
  --verse-inset:.55rem;
 }
-#interlinear .unit{
+:is(#daily,#interlinear) .unit{
  padding-block:.85rem 1rem;
  padding-inline:calc(var(--verse-gutter) + var(--verse-inset)) var(--verse-inset);
 }
-#interlinear .verse{
+:is(#daily,#interlinear) .verse{
  position:relative;
  font-size:var(--size);
  gap:clamp(5px,.23em,10px) clamp(4px,.22em,9px);
  justify-content:flex-start;
  align-items:flex-start;
 }
-#interlinear .num{
+:is(#daily,#interlinear) .num{
  position:absolute;
  inset-inline-start:calc(-1 * var(--verse-gutter));
  inset-block-start:.15rem;
@@ -72,7 +72,7 @@ dialog button{font-family:system-ui}
  padding:2px 0;
  text-align:center;
 }
-#interlinear .pair{
+:is(#daily,#interlinear) .pair{
  flex:0 1 auto;
  min-width:0;
  min-height:24px;
@@ -81,12 +81,12 @@ dialog button{font-family:system-ui}
  gap:2px;
  line-height:1.18;
 }
-#interlinear .pair>span:first-child{
+:is(#daily,#interlinear) .pair>span:first-child{
  max-width:100%;
  overflow-wrap:anywhere;
  text-align:center;
 }
-#interlinear .gloss{
+:is(#daily,#interlinear) .gloss{
  /* Let the longest gloss word size the column, then wrap longer phrases. */
  width:min-content;
  min-width:100%;
@@ -94,16 +94,16 @@ dialog button{font-family:system-ui}
  overflow-wrap:break-word;
  line-height:1.24;
 }
-#interlinear .asv{
+:is(#daily,#interlinear) .asv{
  margin-block:.55rem 0;
  line-height:1.48;
 }
-#interlinear .playing{
+:is(#daily,#interlinear) .playing{
  box-shadow:inset 3px 0 var(--accent);
 }
 @media(max-width:480px){
- #interlinear{--verse-inset:.35rem;--verse-gutter:1.65rem}
- #interlinear .unit{padding-block:.7rem .85rem}
+ :is(#daily,#interlinear){--verse-inset:.35rem;--verse-gutter:1.65rem}
+ :is(#daily,#interlinear) .unit{padding-block:.7rem .85rem}
 }
 
 /* Illustrated masthead and reader navigation */
@@ -161,13 +161,13 @@ main{max-width:950px;padding-inline:clamp(10px,3vw,32px)}
 .page{background:var(--paper);padding:0 clamp(5px,3vw,36px) 20px;box-shadow:0 6px 26px #4525120d;border:1px solid var(--line);margin-bottom:16px}
 .heading{padding:18px 8px 12px;border-bottom:1px solid var(--line)}
 .heading h2{font-style:normal;font-variant:small-caps;letter-spacing:.04em}
-#interlinear .num{font:bold 15px Georgia,serif;border:0}
-#interlinear .asv{color:var(--muted)}
+:is(#daily,#interlinear) .num{font:bold 15px Georgia,serif;border:0}
+:is(#daily,#interlinear) .asv{color:var(--muted)}
 [data-reading=en] .pair,[data-reading=eo] #settings label:has(#translation),
 [data-reading=en] #settings label:has(#size),[data-reading=eo] #settings label:has(#englishSize),
 html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,#glossMode,#glossSize){display:none}
-[data-reading=en] #interlinear .asv{margin:0;color:var(--ink)}
-[data-reading=eo] #interlinear .verse{row-gap:.25em}
+[data-reading=en] :is(#daily,#interlinear) .asv{margin:0;color:var(--ink)}
+[data-reading=eo] :is(#daily,#interlinear) .verse{row-gap:.25em}
 .unit{scroll-margin-top:105px}
 @media(max-width:800px){
  .toolbar{grid-template-columns:minmax(0,1fr) 5.5rem 4.5rem;gap:8px}
@@ -192,3 +192,35 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
  #passageBar button{padding-inline:8px}
 }
 @media print{.dock,header,.toolbar,#passageBar{display:none}}
+
+#home[hidden],.home main>:not(#home),.home :is(#focus,#listen,#settingsButton){display:none}
+#brand{color:inherit;text-decoration:none}
+#brand:hover{text-decoration:underline}
+.home h1{font-size:clamp(23px,3.1vw,50px)}
+#home{padding-top:22px}
+#home form{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:end;margin-bottom:16px}
+#home #jump{grid-template-columns:2fr 1fr 1fr 110px}
+#home :is(input,select,label){width:100%;min-width:0}
+#home :is(input,select){background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:8px;font:17px Georgia,serif;height:44px}
+#home label,#today{color:var(--muted);font:14px system-ui}
+#home select{display:block;margin-top:5px}
+#home form button{background:var(--menu);color:var(--menu-title);font:small-caps 18px Georgia,serif;height:44px}
+#home .page{margin-top:24px;border-top:3px double var(--menu-line)}
+#home .heading{flex-wrap:wrap;gap:6px}
+#home h2{color:var(--accent);font:small-caps 27px Georgia,serif;margin:0}
+#home :is(#dailyRef,#readDaily,#resume,#catalog button){background:none;border:none;color:var(--accent);padding:4px 0;font:18px Georgia,serif}
+#home #dailyRef{font-style:italic;font-size:22px}
+#home button:hover{text-decoration:underline}
+#catalog{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+#catalog h2{border-bottom:3px double var(--line);padding-bottom:10px;margin-bottom:10px}
+#catalog section>div{columns:2;column-gap:10px}
+#catalog button{display:block;text-align:left;width:100%;break-inside:avoid}
+@media(max-width:720px){
+ #catalog{grid-template-columns:1fr}
+ #home form{grid-template-columns:1fr 78px;gap:6px}
+ #home #jump{grid-template-columns:2fr 1fr 1fr}
+ #jump button{grid-column:1/-1}
+ #home .page{padding-inline:12px}
+ #home :is(input,select,#catalog button){font-size:16px;padding-inline:3px}
+ .home h1{font-size:clamp(21px,5vw,30px)}
+}

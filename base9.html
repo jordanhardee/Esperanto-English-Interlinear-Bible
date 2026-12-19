@@ -4,7 +4,7 @@ html{--wash:#eee9d9}html[data-theme=dark]{--wash:#304337}
 button{cursor:pointer}.pair{background:none;border:0;padding:0;min-height:0;border-radius:3px}.pair:hover{background:var(--wash)}.gloss{max-width:12em;overflow-wrap:anywhere}.num,.asv sup{color:var(--accent);font-weight:600}dialog{max-width:min(90vw,430px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:26px;overflow-wrap:anywhere}dialog::backdrop{background:#0006}header{border-bottom:1px solid var(--line)}select{max-width:100%}.toolbar label{display:grid;gap:4px;font-size:13px}select{font-size:16px}.toolbar{align-items:end}#scope{font-size:13px;margin:0 0 12px auto}h2{color:var(--accent);font-size:30px}.page{box-shadow:0 6px 25px #55452208}.asv h3{color:var(--accent);font-weight:600}input{accent-color:var(--accent)}
 .unit{padding:1.3rem 0;break-inside:avoid}.unit+.unit{border-top:1px solid var(--line)}.heading,.verse{margin-bottom:0}.asv{border:0;margin:.75rem 0 0;padding:0;line-height:1.52;overflow-wrap:anywhere}.version{font:600 .68rem system-ui;letter-spacing:.09em;color:var(--accent);margin-right:.6rem;vertical-align:.12em}.noEnglish .asv,.noGloss .gloss{display:none}.num{font-weight:700}.pair{gap:2px}.toolbar{position:sticky;top:0;background:var(--bg);z-index:2;padding:6px 0}.unit{scroll-margin-top:85px}@media(max-width:600px){#scope{display:none}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 5rem 4.5rem;gap:6px}.toolbar label,.toolbar select{min-width:0;width:100%}.nav{font-size:13px}.page{padding-bottom:0}}
 #meaning{white-space:pre-line;line-height:1.6}#meaning::first-line{font-weight:600;color:var(--accent)}</style></head><body><nav class="dock" aria-label="Reader">
- <strong lang="eo"><span aria-hidden="true">★</span> La Sankta Biblio</strong>
+ <strong lang="eo"><a href="#" id="brand" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a></strong>
  <button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton" aria-label="Reading settings" aria-expanded="false">Aa</button>
 </nav>
 <header>
@@ -26,7 +26,10 @@ $('verse').onchange=()=>{
  const item=items[Number($('verse').value)];
  item.style.background='var(--wash)';item.scrollIntoView({block:'center'});save()
 };
-$('interlinear').replaceChildren();
+renderVerses(verses,$('interlinear'));
+applySettings();save();afterRender()}
+function renderVerses(verses,target){
+target.replaceChildren();
 for(const v of verses){let line=el('div',undefined,'verse');line.dataset.ref=v.ref;line.append(el('span',v.ref.split(':')[1],'num'));v.text.split(/\s+/).forEach((eo,i)=>{
 let entry=DATA.entries[v.g[i]],en=entry[0],status=entry[1];
 let brief=v.short?.[i],view=brief&&$('glossMode').value!=='all'?brief:en;
@@ -40,9 +43,9 @@ english.lang='en';english.dataset.ref=v.ref;
 const useWeb=$('translation').value!=='asv';
 english.append(document.createTextNode((useWeb?v.web:v.asv)||'No main-text verse at this number in this edition.'));
 if(useWeb&&v.webRef)english.append(el('small',' · WEB '+names[v.webRef.split(' ')[0]]+' '+v.webRef.split(' ')[1],'muted'));
-unit.append(line,english);$('interlinear').append(unit)
+unit.append(line,english);target.append(unit)
 }
-applySettings();save()}
+}
 function applySettings(){
 const web=$('translation').value!=='asv';
 $('edition').textContent=web?'World English Bible (US)':'American Standard Version (1901)';
@@ -73,6 +76,5 @@ $('settingsButton').onclick=()=>{let e=$('settings');e.hidden=!e.hidden;$('setti
 $('translation').oninput=$('glossMode').oninput=()=>{const position=$('verse').value;render();$('verse').value=position;save()};
 function move(d){let next=keys[keys.indexOf(key)+d];if(!next)return;key=next;render();window.scrollTo(0,0)}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-render();
-if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}
+/* HOME_AND_READER */
 </script><footer style="padding:1em;text-align:center">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a></footer></body></html>
