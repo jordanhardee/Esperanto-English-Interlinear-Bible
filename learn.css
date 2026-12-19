@@ -105,3 +105,90 @@ dialog button{font-family:system-ui}
  #interlinear{--verse-inset:.35rem;--verse-gutter:1.65rem}
  #interlinear .unit{padding-block:.7rem .85rem}
 }
+
+/* Illustrated masthead and reader navigation */
+html{
+ --menu:linear-gradient(100deg,#053723,#096641 50%,#053b27);
+ --banner-ink:#073e2b;--menu-ink:#fffefa;--star:#fffefa;
+ --menu-line:#c6ac70;--menu-title:#fffefa
+}
+html[data-theme=light]{
+ --bg:#f2f3ec;--paper:#fffefa;--ink:#202e25;--accent:#08613e;
+ --line:#d6ddce;--muted:#526454;--wash:#e5eddf
+}
+html[data-theme=burgundy]{
+ --menu:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);
+ --banner-ink:#531426;--menu-ink:#fff1d2;--star:#efc478;
+ --menu-line:#d6a65b;--menu-title:#ffe6af;
+ --bg:#f5f0e7;--paper:#fffefa;--ink:#30241e;--accent:#812536;
+ --line:#e4d8c5;--muted:#77604e;--wash:#f8edd9
+}
+html[data-theme=dark]{--accent:#a6d5b8}
+body{background:var(--bg)}
+.dock,.quiet .dock{
+ position:sticky;top:0;transform:none;left:auto;width:100%;max-width:none;
+ align-items:center;justify-content:center;gap:4px;
+ background:var(--menu);
+ border-block:3px double var(--menu-line);padding:3px 3%;color:var(--menu-title)
+}
+.dock strong{font:small-caps 23px Georgia,serif;letter-spacing:1px;margin-right:clamp(12px,10vw,180px)}
+.dock strong span{color:var(--star);margin-right:5px}
+.dock button{flex:none;background:none;color:var(--menu-ink);padding-inline:clamp(8px,1.4vw,26px);font:small-caps 17px Georgia,serif;letter-spacing:.6px}
+.dock button:hover,.dock button[aria-expanded=true]{background:#ffffff1c}
+.dock button:focus-visible{outline-color:#ffda90}
+header{
+ max-width:none;justify-content:center;text-align:center;padding:16px 0;
+ min-height:clamp(155px,14vw,250px);color:var(--banner-ink);
+ background:radial-gradient(ellipse 26% 80% at 47% 50%,#fff6de 5%,#fff3d1d9 45%,transparent),url(galilee.jpg) center 69%/100% clamp(340px,30vw,530px);
+ border-bottom:3px double #a87b40
+}
+#bannerText{width:38%;margin-right:6%;text-shadow:0 1px 3px #fff6df}
+header h1{font:small-caps bold clamp(34px,3.6vw,60px)/1.04 Georgia,serif;letter-spacing:.07em;overflow-wrap:anywhere}
+.ornament{display:flex;align-items:center;justify-content:center;gap:8px;color:#98652a;font-size:14px}
+.ornament:before,.ornament:after{content:"";width:65px;height:1px;background:currentColor}
+.editions{font:clamp(14px,1.15vw,19px)/1.35 Georgia,serif}
+#londona:not([hidden])+#edition:before{content:"  ·  ";white-space:pre}
+main{max-width:950px;padding-inline:clamp(10px,3vw,32px)}
+.toolbar{position:static;background:none;grid-template-columns:minmax(0,1fr) 6rem 5rem auto;gap:12px;padding:14px 0;border:0}
+.toolbar label{color:var(--accent);font:small-caps 15px Georgia,serif;letter-spacing:1px}
+.toolbar select,.views{background:var(--paper);border:1px solid var(--line);border-radius:6px}
+.toolbar select{padding-inline:10px}
+.views{display:flex;padding:3px;margin-left:15px}
+.views button{flex:1;min-height:36px;padding:5px 13px;border:0;font:16px Georgia,serif;border-radius:4px}
+.views button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#settings{top:60px;bottom:auto;left:auto;right:2%;transform:none;max-height:75dvh}
+#passageBar{margin:0;padding:9px 14px;background:var(--wash);border-radius:8px 8px 0 0}
+.page{background:var(--paper);padding:0 clamp(5px,3vw,36px) 20px;box-shadow:0 6px 26px #4525120d;border:1px solid var(--line);margin-bottom:16px}
+.heading{padding:18px 8px 12px;border-bottom:1px solid var(--line)}
+.heading h2{font-style:normal;font-variant:small-caps;letter-spacing:.04em}
+#interlinear .num{font:bold 15px Georgia,serif;border:0}
+#interlinear .asv{color:var(--muted)}
+[data-reading=en] .pair,[data-reading=eo] #settings label:has(#translation),
+[data-reading=en] #settings label:has(#size),[data-reading=eo] #settings label:has(#englishSize),
+html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,#glossMode,#glossSize){display:none}
+[data-reading=en] #interlinear .asv{margin:0;color:var(--ink)}
+[data-reading=eo] #interlinear .verse{row-gap:.25em}
+.unit{scroll-margin-top:105px}
+@media(max-width:800px){
+ .toolbar{grid-template-columns:minmax(0,1fr) 5.5rem 4.5rem;gap:8px}
+ .views{grid-column:1/-1;margin:0}
+ .dock strong{margin-right:auto;font-size:18px}
+ #bannerText{width:48%;margin-right:13%}
+ header{background-size:100% 100%,115% 320px;background-position:center,32% 68%}
+}
+@media(max-width:620px){
+ .dock{flex-wrap:wrap;gap:0;padding:6px 4px 0}
+ .dock strong{width:100%;text-align:center;font-size:19px}
+ .dock button{flex:1;font-size:15px;padding-inline:2px}
+ #settings{top:82px}
+ header{min-height:135px;background-image:linear-gradient(90deg,#ffebbe88,#fff0cfed 27%,#ffedcba8 49%,transparent 65%),url(galilee.jpg);background-size:100% 100%,155% 272px;background-position:center,76% 69%}
+ #bannerText{width:58%;margin-right:40%}
+ header h1{font-size:clamp(22px,6vw,32px);letter-spacing:.02em}
+ .editions span{display:block;font-size:13px}
+ #londona:not([hidden])+#edition:before{content:none}
+ .toolbar select,.views button{padding-inline:4px;font-size:15px}
+ #passageBar{padding:6px;gap:4px}
+ #passageBar label{display:none}
+ #passageBar button{padding-inline:8px}
+}
+@media print{.dock,header,.toolbar,#passageBar{display:none}}

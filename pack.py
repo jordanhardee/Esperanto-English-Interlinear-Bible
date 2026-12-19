@@ -15,6 +15,8 @@ def write_html(archive, name, content):
 
 
 src=Path('index.html').read_text()
+# Only the packaged site includes the basic chapter directory.
+src=src.replace('<strong lang="eo">','<strong lang="eo"><a href="Start.html" aria-label="Books" title="Books" style="color:inherit;text-decoration:none">',1).replace('La Sankta Biblio</strong>','La Sankta Biblio</a></strong>',1)
 data=json.JSONDecoder().raw_decode(src.split('const DATA=',1)[1])[0]
 chap=defaultdict(list)
 for v in data['verses']:chap[v['ref'].split(':')[0]].append(v)

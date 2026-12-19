@@ -1,6 +1,8 @@
 # La Sankta Biblio
 
-A free Esperanto–English interlinear **website**, version 14.2 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+A free Esperanto–English interlinear **website**, version 17 beta. Includes all 66 books, a book-like reading layout, tap-to-read definitions, chapter and passage reading, search, bookmarks, learning modes, and offline browser support.
+
+The illustrated reader defaults to Burgundy & Gold and interlinear text. Aa offers Esperanto green and Dark. The reading mode and theme are saved in browser local storage. The website streams recordings from the existing audio index. File selection is available only when opening the reader as a local file.
 
 ## Website build
 

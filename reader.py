@@ -1,8 +1,7 @@
 """Build a full-corpus review website from locally supplied eBible VPL archives."""
+import base64
 import argparse, pathlib, sys, json, collections, tempfile, subprocess
 P=pathlib.Path(__file__).resolve().parent
-sys.path.insert(0,str(P/'esperanto-interlinear'))
-import interlinear as i
 CHAPTERS=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22]
 import csv, re, hashlib
 from collections import Counter,defaultdict
@@ -78,4 +77,4 @@ from web_layer import attach
 attach(data)
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 assert json.loads(payload)==data
-(P/'index.html').write_text((P/'reader.html').read_text().replace('__DATA__',payload))
+(P/'index.html').write_text((P/'reader.html').read_text().replace('galilee.jpg','data:image/jpeg;base64,'+base64.b64encode((P/'galilee.jpg').read_bytes()).decode()).replace('__DATA__',payload))
