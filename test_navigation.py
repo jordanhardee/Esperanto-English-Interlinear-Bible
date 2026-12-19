@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime
-from deploy_about import with_link
+from deploy_about import with_reader, THEME_META, THEME_BOOT, FOOTER_CSS, GITHUB_URL, GITHUB_LINK
 
 ROOT = Path(__file__).resolve().parent
 
@@ -17,7 +17,14 @@ verses = [dict(ref=f"{book} 1:{n}", text="Testo", web="Test", asv="Test", g=[0])
           for book, total in [("GEN", 5), ("LUK", 80)] for n in range(1, total+1)]
 data = json.dumps(dict(names=names, verses=verses, entries=[["test", "noun"]]))
 template = (ROOT / "reader.html").read_text()
-assert with_link(template) == template
+assert with_reader(template) == template
+about_html = (ROOT / "about.html").read_text()
+assert THEME_BOOT in about_html and THEME_BOOT in template
+assert template.index(THEME_BOOT) < template.index("<style>") < template.index("const DATA=")
+assert about_html.index(THEME_BOOT) < about_html.index("<style>")
+assert 'href="index.html">Home</a>' in about_html
+assert f'href="{GITHUB_URL}">Fork me on GitHub</a>' in about_html
+assert f'href="{GITHUB_URL}">GitHub</a></footer>' in about_html
 
 with tempfile.TemporaryDirectory() as tmp:
     site = Path(tmp)
@@ -31,6 +38,20 @@ with tempfile.TemporaryDirectory() as tmp:
     old = html.replace(NAV_HTML, "").replace("\n"+NAV_CSS, "").replace(NAV_JS, "")
     old = old.replace((ROOT / "home.html").read_text(), legacy)
     assert 'id="biblio-about-link"' in old
+    # Restore the old theme initialization and the two separate footers.
+    old = old.replace(THEME_META+THEME_BOOT, "").replace(' data-theme="burgundy"', '', 1)
+    old = old.replace('</head>', THEME_META+'</head>', 1)
+    old = old.replace("if(id==='theme'){e.value=document.documentElement.dataset.theme;continue;}",
+                      "if(id==='theme'&&saved.theme==='light'&&!saved.reading)continue;")
+    old = old.replace("\n"+FOOTER_CSS, "")
+    import re
+    match = re.search(r'<footer id="biblio-footer">(.*?)<div class="biblio-footer-links">(.*?)</div></footer>', old, re.S)
+    assert match
+    checks = match[2].replace(' · '+GITHUB_LINK, '')
+    old = old[:match.start()] + "<footer>" + match[1] + "</footer>" + old[match.end():]
+    old = old.replace('</body>', '<footer style="padding:1em;text-align:center">'+checks+'</footer></body>', 1)
+    assert with_reader(old).count('<footer') == 1
+    assert 'CC BY-SA 4.0' in with_reader(old) and 'Dictionary checks with' in with_reader(old)
     for name in ("index.html", "Interactive.html"):
         (site / name).write_text(old)
         (site / name).chmod(0o644)
@@ -54,7 +75,11 @@ with tempfile.TemporaryDirectory() as tmp:
     deploy()
     assert snapshots() == installed, "Deployment must be idempotent"
 
-    assert data in (site / "index.html").read_text()
+    patched = (site / "index.html").read_text()
+    assert data in patched
+    assert patched.count("<footer") == 1 and GITHUB_LINK in patched
+    assert 'CC BY-SA 4.0' in patched and 'Dictionary checks with' in patched
+    assert 'data-theme="burgundy"' in patched and THEME_BOOT in patched
     print("PASS: deployment check, idempotence, unchanged embedded text, audio and manifests")
     if "--patch-only" in sys.argv:
         sys.exit(0)
@@ -80,6 +105,18 @@ with tempfile.TemporaryDirectory() as tmp:
             assert about.evaluate("e=>e.closest('nav').classList.contains('dock')")
             about.click()
             assert page.url.endswith("/about.html")
+            expect(menu).to_be_visible()
+            expect(page.locator(".github-fork")).to_have_attribute("href", GITHUB_URL)
+            if touch:
+                menu.tap()
+            else:
+                menu.hover()
+            expect(links).to_be_visible()
+            bounds=links.bounding_box()
+            assert bounds["x"] >= -1 and bounds["x"]+bounds["width"] <= width+1, (width,bounds)
+            links.get_by_text("Home", exact=True).click()
+            expect(about).to_be_visible()
+            assert page.url.endswith("/index.html")
             page.goto(url)
             page.locator("#oldBooks button").first.click()
             expect(menu).to_be_visible()

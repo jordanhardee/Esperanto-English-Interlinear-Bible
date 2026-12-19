@@ -13,5 +13,5 @@ schedule=json.loads(Path('bible-gateway-votd-2026.json').read_text())
 home=Path('home.js').read_text().replace('__SCHEDULE__',json.dumps(schedule).replace('<',r'\u003c'))
 s=s.replace('<main>','<main>'+Path('home.html').read_text())
 s=s.replace('/* HOME_AND_READER */',Path('learn.js').read_text()+'\n'+home)
-from deploy_about import with_link
-Path('reader.html').write_text(with_link(s))
+from deploy_about import with_reader
+Path('reader.html').write_text(with_reader(s))
