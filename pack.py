@@ -39,6 +39,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  # Old bookmarks and existing deployments should open the current reader.
  write_html(z,'Start.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>La Sankta Biblio</title><a href="index.html">La Sankta Biblio</a>')
  write_html(z,'index.html',src)
+ write_html(z,'about.html',Path('about.html').read_text(encoding='utf-8'))
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Chapters.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
@@ -60,7 +61,8 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1197
+ assert z.testzip() is None and len(z.namelist())==1198
+ assert b'href="about.html"' in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)
