@@ -19,7 +19,7 @@ from recover_esperanto_ctc import text_ok
 
 MODEL="facebook/mms-1b-all"
 LANGUAGE="epo"
-CHUNK_SECONDS=8
+CHUNK_SECONDS=5
 CANDIDATE="candidate_listen_required"
 
 class DtypeModel:
@@ -29,13 +29,13 @@ class DtypeModel:
     def __call__(self,values):
         return self.model(values.to(dtype=self.model.dtype))
 
-def load_mms(offline=False):
+def load_mms(offline=False,device="cuda"):
     import torch,transformers
     from transformers import AutoProcessor,Wav2Vec2ForCTC
-    if not torch.cuda.is_available():raise ValueError("CUDA unavailable")
+    if device=="cuda" and not torch.cuda.is_available():raise ValueError("CUDA unavailable")
     opts=dict(target_lang=LANGUAGE,local_files_only=offline,trust_remote_code=False)
     model=Wav2Vec2ForCTC.from_pretrained(MODEL,**opts,ignore_mismatched_sizes=True,
-                                        use_safetensors=True,dtype=torch.float16).eval().cuda()
+                                        use_safetensors=True,dtype=torch.float32).eval().to(device)
     revision=model.config._commit_hash
     if not revision:raise ValueError("Unknown model revision")
     processor=AutoProcessor.from_pretrained(MODEL,revision=revision,**opts)
@@ -50,13 +50,13 @@ def load_mms(offline=False):
     if max(vocab.values())>=model.lm_head.out_features:
         raise ValueError("Tokenizer and model head disagree")
     print("Active language:",tok.target_lang,"vocab:",len(vocab),
-          "GPU dtype:",model.dtype,flush=True)
+          "device:",model.device,"dtype:",model.dtype,flush=True)
     return DtypeModel(model),processor,blank,dict(model=MODEL,language=LANGUAGE,revision=revision,
-              license="CC BY-NC 4.0",chunk_seconds=CHUNK_SECONDS,dtype=str(model.dtype),
+              license="CC BY-NC 4.0",chunk_seconds=CHUNK_SECONDS,dtype=str(model.dtype),device=device,
               torch=str(torch.__version__),transformers=transformers.__version__)
 
 def inspect_mms(samples,expected,model,processor,blank):
-    scores,centers=acoustic_scores(samples,processor,model,"cuda",CHUNK_SECONDS)
+    scores,centers=acoustic_scores(samples,processor,model,str(model.model.device),CHUNK_SECONDS)
     if not np.isfinite(scores).all():raise ValueError("Nonfinite acoustic scores")
     tokenizer=processor.tokenizer
     result=analyze(expected,samples,scores,centers,tokenizer,blank)
@@ -74,6 +74,7 @@ def main():
     p.add_argument("--text",type=Path,default=Path(__file__).resolve().parent/"inputs/epo_vpl.txt")
     p.add_argument("--limit",type=int,default=20,help="Number of unresolved recordings")
     p.add_argument("--offline",action="store_true")
+    p.add_argument("--device",choices=["cuda","cpu"],default="cuda")
     a=p.parse_args()
     root,review,out=[x.resolve() for x in (a.audio_dir,a.review_dir,a.output)]
     if out.exists() or out.is_relative_to(root) or out.is_relative_to(review):
@@ -99,8 +100,8 @@ def main():
     if not tasks:p.error("No unresolved eligible recordings")
     if len(tasks)>a.limit:tasks=[tasks[i] for i in np.linspace(0,len(tasks)-1,a.limit,dtype=int)]
     print(f"{len(tasks)} unresolved recordings and {len(controls)} high-similarity controls",flush=True)
-    print("Loading MMS Esperanto adapter; first run needs about 4 GB of local disk download",flush=True)
-    model,processor,blank,meta=load_mms(a.offline)
+    print("Loading FP32 MMS Esperanto adapter; using cached weights if available",flush=True)
+    model,processor,blank,meta=load_mms(a.offline,a.device)
     import torch
     results=[];errors=[];control_results=[];n=0;candidate=0
     for book,(row,old,v) in controls.items():
@@ -116,6 +117,11 @@ def main():
         except Exception as exc:
             errors.append(dict(source=row["source"],ref=v["ref"],error=str(exc)))
             torch.cuda.empty_cache()
+    if controls and not control_results:
+        write_json(out,dict(model=meta,text_sha256=text_hash,controls=control_results,regions=[],
+                           missing_mappings_tested=0,single_model_candidates=0,errors=errors,provisional=True))
+        for err in errors:print("CONTROL ERROR:",err,flush=True)
+        raise SystemExit("All controls failed; stopped before unresolved recordings")
     for j,(row,old,rs) in enumerate(tasks,1):
         src=safe(root,row["source"])
         if sha(src)!=old["identity"]["audio_sha256"]:raise ValueError(f"Changed source: {src}")
