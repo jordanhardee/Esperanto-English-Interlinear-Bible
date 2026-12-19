@@ -16,6 +16,13 @@ def within(root, rel):
         raise ValueError(f'Unsafe path: {p}')
     return p
 
+def encode_interval(source, dest, start, end, bitrate=48):
+    """The same physical MP3 cut for corpus export and the offline listening pilot."""
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-n','-i',str(source),
+                    '-ss',str(start),'-t',str(end-start),'-map','0:a:0',
+                    '-map_metadata','-1','-ac','1','-ar','24000',
+                    '-c:a','libmp3lame','-b:a',f'{bitrate}k',str(dest)],check=True)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('audio_dir', type=Path)
@@ -87,10 +94,7 @@ def main():
             dest=out/rel
             dest.parent.mkdir(parents=True,exist_ok=True)
             try:
-                subprocess.run(['ffmpeg','-nostdin','-v','error','-n','-i',str(source),
-                                '-ss',str(start),'-t',str(end-start),'-map','0:a:0',
-                                '-map_metadata','-1','-ac','1','-ar','24000',
-                                '-c:a','libmp3lame','-b:a',f'{a.bitrate}k',str(dest)],check=True)
+                encode_interval(source, dest, start, end, a.bitrate)
                 manifest.append(dict(ref=ref,path=rel,source=identity['source'],start=start,end=end,
                                      source_sha256=identity['audio_sha256'],mp3_sha256=sha(dest),
                                      status='unverified_preview'))
@@ -111,3 +115,4 @@ def main():
     print(f'{len(manifest)} unverified previews, {len(skipped)} skipped, {len(errors)} export errors. Do not publish as verified.')
     if errors:raise SystemExit(1)
 if __name__=='__main__':main()
+
