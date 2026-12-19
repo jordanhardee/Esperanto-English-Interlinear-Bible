@@ -12,6 +12,7 @@ from audio_index import write_json
 from pilot_esperanto_isolated_gaps import (
     PRIMARY, SECONDARY, CANDIDATE, read, safe, supported, propose_cut
 )
+from pilot_esperanto_compact_decode import MODEL_IDS, supported as compact_supported
 from recover_esperanto_anchored import decode_source
 from recover_esperanto_ctc_batch import merge
 
@@ -32,20 +33,27 @@ def main():
         p.error("Use separate input directories and a new output")
     summary=read(prior/"review-summary.json")
     diagnostic=read(a.diagnostic)
-    model_ids=[PRIMARY,SECONDARY]
-    if summary["mode"]!="all" or diagnostic["algorithm"]!="isolated-gap-diagnostic-v1" or diagnostic["errors"] or [m["model"] for m in diagnostic["models"]]!=model_ids:
+    algorithm=diagnostic["algorithm"]
+    compact=algorithm=="compact-decode-diagnostic-v1"
+    if not compact and algorithm!="isolated-gap-diagnostic-v1":
+        raise ValueError("Unknown diagnostic algorithm")
+    model_ids=[m["model"] for m in diagnostic["models"]]
+    allowed=[list(MODEL_IDS[:2]),list(MODEL_IDS)] if compact else [[PRIMARY,SECONDARY]]
+    if summary["mode"]!="all" or diagnostic["errors"] or model_ids not in allowed:
         raise ValueError("Unexpected or failed diagnostic")
+    accept=compact_supported if compact else supported
+    recovery_name="exact compact dual-model sequence check" if compact else "isolated-gap dual-model exact-edge check"
     text_hash=sha(a.text)
     corpus={f"{b} {cv}" for b,cv,_ in (
         line.split(" ",2) for line in a.text.read_text(encoding="utf-8-sig").splitlines())}
     missing=set(summary["missing_candidate_refs"])-set(summary["overlapping_refs"])
     selected=defaultdict(list);added=set()
     for item in diagnostic["proposals"]:
-        if item["supported"]!=supported(item["checks"]):
+        if item["supported"]!=accept(item["checks"]):
             raise ValueError("Diagnostic support decision mismatch")
         if not item["supported"]:continue
         ref=item["ref"]
-        if ref not in missing or ref in added or [c["model"] for c in item["checks"]]!=model_ids:
+        if ref not in missing or ref in added or [c["model"] for c in item["checks"]]!=model_ids[:len(item["checks"])]:
             raise ValueError(f"Unexpected supported proposal: {ref}")
         added.add(ref)
         selected[item["source"]].append(item)
@@ -62,7 +70,7 @@ def main():
         if (old["identity"]["source"],old["identity"]["audio_sha256"],old["identity"]["text_sha256"])!=(source,sha(src),text_hash):
             raise ValueError(f"Stale alignment or source: {source}")
         old_sha=sha(rp)
-        if any(item["prior_report_sha256"]!=old_sha for item in items):
+        if any(item["prior_report_sha256"]!=old_sha or (compact and item.get("audio_sha256")!=old["identity"]["audio_sha256"]) for item in items):
             raise ValueError(f"Diagnostic not based on current prior report: {source}")
         samples=decode_source(src)
         verses=[dict(v) for v in old["verses"]]
@@ -87,7 +95,7 @@ def main():
             if not all(isinstance(t,(int,float)) and math.isfinite(t) for t in (start,end)) or not 0<=start<end<=old["duration_seconds"]:
                 raise ValueError(f"Invalid proposal: {item['ref']}")
             verses[i]=dict(v,status=CANDIDATE,start=start,end=end,reasons=[],
-                           recovery="isolated-gap dual-model exact-edge check",
+                           recovery=recovery_name,
                            isolated_checks=item["checks"])
             verses[i].pop("anchored_failure",None)
         previous_end=0
@@ -97,7 +105,7 @@ def main():
                     raise ValueError(f"Overlapping candidate intervals: {source}")
                 previous_end=v["end"]
         changed[source]=merge(old,dict(verses=verses,boundaries=boundaries),
-            dict(algorithm="isolated-gap-merge-v1",models=diagnostic["models"],
+            dict(algorithm="compact-decode-merge-v1" if compact else "isolated-gap-merge-v1",models=diagnostic["models"],
                  prior_report_sha256=old_sha,diagnostic_sha256=sha(a.diagnostic),
                  recovered=[v["ref"] for v in items],requires_listening_review=True))
     before,after,reasons=Counter(),Counter(),Counter()
@@ -120,16 +128,17 @@ def main():
     if len(previous)!=summary["candidates"] or corpus-previous!=set(summary["missing_candidate_refs"]) or unique-previous!=added or not previous<=unique:
         raise ValueError("Coverage changed unexpectedly")
     updated=dict(summary,clips=rows,candidates=len(unique),candidate_occurrences=sum(after.values()),
-        missing_candidate_refs=sorted(corpus-unique),unresolved=unresolved,unresolved_reasons=dict(reasons),
-        isolated_gap_recovery=dict(models=diagnostic["models"],added=sorted(added),proposals=len(diagnostic["proposals"]),
-                                   diagnostic_sha256=sha(a.diagnostic),requires_listening_review=True))
+        missing_candidate_refs=sorted(corpus-unique),unresolved=unresolved,unresolved_reasons=dict(reasons))
+    updated["compact_decode_recovery" if compact else "isolated_gap_recovery"]=dict(
+        models=diagnostic["models"],added=sorted(added),proposals=len(diagnostic["proposals"]),
+        diagnostic_sha256=sha(a.diagnostic),requires_listening_review=True)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as td:
         temp=Path(td)/"merged"
         shutil.copytree(prior,temp)
         for source,report in changed.items():
             write_json(safe(temp,rows_by_source[source]["report"]),report)
-        shutil.copy2(a.diagnostic,temp/"isolated-gap-evidence.json")
+        shutil.copy2(a.diagnostic,temp/("compact-decode-evidence.json" if compact else "isolated-gap-evidence.json"))
         write_json(temp/"review-summary.json",updated)
         temp.rename(out)
     print(f"{len(unique)}/{len(corpus)} unique candidates; {len(added)} added; {len(corpus-unique)} missing.")
