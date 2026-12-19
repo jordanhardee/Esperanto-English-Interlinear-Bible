@@ -37,13 +37,19 @@ def main():
     text_hash = sha(a.text)
     reports=[]
     counts=Counter()
+    resolutions=summary.get('resolved_overlaps',{})
+    occurrences=Counter()
     for row in summary['clips']:
         report=json.loads(within(review,row['report']).read_text())
         identity=report['identity']
         if identity['source'] != row['source'] or identity['text_sha256'] != text_hash:
             raise ValueError(f'Stale or inconsistent report: {row["report"]}')
         counts.update(v['ref'] for v in report['verses'])
+        occurrences.update((v['ref'],row['source']) for v in report['verses'])
         reports.append(report)
+    for ref, chosen in resolutions.items():
+        if ref in summary.get('overlapping_refs',{}) or occurrences[(ref,chosen['source'])]!=1:
+            raise ValueError(f'Invalid overlap selection: {ref}')
     out.mkdir(parents=True)
     manifest=[]
     skipped=[]
@@ -58,7 +64,14 @@ def main():
             continue
         for v in report['verses']:
             ref=v['ref']
-            if counts[ref]!=1 or ref in summary.get('overlapping_refs',{}) or v['status']!='candidate_listen_required':
+            chosen=resolutions.get(ref)
+            if chosen:
+                if identity['source']!=chosen['source']:
+                    skipped.append({'ref':ref,'reason':'alternate overlap source not selected'})
+                    continue
+                if (identity['audio_sha256'],v['start'],v['end'])!=(chosen['audio_sha256'],chosen['start'],chosen['end']):
+                    raise ValueError(f'Selected overlap interval changed: {ref}')
+            if (not chosen and (counts[ref]!=1 or ref in summary.get('overlapping_refs',{}))) or v['status']!='candidate_listen_required':
                 skipped.append({'ref':ref,'reason':'overlap or unresolved boundary'})
                 continue
             m=re.fullmatch(r'([A-Z0-9]+) (\d+):(\d+)',ref)
@@ -81,6 +94,10 @@ def main():
                 manifest.append(dict(ref=ref,path=rel,source=identity['source'],start=start,end=end,
                                      source_sha256=identity['audio_sha256'],mp3_sha256=sha(dest),
                                      status='unverified_preview'))
+                if chosen:
+                    manifest[-1]['overlap_resolution']={'selected_source':chosen['source'],'checks':chosen['checks']}
+                if v.get('recorded_text_variant'):
+                    manifest[-1]['recorded_text_variant']=v['recorded_text_variant']
             except (OSError,subprocess.CalledProcessError) as exc:
                 dest.unlink(missing_ok=True)
                 errors.append({'ref':ref,'error':str(exc)})
