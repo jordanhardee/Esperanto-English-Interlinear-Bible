@@ -157,3 +157,15 @@ python align_esperanto_ctc_batch.py ~/biblio-audio --output ~/biblio-ctc-review 
 ```
 
 Use the existing CUDA environment and cached model. The download checks all five original ZIPs against Archive.org metadata and deletes each ZIP only after extraction. The alignment generates no MP3s; its report format is compatible with the provisional MP3 exporter. Wait for the coverage report before exporting. The full-corpus wrapper has been tested on synthetic discovery and summary fixtures, not on the user's entire corpus.
+
+### Private MP3 listening pilot before any full export
+
+Once the compact-decode integrated reports and Conformer diagnostic exist, cut actual MP3s locally with exactly the same encoder settings as the corpus exporter. No model inference or website deployment is performed:
+
+```sh
+python3 listen_esperanto_pilot.py ~/biblio-audio ~/biblio-compact-decode-integrated \
+  --conformer ~/biblio-conformer-review.json \
+  --output ~/biblio-listening-pilot
+```
+
+The pilot selects consecutive passages in five areas of the Bible (where eligible), 20 reproducibly random alignment candidates, and every still-unintegrated, exact dual-model Conformer candidate. It checks the report, pinned text and selected source hashes, copies the original recordings unchanged, and cuts 24 kHz mono, 48 kbps MP3s using the same FFmpeg function as `export_esperanto_candidates.py`. The ZIP contains `index.html`, the original recordings, actual verse MP3s and a private manifest. Transfer the ZIP privately to a listening computer and unzip it; open `index.html` to compare each original passage with individual and sequential verse playback. Download listening notes after review. Use a new output name for a repeated pilot. No generated replacement narration is included. Test the encoder/packaging against synthetic audio with `python3 test_listen_pilot.py`; that is not a substitute for listening to the real recordings. Do not publish a pilot or claim human verification based on model scores alone.
