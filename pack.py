@@ -62,7 +62,8 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
   write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert z.testzip() is None and len(z.namelist())==1198
- assert b'href="about.html"' in z.read('index.html') and b'30,839 verses' in z.read('about.html')
+ assert b'id="biblio-about-nav"' in z.read('index.html') and b'id="biblio-site-menu"' in z.read('index.html')
+ assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)

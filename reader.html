@@ -229,9 +229,60 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
  #home :is(input,select,#catalog button){font-size:16px;padding-inline:3px}
  .home h1{font-size:clamp(21px,5vw,30px)}
 }
+
+/* Biblio site navigation */
+.dock #biblio-about-nav{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;
+ color:var(--menu-ink);text-decoration:none;padding-inline:clamp(8px,1.4vw,26px);
+ font:small-caps 17px Georgia,serif;letter-spacing:.6px;white-space:nowrap
+}
+.dock #biblio-about-nav:hover{background:#ffffff1c}
+.dock #biblio-about-nav:focus-visible,.dock #biblio-menu-links a:focus-visible{
+ outline:3px solid #ffda90;outline-offset:-3px
+}
+.dock #biblio-site-menu{position:relative;flex:none}
+.dock #biblio-menu-toggle{white-space:nowrap}
+.dock #biblio-menu-toggle span{font-size:.72em}
+.dock #biblio-menu-links{
+ position:absolute;z-index:10;inset-block-start:100%;inset-inline-end:0;
+ min-width:10rem;padding:5px;background:var(--paper);color:var(--ink);
+ border:1px solid var(--line);border-top:3px solid var(--menu-line);
+ border-radius:0 0 7px 7px;box-shadow:0 6px 20px #0003;text-align:left
+}
+.dock #biblio-menu-links a{
+ display:flex;align-items:center;min-height:44px;padding:6px 14px;
+ color:var(--accent);font:17px Georgia,serif;text-decoration:none;border-radius:4px
+}
+.dock #biblio-menu-links a:hover,.dock #biblio-menu-links a:focus-visible{background:var(--wash)}
+body:not(.home) .dock #biblio-about-nav,.home .dock #biblio-site-menu,
+.quiet .dock #biblio-site-menu,.quiet .dock #biblio-about-nav{display:none}
+@media(min-width:801px){.dock:has(#biblio-site-menu) strong{margin-right:clamp(12px,4vw,80px)}}
+@media(min-width:621px) and (max-width:800px){
+ .dock:has(#biblio-site-menu) button,.dock #biblio-about-nav{padding-inline:5px;font-size:15px}
+ .dock:has(#biblio-site-menu) strong{margin-right:auto;letter-spacing:0}
+ .dock:has(#biblio-site-menu){padding-inline:1%}
+}
+@media(max-width:620px){
+ .dock #biblio-about-nav,.dock #biblio-site-menu{flex:1;min-width:0}
+ .dock #biblio-about-nav,.dock #biblio-menu-toggle{padding-inline:2px;font-size:15px}
+ .dock #biblio-menu-toggle{width:100%}
+}
+@media(max-width:360px){
+ .dock:has(#biblio-site-menu) button,.dock #biblio-about-nav{font-size:14px;letter-spacing:0}
+ .dock #biblio-menu-toggle span{display:none}
+}
 </style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"><meta id="themeColor" name="theme-color" content="#501625"></head><body><nav class="dock" aria-label="Reader">
  <strong lang="eo"><a href="#" id="brand" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a></strong>
  <button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton" aria-label="Reading settings" aria-expanded="false">Aa</button>
+<!-- biblio-navigation -->
+ <a id="biblio-about-nav" href="about.html">About</a>
+ <div id="biblio-site-menu">
+  <button id="biblio-menu-toggle" type="button" aria-expanded="false" aria-controls="biblio-menu-links">Menu <span aria-hidden="true">▾</span></button>
+  <div id="biblio-menu-links" hidden>
+   <a href="#">Home</a>
+   <a href="about.html">About</a>
+  </div>
+ </div>
 </nav>
 <header>
  <div id="bannerText">
@@ -241,7 +292,6 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
  </div>
 </header>
 <main><section id="home" hidden>
- <p id="biblio-about-link" style="margin:.65rem 0;text-align:center;font: .9rem Georgia,serif"><a href="about.html">About Biblio</a></p>
  <form id="homeSearch">
   <input type="search" id="homeQuery" aria-label="Search the Bible" placeholder="Esperanto, English or John 3:16" required>
   <button>Search</button>
@@ -754,4 +804,39 @@ else {
  if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}
 }
 
-</script><footer style="padding:1em;text-align:center">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a></footer></body></html>
+</script><footer style="padding:1em;text-align:center">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a></footer><script id="biblio-nav-script">
+(()=>{
+ const menu=document.getElementById('biblio-site-menu');
+ const toggle=document.getElementById('biblio-menu-toggle');
+ const links=document.getElementById('biblio-menu-links');
+ let pinned=false;
+ function show(open){
+  links.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  if(!open)pinned=false;
+ }
+ menu.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse')show(true);
+ });
+ menu.addEventListener('pointerleave',event=>{
+  if(event.pointerType==='mouse'&&!pinned&&!links.contains(document.activeElement))show(false);
+ });
+ toggle.addEventListener('click',()=>{
+  if(pinned&&!links.hidden){show(false);return;}
+  pinned=true;show(true);
+ });
+ document.addEventListener('pointerdown',event=>{
+  if(!menu.contains(event.target))show(false);
+ });
+ menu.addEventListener('focusout',event=>{
+  if(!menu.contains(event.relatedTarget))show(false);
+ });
+ menu.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!links.hidden){event.preventDefault();show(false);toggle.focus();}
+ });
+ links.addEventListener('click',event=>{
+  if(event.target.closest('a'))show(false);
+ });
+ window.addEventListener('hashchange',()=>show(false));
+})();
+</script></body></html>

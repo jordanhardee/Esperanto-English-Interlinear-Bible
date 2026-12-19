@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy just the About page and its navigation to an existing static Biblio site."""
+"""Deploy the About page and top-bar navigation to an existing static Biblio site."""
 import argparse
 import hashlib
 import os
@@ -8,28 +8,124 @@ import re
 import stat
 import tempfile
 
-LINK = '<p id="biblio-about-link" style="margin:.65rem 0;text-align:center;font: .9rem Georgia,serif"><a href="about.html">About Biblio</a></p>'
-HOME = re.compile(r'<section\b(?=[^>]*\bid=["\x27]home["\x27])[^>]*>', re.I)
-FOOTER = re.compile(r'<footer\b[^>]*>', re.I)
-BODY = re.compile(r'<body\b[^>]*>', re.I)
-CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
+# Both the build and the VPS hotfix use the same navigation.
+LEGACY = re.compile(r'<p\b(?=[^>]*\bid=["\x27]biblio-about-link["\x27])[^>]*>.*?</p>\s*', re.I | re.S)
+NAV = re.compile(r'<nav\b(?=[^>]*\bclass=["\x27][^"\x27]*\bdock\b[^"\x27]*["\x27])[^>]*>.*?</nav>', re.I | re.S)
+NAV_HTML = '''<!-- biblio-navigation -->
+ <a id="biblio-about-nav" href="about.html">About</a>
+ <div id="biblio-site-menu">
+  <button id="biblio-menu-toggle" type="button" aria-expanded="false" aria-controls="biblio-menu-links">Menu <span aria-hidden="true">▾</span></button>
+  <div id="biblio-menu-links" hidden>
+   <a href="#">Home</a>
+   <a href="about.html">About</a>
+  </div>
+ </div>
+'''
+NAV_CSS = '''/* Biblio site navigation */
+.dock #biblio-about-nav{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:7px;
+ color:var(--menu-ink);text-decoration:none;padding-inline:clamp(8px,1.4vw,26px);
+ font:small-caps 17px Georgia,serif;letter-spacing:.6px;white-space:nowrap
+}
+.dock #biblio-about-nav:hover{background:#ffffff1c}
+.dock #biblio-about-nav:focus-visible,.dock #biblio-menu-links a:focus-visible{
+ outline:3px solid #ffda90;outline-offset:-3px
+}
+.dock #biblio-site-menu{position:relative;flex:none}
+.dock #biblio-menu-toggle{white-space:nowrap}
+.dock #biblio-menu-toggle span{font-size:.72em}
+.dock #biblio-menu-links{
+ position:absolute;z-index:10;inset-block-start:100%;inset-inline-end:0;
+ min-width:10rem;padding:5px;background:var(--paper);color:var(--ink);
+ border:1px solid var(--line);border-top:3px solid var(--menu-line);
+ border-radius:0 0 7px 7px;box-shadow:0 6px 20px #0003;text-align:left
+}
+.dock #biblio-menu-links a{
+ display:flex;align-items:center;min-height:44px;padding:6px 14px;
+ color:var(--accent);font:17px Georgia,serif;text-decoration:none;border-radius:4px
+}
+.dock #biblio-menu-links a:hover,.dock #biblio-menu-links a:focus-visible{background:var(--wash)}
+body:not(.home) .dock #biblio-about-nav,.home .dock #biblio-site-menu,
+.quiet .dock #biblio-site-menu,.quiet .dock #biblio-about-nav{display:none}
+@media(min-width:801px){.dock:has(#biblio-site-menu) strong{margin-right:clamp(12px,4vw,80px)}}
+@media(min-width:621px) and (max-width:800px){
+ .dock:has(#biblio-site-menu) button,.dock #biblio-about-nav{padding-inline:5px;font-size:15px}
+ .dock:has(#biblio-site-menu) strong{margin-right:auto;letter-spacing:0}
+ .dock:has(#biblio-site-menu){padding-inline:1%}
+}
+@media(max-width:620px){
+ .dock #biblio-about-nav,.dock #biblio-site-menu{flex:1;min-width:0}
+ .dock #biblio-about-nav,.dock #biblio-menu-toggle{padding-inline:2px;font-size:15px}
+ .dock #biblio-menu-toggle{width:100%}
+}
+@media(max-width:360px){
+ .dock:has(#biblio-site-menu) button,.dock #biblio-about-nav{font-size:14px;letter-spacing:0}
+ .dock #biblio-menu-toggle span{display:none}
+}
+'''
+NAV_JS = '''<script id="biblio-nav-script">
+(()=>{
+ const menu=document.getElementById('biblio-site-menu');
+ const toggle=document.getElementById('biblio-menu-toggle');
+ const links=document.getElementById('biblio-menu-links');
+ let pinned=false;
+ function show(open){
+  links.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  if(!open)pinned=false;
+ }
+ menu.addEventListener('pointerenter',event=>{
+  if(event.pointerType==='mouse')show(true);
+ });
+ menu.addEventListener('pointerleave',event=>{
+  if(event.pointerType==='mouse'&&!pinned&&!links.contains(document.activeElement))show(false);
+ });
+ toggle.addEventListener('click',()=>{
+  if(pinned&&!links.hidden){show(false);return;}
+  pinned=true;show(true);
+ });
+ document.addEventListener('pointerdown',event=>{
+  if(!menu.contains(event.target))show(false);
+ });
+ menu.addEventListener('focusout',event=>{
+  if(!menu.contains(event.relatedTarget))show(false);
+ });
+ menu.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!links.hidden){event.preventDefault();show(false);toggle.focus();}
+ });
+ links.addEventListener('click',event=>{
+  if(event.target.closest('a'))show(false);
+ });
+ window.addEventListener('hashchange',()=>show(false));
+})();
+</script>'''
 
 def with_link(html):
-    if 'id="biblio-about-link"' in html:
-        if 'href="about.html"' not in html:
-            raise ValueError("Found an unexpected existing About link.")
-        return html
-    marker = HOME.search(html) or FOOTER.search(html) or BODY.search(html)
-    if not marker:
-        raise ValueError("No recognized navigation insertion point.")
-    return html[:marker.end()] + "\n" + LINK + "\n" + html[marker.end():]
+    # Remove the old standalone link; never insert a new one above the search.
+    html = LEGACY.sub('', html)
+    if 'id="biblio-site-menu"' in html:
+        if all(marker in html for marker in ('id="biblio-about-nav"', 'id="biblio-nav-script"', '/* Biblio site navigation */')):
+            return html
+        raise ValueError("An incomplete navigation patch is present.")
+    nav = NAV.search(html)
+    if not nav or not all(f'id="{name}"' in nav[0] for name in ('brand', 'find', 'library', 'listen', 'focus', 'settingsButton')):
+        raise ValueError("Unrecognized Biblio top toolbar; no files changed.")
+    if not re.search(r'<section\b[^>]*\bid=["\x27]home["\x27]', html, re.I):
+        raise ValueError("Unrecognized Biblio homepage; no files changed.")
+    html = html[:nav.end()-len('</nav>')] + NAV_HTML + html[nav.end()-len('</nav>'):]
+    if '</style>' not in html or '</body>' not in html:
+        raise ValueError("Missing reader style or body closing tag.")
+    html = html.replace('</style>', '\n'+NAV_CSS+'</style>', 1)
+    return html.rsplit('</body>', 1)[0] + NAV_JS + '</body>' + html.rsplit('</body>', 1)[1]
+
+CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
 
 def with_cache(sw, digest):
     if not CACHE.search(sw):
         raise ValueError("Unrecognized service worker cache format; no files changed.")
     def version(match):
-        base = re.sub(r'-about-[0-9a-f]{12}$', '', match[3])
-        return match[1] + match[2] + base + '-about-' + digest + match[2]
+        base = re.sub(r'-(?:about|nav)-[0-9a-f]{12}$', '', match[3])
+        return match[1] + match[2] + base + '-nav-' + digest + match[2]
     sw = CACHE.sub(version, sw, count=1)
     # Both known Biblio versions list Interactive.html in the pre-cache
     # and in the cache-first fetch handler. Preserve all existing entries.
@@ -45,7 +141,7 @@ def main():
     site = args.site.resolve(strict=True)
     page = Path(__file__).resolve().with_name("about.html").read_bytes()
     assert b'30,839 verses' in page and b'263 verses' in page
-    digest = hashlib.sha256(page).hexdigest()[:12]
+    digest = hashlib.sha256(page + NAV_HTML.encode() + NAV_CSS.encode() + NAV_JS.encode()).hexdigest()[:12]
     if not (site / "index.html").is_file():
         raise SystemExit("Missing existing index.html; refusing to deploy.")
     edits = {}
@@ -96,7 +192,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("About page deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Top-bar navigation deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()

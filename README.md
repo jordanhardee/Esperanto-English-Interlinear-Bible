@@ -6,7 +6,7 @@ A free Esperanto–English interlinear **website**, version 17 beta. Includes al
 
 The illustrated reader defaults to Burgundy & Gold and interlinear text. Aa offers Esperanto green and Dark. The reading mode and theme are saved in browser local storage. The website streams recordings from the existing audio index. File selection is available only when opening the reader as a local file.
 
-The homepage offers bilingual search, a book, chapter and verse picker, and a complete testament index. Select the site title to return home or open `#read` to resume the reader. The interlinear daily reading uses the local calendar date and the bundled `bible-gateway-votd-2026.json` references. The schedule repeats annually, using February 28 on leap day.
+The homepage offers bilingual search, a book, chapter and verse picker, and a complete testament index. The top bar includes About on the homepage; in the reader, Menu opens Home and About by hover, tap, or keyboard. Select the site title or Menu → Home to return home, or open `#read` to resume the reader. The interlinear daily reading uses the local calendar date and the bundled `bible-gateway-votd-2026.json` references. The schedule repeats annually, using February 28 on leap day.
 
 ## Website build
 
