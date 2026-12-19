@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="About Biblio, the free Esperanto–English interlinear Bible, its narration and sources.">
+<title>About · Biblio</title>
+<script>try{const t=JSON.parse(localStorage.getItem('eo-verse-reader')||'{}').theme;if(['light','dark','burgundy'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--bg:#f5f0e7;--ink:#30241e;--muted:#716158;--accent:#812536;--line:#e4d8c6;--gold:#d6a65b;--banner:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);--banner-ink:#ffe6af;--human:#812536;--ai:#b58333}
+html[data-theme=light]{--paper:#fffefa;--bg:#f2f3ec;--ink:#202e25;--muted:#526454;--accent:#08613e;--line:#d6ddce;--banner:linear-gradient(100deg,#053723,#096641 50%,#053b27);--human:#08613e}
+html[data-theme=dark]{color-scheme:dark;--paper:#222925;--bg:#181d1b;--ink:#eee9dc;--muted:#b6bdb4;--accent:#a6d5b8;--line:#46504a;--banner:#151e1a;--banner-ink:#f1e6c8;--human:#8abfa0;--ai:#e8b865}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:clamp(16px,2.5vw,18px)/1.7 Georgia,serif}header{background:var(--banner);border-bottom:2px solid var(--gold);color:var(--banner-ink)}
+header nav{max-width:800px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem clamp(18px,5vw,46px)}header a{color:inherit;text-decoration:none}header a:hover{text-decoration:underline}.brand{font-size:1.12rem}.back{font: .88rem/1.4 system-ui,sans-serif;text-align:right}
+main{max-width:800px;margin:auto;padding:clamp(24px,5vw,48px) clamp(18px,5vw,46px) 48px}
+h1,h2{font-weight:400;line-height:1.2;color:var(--accent)}h1{font-size:clamp(2.25rem,7vw,3.15rem);margin:0 0 .65rem}h2{font-size:1.5rem;margin:2rem 0 .65rem}p{margin:0 0 1.15em}a{color:var(--accent);text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.lead{font-size:1.25rem;line-height:1.5}.rule{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+figure{margin:1.8rem 0;padding:1.2rem 0;border-block:1px solid var(--line)}figcaption{font-size:1.3rem;color:var(--accent);margin:0 0 .8rem}.bar{display:flex;width:100%;height:18px;border-radius:3px;overflow:hidden;background:var(--line);outline:1px solid var(--line)}.bar .human{flex:30839;background:var(--human)}.bar .ai{flex:263;background:var(--ai)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.1rem}.stat{min-width:0}.stat+.stat{border-left:1px solid var(--line);padding-left:1rem}.stat-label{display:flex;align-items:center;gap:.4rem;font:.82rem/1.4 system-ui,sans-serif}.key{width:.75rem;height:.75rem;flex:none;border-radius:2px;background:var(--human)}.key.ai{background:var(--ai)}.percent{font-size:clamp(1.55rem,5.7vw,2.45rem);line-height:1.25;font-variant-numeric:tabular-nums;margin:.25rem 0}.count,.note,.pending{font:.83rem/1.5 system-ui,sans-serif;color:var(--muted)}.note{margin:.8rem 0 0}.resources{padding-left:1.2em;margin:.5em 0 1em}.resources li{margin:.55rem 0}footer{border-top:1px solid var(--line);padding:1.1rem 18px;text-align:center;font:.85rem/1.5 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:350px){.stats{gap:.45rem}.stat+.stat{padding-left:.55rem}}
+@media print{header,footer{display:none}body{background:white;color:black}main{max-width:none}figure{break-inside:avoid}.bar,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Site navigation"><a class="brand" href="index.html" lang="eo">★ La Sankta Biblio</a><a class="back" href="index.html">← Back to Biblio</a></nav></header>
+<main>
+<h1>About</h1>
+<p class="lead">Biblio is designed to help you learn Esperanto as you learn the Bible!</p>
+<p>You can find the project on <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a>. A copy of the customized audio recordings will be linked here in the future. Biblio is hosted on a subdomain of <a href="https://jordanhardee.com/">my personal website</a>.</p>
+<p>I created this because I wanted to see an interlinear English–Esperanto Bible that could help facilitate the learning of both Esperanto and the Bible. I have a delightful print edition of the Esperanto Bible from Kava-Pech, but I’m not yet proficient enough in Esperanto to read it. I found that this method of language study makes me really slow down and think about what I’m reading in the Bible as I learn new words in Esperanto. For me it seems to actually help me learn, and I hope it will help you as well!</p>
+<figure aria-labelledby="audio-chart-title">
+<figcaption id="audio-chart-title">Esperanto audio narration</figcaption>
+<div class="bar" role="img" aria-label="Of 31,102 Esperanto verses, 30,839 are human narrated (99.15 percent) and 263 are AI narrated (0.85 percent)."><span class="human"></span><span class="ai"></span></div>
+<div class="stats">
+<div class="stat"><div class="stat-label"><span class="key" aria-hidden="true"></span>Human narration</div><div class="percent">99.15%</div><div class="count">30,839 verses</div></div>
+<div class="stat"><div class="stat-label"><span class="key ai" aria-hidden="true"></span>AI narration</div><div class="percent">0.85%</div><div class="count">263 verses</div></div>
+</div>
+<p class="note">31,102 Esperanto verses in total. Percentages are based on verse counts, not recording duration.</p>
+</figure>
+<p>In addition to the English verse-by-verse audiobook, I used local AI to parse a human audio recording of the Esperanto Bible I found online. I spliced the MP3s into verse-by-verse audio segments using local AI. I also used local AI to generate narration for the few verses that did not have usable human audio recordings.</p>
+<p>My hope is that this is a full production-ready product for eager learners both of <span lang="eo">la Biblio kaj Esperanto</span>. But fair warning: I haven’t reviewed the whole thing, so if you find problems, please let me know! This project is open source and on <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a>. You can <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/issues">report an issue here</a>.</p>
+<p>I was able to complete this project in a weekend, thanks to the online resources I found, <a href="https://chatgpt.com/">ChatGPT</a> and a spare VPS I wasn’t using.</p>
+<h2>Resources used in the creation of this project</h2>
+<ul class="resources">
+<li><a href="https://ebible.org/details.php?id=epo">La Sankta Biblio (Londona Biblio)</a> — Esperanto Bible text, public domain, via eBible.org.</li>
+<li><a href="https://ebible.org/engwebp/copyright.htm">World English Bible (American English)</a> and <a href="https://ebible.org/details.php?id=eng-asv">American Standard Version (1901)</a> — public-domain English Bible texts.</li>
+<li><a href="https://www.gutenberg.org/ebooks/8294">Historical World English Bible</a> — public-domain edition used for the bilingual audio beta, via Project Gutenberg.</li>
+<li><a href="https://archive.org/details/audeblabiblio">La Aŭdebla Biblio</a> — original human Esperanto recordings, via Internet Archive. The recording and derivative redistribution rights are separate from the Bible text and have not been independently confirmed.</li>
+<li><a href="https://www.kaggle.com/datasets/bryanpark/the-world-english-bible-speech-dataset">The World English Bible speech dataset</a> — English narration by David Williams, verse segmentation by Kyubyong Park; dataset and derived clips treated as <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> for the noncommercial beta.</li>
+<li><a href="https://www.zachlow.com/">ESPDIC</a> — Paul Denisowski’s Esperanto–English dictionary, via Zach Low (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</li>
+<li><a href="https://kaikki.org/dictionary/Esperanto/">Kaikki Esperanto dictionary</a> — extracted from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary</a>, adapted lexical material under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+<li><a href="https://reta-vortaro.de/">Reta Vortaro (ReVo)</a> — additional dictionary checks; <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> — Esperanto word analysis.</li>
+<li><a href="https://alphacephei.com/vosk/models">Vosk Esperanto speech recognition</a> and <a href="https://huggingface.co/mrm8488/wav2vec2-large-xlsr-53-esperanto">Wav2Vec2 XLSR-53 Esperanto</a> — local audio recognition and verse alignment.</li>
+<li><a href="https://ffmpeg.org/">FFmpeg</a>, <a href="https://pytorch.org/">PyTorch</a> and <a href="https://huggingface.co/docs/transformers/">Transformers</a> — audio processing and local inference.</li>
+<li><a href="https://www.biblegateway.com/">Bible Gateway</a> — verse-of-the-day reference schedule.</li>
+<li><a href="https://chatgpt.com/">ChatGPT</a>, <a href="https://www.ionos.com/">IONOS</a> and <a href="https://caddyserver.com/">Caddy</a> — development assistance and hosting.</li>
+</ul>
+<p class="note">See the project’s <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/blob/main/ATTRIBUTION.md">full attribution and license notes</a> for further details. AI-assisted vocabulary glosses and audio alignment may contain errors.</p>
+</main>
+<footer><a href="index.html">Biblio</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">Source code</a></footer>
+</body>
+</html>
