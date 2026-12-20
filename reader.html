@@ -379,11 +379,36 @@ body.quiet .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 8px)}
 #results .bookmark-entry .bookmark-open{flex:1;min-width:0;overflow-wrap:anywhere}
 #results .bookmark-entry .bookmark-remove{width:auto;flex:none;align-self:center;text-align:center;font-size:12px;min-height:36px}
 @media print{.bookmark-actions{display:none!important}}
+
+/* Biblio first-visit reading button */
+#home #resume.is-start{background:var(--menu);color:var(--menu-title);border:1px solid var(--menu-line);border-radius:5px;padding:6px 16px;min-height:44px;font:small-caps 18px Georgia,serif}
+
+/* Biblio content page navigation */
+#biblio-sitebar .biblio-sitebar-inner{gap:clamp(12px,2vw,30px);width:min(100%,1100px)}
+#biblio-sitebar .biblio-nav-items{gap:2px;min-width:0}
+#biblio-sitebar .biblio-nav-control{padding-inline:9px;letter-spacing:.25px}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:1100px){
+ :root{--biblio-bar-height:84px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-wrap:wrap;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font-size:20px}
+ #biblio-sitebar .biblio-nav-items{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ :root{--biblio-bar-height:112px}
+ #biblio-sitebar #brand{font-size:18px;line-height:1.5}
+ #biblio-sitebar .biblio-nav-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:1px}
+ #biblio-sitebar .biblio-nav-control{min-height:36px;width:100%;padding:3px 4px;font-size:15px;letter-spacing:0}
+ #biblio-github-ribbon{width:54px;height:54px}
+}
 </style><link rel="apple-touch-icon" href="icon192.png"><link rel="manifest" href="reader.webmanifest"></head><body><nav id="biblio-sitebar" aria-label="Site navigation">
  <div class="biblio-sitebar-inner">
   <a id="brand" href="#" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
   <div class="biblio-nav-items">
    <a class="biblio-nav-control" href="about.html">About</a>
+   <a class="biblio-nav-control" href="faq.html">FAQ</a>
+   <a class="biblio-nav-control" href="esperanto-101.html">Esperanto 101</a>
+   <a class="biblio-nav-control" href="bible-101.html">Bible 101</a>
    <button id="find" class="biblio-nav-control" type="button">Search</button>
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
@@ -435,7 +460,7 @@ body.quiet .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 8px)}
 <div id="searchBox"><input type="search" id="query" placeholder="Esperanto or English" aria-label="Search Bible"><p id="matches"></p></div>
 <div id="tabs"><button id="marks">Verses</button> <button id="words">Words</button> <button id="historyTab">History</button></div><button id="clearHistory" type="button" hidden>Clear history</button>
 <div id="results"></div></dialog>
-<dialog id="verseActions"><form method="dialog"><button style="float:right">Close</button></form><h2 id="vtitle"></h2><button id="bookmark"></button> <button id="bookmarkAfter" type="button"></button> <button id="hear">Listen</button><p id="reveal" lang="en"></p></dialog>
+<dialog id="verseActions"><form method="dialog"><button style="float:right">Close</button></form><h2 id="vtitle"></h2><button id="bookmark"></button> <button id="hear">Listen</button><p id="reveal" lang="en"></p></dialog>
 <div id="player" hidden>
 <div class="row"><strong id="now" aria-live="polite">Esperanto audio</strong><button id="hidePlayer">Close</button></div>
 <details id="importer" open><summary>Add recordings</summary>
@@ -510,9 +535,14 @@ function closeSettings(){
  $('settingsButton').setAttribute('aria-expanded','false')
 }
 const list=$('results'),panel=$('panel'),audio=$('sound'),player=$('player'),books=Object.keys(names),tracks=new Map(),speech=window.speechSynthesis;
-let db={marks:[],afterMarks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart=null;
+let db={marks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart=null;
 try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}
-if(!Array.isArray(db.afterMarks))db.afterMarks=[]
+if(!Array.isArray(db.marks))db.marks=[]
+if(Object.prototype.hasOwnProperty.call(db,'afterMarks')){
+ db.marks=[...new Set([...db.marks,...(Array.isArray(db.afterMarks)?db.afterMarks:[])])]
+ delete db.afterMarks
+ try{localStorage.setItem('learn10',JSON.stringify(db))}catch{}
+}
 function store(){try{localStorage.setItem('learn10',JSON.stringify(db))}catch{alert('Changes are only available until reload. Browser storage is unavailable.')}}
 const label=r=>names[r.split(' ')[0]]+' '+r.split(' ')[1], current=()=>groups.get(key)[+$('verse').value||0]
 function beforeRender(){leaveHome();halt();closeSettings()}
@@ -521,57 +551,44 @@ function afterRender(){
  $('mode').value=$('showGloss').checked?'Beginner':$('showASV').checked?'Intermediate':'Advanced'
 }
 function go(r){key=r.split(':')[0];render();$('verse').value=String(+r.split(':')[1]-1);$('verse').onchange()}
-function hasBookmark(ref,after){return db[after?'afterMarks':'marks'].includes(ref)}
-function paintBookmark(button,ref,after,menu=false){
- const on=hasBookmark(ref,after)
+function hasBookmark(ref){return db.marks.includes(ref)}
+function paintBookmark(button,ref,menu=false){
+ const on=hasBookmark(ref)
  button.setAttribute('aria-pressed',String(on))
- button.setAttribute('aria-label',(on?'Remove':'Save')+' bookmark '+(after?'after ':'on ')+label(ref))
- button.textContent=menu?(on?'Remove':'Save')+(after?' bookmark after verse':' verse bookmark'):(on?(after?'Place saved':'Verse saved'):(after?'Bookmark after':'Bookmark verse'))
+ button.setAttribute('aria-label',(on?'Remove':'Save')+' bookmark on '+label(ref))
+ button.textContent=menu?(on?'Remove verse bookmark':'Bookmark verse'):(on?'Verse saved':'Bookmark verse')
 }
-function toggleBookmark(ref,after){
- const field=after?'afterMarks':'marks'
- db[field]=hasBookmark(ref,after)?db[field].filter(r=>r!==ref):[ref,...db[field]]
+function toggleBookmark(ref){
+ db.marks=hasBookmark(ref)?db.marks.filter(r=>r!==ref):[ref,...db.marks]
  store()
  for(const button of $('interlinear').querySelectorAll('[data-bookmark-ref]')){
-  if(button.dataset.bookmarkRef===ref)paintBookmark(button,ref,button.dataset.bookmarkKind==='after')
+  if(button.dataset.bookmarkRef===ref)paintBookmark(button,ref)
  }
 }
 function bookmarkActions(v){
- const row=el('div',undefined,'bookmark-actions')
- for(const after of [false,true]){
-  const button=el('button',undefined,after?'bookmark-between':'bookmark-verse')
-  button.type='button';button.dataset.bookmarkRef=v.ref;button.dataset.bookmarkKind=after?'after':'verse'
-  paintBookmark(button,v.ref,after)
-  button.onclick=()=>toggleBookmark(v.ref,after)
-  row.append(button)
- }
+ const row=el('div',undefined,'bookmark-actions'),button=el('button',undefined,'bookmark-verse')
+ button.type='button';button.dataset.bookmarkRef=v.ref
+ paintBookmark(button,v.ref)
+ button.onclick=()=>toggleBookmark(v.ref)
+ row.append(button)
  return row
 }
-function goBookmark(ref,after){
- go(ref)
- if(after){
-  const unit=$('interlinear').children[+ref.split(':')[1]-1]
-  unit?.querySelector('.bookmark-between')?.scrollIntoView({block:'center'})
- }
-}
-function bookmarkResult(verse,after){
+function bookmarkResult(verse){
  const ref=verse.ref,row=el('div',undefined,'bookmark-entry'),open=el('button',undefined,'bookmark-open'),remove=el('button','Remove','bookmark-remove')
  open.type=remove.type='button'
- open.append(el('b',(after?'After ':'')+label(ref)),document.createTextNode(verse.text))
- open.onclick=()=>{panel.close();goBookmark(ref,after)}
- remove.setAttribute('aria-label','Remove bookmark '+(after?'after ':'on ')+label(ref))
- remove.onclick=()=>{toggleBookmark(ref,after);shelf('marks')}
+ open.append(el('b',label(ref)),document.createTextNode(verse.text))
+ open.onclick=()=>{panel.close();go(ref)}
+ remove.setAttribute('aria-label','Remove bookmark on '+label(ref))
+ remove.onclick=()=>{toggleBookmark(ref);shelf('marks')}
  row.append(open,remove);list.append(row)
 }
 function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
  $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.web)||'No main-text verse at this number.'
  if($('translation').value==='web'&&v.webRef)$('reveal').append(el('small',' · WEB '+label(v.webRef),'muted'))
- for(const after of [false,true]){
-  const button=$(after?'bookmarkAfter':'bookmark')
-  paintBookmark(button,v.ref,after,true)
-  button.onclick=()=>{toggleBookmark(v.ref,after);$('verseActions').close()}
- }
+ const button=$('bookmark')
+ paintBookmark(button,v.ref,true)
+ button.onclick=()=>{toggleBookmark(v.ref);$('verseActions').close()}
  $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];playAt(v)}
  $('verseActions').showModal()
 }
@@ -626,11 +643,9 @@ function shelf(id){
  if(id==='words'){
   for(const t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
  }else if(id==='marks'){
-  for(const [refs,after] of [[db.marks,false],[db.afterMarks,true]]){
-   for(const ref of refs){
-    const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
-    if(verse)bookmarkResult(verse,after)
-   }
+  for(const ref of db.marks){
+   const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+   if(verse)bookmarkResult(verse)
   }
  }else{
   for(const ref of db.recent.map(k=>k+':1')){
@@ -638,7 +653,7 @@ function shelf(id){
    if(verse)result(ref,label(ref),verse.text)
   }
  }
- if(!list.children.length)list.textContent=id==='marks'?'Bookmark a verse, or save your place just after it.':id==='words'?'Tap a word to save it here.':'No reading history.'
+ if(!list.children.length)list.textContent=id==='marks'?'Bookmark a verse to save it here.':id==='words'?'Tap a word to save it here.':'No reading history.'
 }
 function openSaved(id='marks'){openPanel(false);shelf(id)}
 for(let id of ['marks','words','historyTab'])$(id).onclick=()=>shelf(id)
@@ -945,10 +960,14 @@ function showHome(){
  $('bookTitle').textContent='La Sankta Biblio'
  $('londona').hidden=$('edition').hidden=false
  const last=$('verse').value!==''&&$('verse').value!=null?current():keys.includes(saved.key)?groups.get(key)[Number(saved.verse)||0]:null
- $('resume').hidden=!last
+ $('resume').hidden=false
+ $('resume').classList.toggle('is-start',!last)
  if(last){
   $('resume').textContent='Continue reading · '+label(last.ref)+' →'
   $('resume').onclick=()=>go(last.ref)
+ }else{
+  $('resume').textContent='Start reading'
+  $('resume').onclick=()=>openChapter('JOH 1')
  }
  refreshDaily()
  const now=new Date()

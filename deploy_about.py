@@ -580,9 +580,15 @@ def with_shelf_actions(html):
         raise ValueError("Unrecognized Saved and Search implementation; no files changed.")
     return html[:match.start()] + SHELF_JS + html[match.end():]
 
-def direct_sitebar(about=False):
+CONTENT_PAGES = {'about.html':'About', 'faq.html':'FAQ', 'esperanto-101.html':'Esperanto 101', 'bible-101.html':'Bible 101'}
+
+def direct_sitebar(about=False, current_page=None):
+    if about and current_page is None:
+        current_page = 'about.html'
     home = 'index.html' if about else '#'
-    active = ' aria-current="page"' if about else ''
+    content_links = '\n   '.join(
+        f'<a class="biblio-nav-control" href="{filename}"'+(' aria-current="page"' if current_page == filename else '')+f'>{title}</a>'
+        for filename,title in CONTENT_PAGES.items())
     find = '<a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search">Search</a>' if about else '<button id="find" class="biblio-nav-control" type="button">Search</button>'
     choices = []
     for title,key,route in [('Verses','marks','verses'),('Words','words','words'),('History','historyTab','history')]:
@@ -592,7 +598,7 @@ def direct_sitebar(about=False):
  <div class="biblio-sitebar-inner">
   <a id="brand" href="{home}" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
   <div class="biblio-nav-items">
-   <a class="biblio-nav-control" href="about.html"{active}>About</a>
+   {content_links}
    {find}
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
@@ -770,26 +776,151 @@ def replace_bookmark_part(source, old, new, description):
         raise ValueError(f"Unrecognized {description}; no files changed.")
     return source.replace(old, new, 1)
 
+# Convert previously saved between-verse positions to their reference verse.
+# That makes removal of the redundant control non-destructive and idempotent.
+VERSE_BOOKMARK_INIT = """if(!Array.isArray(db.marks))db.marks=[]
+if(Object.prototype.hasOwnProperty.call(db,'afterMarks')){
+ db.marks=[...new Set([...db.marks,...(Array.isArray(db.afterMarks)?db.afterMarks:[])])]
+ delete db.afterMarks
+ try{localStorage.setItem('learn10',JSON.stringify(db))}catch{}
+}
+"""
+VERSE_BOOKMARK_JS = """function hasBookmark(ref){return db.marks.includes(ref)}
+function paintBookmark(button,ref,menu=false){
+ const on=hasBookmark(ref)
+ button.setAttribute('aria-pressed',String(on))
+ button.setAttribute('aria-label',(on?'Remove':'Save')+' bookmark on '+label(ref))
+ button.textContent=menu?(on?'Remove verse bookmark':'Bookmark verse'):(on?'Verse saved':'Bookmark verse')
+}
+function toggleBookmark(ref){
+ db.marks=hasBookmark(ref)?db.marks.filter(r=>r!==ref):[ref,...db.marks]
+ store()
+ for(const button of $('interlinear').querySelectorAll('[data-bookmark-ref]')){
+  if(button.dataset.bookmarkRef===ref)paintBookmark(button,ref)
+ }
+}
+function bookmarkActions(v){
+ const row=el('div',undefined,'bookmark-actions'),button=el('button',undefined,'bookmark-verse')
+ button.type='button';button.dataset.bookmarkRef=v.ref
+ paintBookmark(button,v.ref)
+ button.onclick=()=>toggleBookmark(v.ref)
+ row.append(button)
+ return row
+}
+function bookmarkResult(verse){
+ const ref=verse.ref,row=el('div',undefined,'bookmark-entry'),open=el('button',undefined,'bookmark-open'),remove=el('button','Remove','bookmark-remove')
+ open.type=remove.type='button'
+ open.append(el('b',label(ref)),document.createTextNode(verse.text))
+ open.onclick=()=>{panel.close();go(ref)}
+ remove.setAttribute('aria-label','Remove bookmark on '+label(ref))
+ remove.onclick=()=>{toggleBookmark(ref);shelf('marks')}
+ row.append(open,remove);list.append(row)
+}
+"""
+VERSE_BOOKMARK_MENU = """ const button=$('bookmark')
+ paintBookmark(button,v.ref,true)
+ button.onclick=()=>{toggleBookmark(v.ref);$('verseActions').close()}
+"""
+VERSE_BOOKMARK_SHELF = """function shelf(id){
+ list.replaceChildren()
+ for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
+ const clear=$('clearHistory');clear.hidden=id!=='historyTab';clear.disabled=!db.recent.length
+ if(id==='words'){
+  for(const t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
+ }else if(id==='marks'){
+  for(const ref of db.marks){
+   const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+   if(verse)bookmarkResult(verse)
+  }
+ }else{
+  for(const ref of db.recent.map(k=>k+':1')){
+   const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+   if(verse)result(ref,label(ref),verse.text)
+  }
+ }
+ if(!list.children.length)list.textContent=id==='marks'?'Bookmark a verse to save it here.':id==='words'?'Tap a word to save it here.':'No reading history.'
+}
+"""
+
 def with_bookmark_logic(source):
-    if 'function bookmarkActions(v)' in source:
+    if 'function hasBookmark(ref){' in source:
         return source
-    source = replace_bookmark_part(source, 'let db={marks:[],words:[],recent:[]}', 'let db={marks:[],afterMarks:[],words:[],recent:[]}', 'bookmark storage')
-    source = replace_bookmark_part(source, "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n", "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n"+BOOKMARK_INIT, 'bookmark storage loading')
-    source = replace_bookmark_part(source, BOOKMARK_MENU_OLD, BOOKMARK_MENU, 'verse bookmark dialog')
-    source = replace_bookmark_part(source, 'function verseMenu(v){', BOOKMARK_JS+'function verseMenu(v){', 'verse menu')
-    source, n = re.subn(r'function shelf\(id\)\{.*?(?=function openSaved\()', lambda _: BOOKMARK_SHELF, source, count=1, flags=re.S)
+    if 'function hasBookmark(ref,after)' in source:
+        source = replace_bookmark_part(source, 'let db={marks:[],afterMarks:[],words:[],recent:[]}', 'let db={marks:[],words:[],recent:[]}', 'bookmark storage')
+        source = replace_bookmark_part(source, BOOKMARK_INIT, VERSE_BOOKMARK_INIT, 'previous bookmark initialization')
+        source = replace_bookmark_part(source, BOOKMARK_JS, VERSE_BOOKMARK_JS, 'previous bookmark controls')
+        source = replace_bookmark_part(source, BOOKMARK_MENU, VERSE_BOOKMARK_MENU, 'previous verse menu')
+    else:
+        source = replace_bookmark_part(source, "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n", "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n"+VERSE_BOOKMARK_INIT, 'bookmark storage loading')
+        source = replace_bookmark_part(source, BOOKMARK_MENU_OLD, VERSE_BOOKMARK_MENU, 'verse bookmark dialog')
+        source = replace_bookmark_part(source, 'function verseMenu(v){', VERSE_BOOKMARK_JS+'function verseMenu(v){', 'verse menu')
+    source, n = re.subn(r'function shelf\(id\)\{.*?(?=function openSaved\()', lambda _: VERSE_BOOKMARK_SHELF, source, count=1, flags=re.S)
     if n != 1:
         raise ValueError("Unrecognized Saved bookmark list; no files changed.")
     return source
 
 def with_bookmarks(html):
     html = with_bookmark_logic(html)
-    if 'id="bookmarkAfter"' not in html:
-        html = replace_bookmark_part(html, '<button id="bookmark"></button>', '<button id="bookmark"></button> '+BOOKMARK_BUTTON, 'bookmark dialog markup')
+    if 'id="bookmarkAfter"' in html:
+        html = replace_bookmark_part(html, ' '+BOOKMARK_BUTTON, '', 'redundant bookmark dialog control')
     if BOOKMARK_RENDER not in html:
         html = replace_bookmark_part(html, 'unit.append(line,english);target.append(unit)', BOOKMARK_RENDER, 'interlinear verse rendering')
     if '/* Biblio bookmarks */' not in html:
         html = html.replace('</style>', '\n'+BOOKMARK_CSS+'</style>', 1)
+    return html
+
+START_OLD = """ $('resume').hidden=!last
+ if(last){
+  $('resume').textContent='Continue reading · '+label(last.ref)+' →'
+  $('resume').onclick=()=>go(last.ref)
+ }
+"""
+START_NEW = """ $('resume').hidden=false
+ $('resume').classList.toggle('is-start',!last)
+ if(last){
+  $('resume').textContent='Continue reading · '+label(last.ref)+' →'
+  $('resume').onclick=()=>go(last.ref)
+ }else{
+  $('resume').textContent='Start reading'
+  $('resume').onclick=()=>openChapter('JOH 1')
+ }
+"""
+START_CSS = """/* Biblio first-visit reading button */
+#home #resume.is-start{background:var(--menu);color:var(--menu-title);border:1px solid var(--menu-line);border-radius:5px;padding:6px 16px;min-height:44px;font:small-caps 18px Georgia,serif}
+"""
+# All six direct navigation options fit on one row on wide displays; on
+# phones the brand sits above a compact three-column grid.
+CONTENT_NAV_CSS = """/* Biblio content page navigation */
+#biblio-sitebar .biblio-sitebar-inner{gap:clamp(12px,2vw,30px);width:min(100%,1100px)}
+#biblio-sitebar .biblio-nav-items{gap:2px;min-width:0}
+#biblio-sitebar .biblio-nav-control{padding-inline:9px;letter-spacing:.25px}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:1100px){
+ :root{--biblio-bar-height:84px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-wrap:wrap;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font-size:20px}
+ #biblio-sitebar .biblio-nav-items{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ :root{--biblio-bar-height:112px}
+ #biblio-sitebar #brand{font-size:18px;line-height:1.5}
+ #biblio-sitebar .biblio-nav-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:1px}
+ #biblio-sitebar .biblio-nav-control{min-height:36px;width:100%;padding:3px 4px;font-size:15px;letter-spacing:0}
+ #biblio-github-ribbon{width:54px;height:54px}
+}
+"""
+def with_start_reading(source):
+    if 'classList.toggle(\'is-start\'' not in source:
+        source = replace_bookmark_part(source, START_OLD, START_NEW, 'home reading shortcut')
+    return source
+
+def with_content_nav(html, page=None):
+    nav=re.search(r'<nav id="biblio-sitebar"[^>]*>.*?</nav>',html,re.S)
+    if nav is None:
+        raise ValueError("Missing site navigation; no files changed.")
+    html=html[:nav.start()]+direct_sitebar(about=page is not None,current_page=page).rstrip()+html[nav.end():]
+    if '/* Biblio content page navigation */' not in html:
+        html=html.replace('</style>', '\n'+CONTENT_NAV_CSS+'</style>',1)
     return html
 
 def with_reader(html):
@@ -798,7 +929,11 @@ def with_reader(html):
             html = direct_reader(with_polish(html))
         else:
             html = direct_reader(with_polish(with_link(html)))
-    return with_bookmarks(html)
+    html = with_bookmarks(html)
+    html = with_start_reading(html)
+    if '/* Biblio first-visit reading button */' not in html:
+        html=html.replace('</style>', '\n'+START_CSS+'</style>',1)
+    return with_content_nav(html)
 
 CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
 
@@ -815,6 +950,10 @@ def with_cache(sw, digest):
         sw = sw.replace("'Interactive.html',", "'Interactive.html','about.html',")
     if "'" + RIBBON_NAME + "'" not in sw:
         sw = sw.replace("'about.html',", "'about.html','" + RIBBON_NAME + "',")
+    # Add pages to both the precache and cache-first lists.
+    for filename in CONTENT_PAGES:
+        if "'"+filename+"'" not in sw:
+            sw=sw.replace("'about.html',", "'about.html','"+filename+"',")
     return sw
 
 def main():
@@ -841,8 +980,17 @@ def main():
             if "const DATA=" not in html and "La Sankta Biblio" not in html:
                 raise SystemExit(f"Not a recognized Biblio reader: {path}")
             edits[path] = with_reader(html).encode("utf-8")
-    page = same_footer(page.decode("utf-8"), edits[site / "index.html"].decode("utf-8")).encode("utf-8")
-    digest = hashlib.sha256(page + ribbon + Path(__file__).read_bytes()).hexdigest()[:12]
+    # Content files are independently editable; copy only their shared nav and
+    # acknowledgements, keeping the supplied article text unchanged.
+    reader = edits[site / "index.html"].decode("utf-8")
+    pages = {}
+    for filename in CONTENT_PAGES:
+        source = Path(__file__).resolve().with_name(filename)
+        target = site / filename
+        if target.is_symlink():
+            raise SystemExit(f"Unexpected symlink: {target}")
+        pages[target] = same_footer(with_content_nav(source.read_text(encoding="utf-8"), filename),reader).encode("utf-8")
+    digest = hashlib.sha256(b"".join(pages.values()) + ribbon + Path(__file__).read_bytes()).hexdigest()[:12]
     sw = site / "sw.js"
     if sw.is_symlink():
         raise SystemExit(f"Unexpected symlink: {sw}")
@@ -855,7 +1003,7 @@ def main():
     ribbon_target = site / RIBBON_NAME
     if ribbon_target.is_symlink():
         raise SystemExit(f"Unexpected symlink: {ribbon_target}")
-    edits = {ribbon_target: ribbon, about: page, **edits}
+    edits = {ribbon_target: ribbon, **pages, **edits}
     if sw in edits:
         edits[sw] = edits.pop(sw)
     for path in edits:
@@ -884,7 +1032,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Verse and reading-place bookmarks, direct navigation, Saved history and About styling deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Verse bookmarks, home reading shortcut and content pages deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()

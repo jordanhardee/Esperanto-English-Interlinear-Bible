@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible 101 · Biblio</title>
+<meta id="themeColor" name="theme-color" content="#501625">
+<script id="biblio-theme-init">
+(()=>{
+ let theme='burgundy';
+ try{
+  const saved=JSON.parse(localStorage.getItem('eo-verse-reader')||'{}')||{};
+  if(['burgundy','light','dark'].includes(saved.theme)&&!(saved.theme==='light'&&!saved.reading))theme=saved.theme;
+ }catch{}
+ document.documentElement.dataset.theme=theme;
+ document.getElementById('themeColor').setAttribute('content',theme==='burgundy'?'#501625':'#075337');
+})();
+</script>
+<script id="biblio-toolbar-init">
+(()=>{
+ let position='bottom';
+ try{const saved=localStorage.getItem('biblio-toolbar-position');if(['left','right','bottom'].includes(saved))position=saved}catch{}
+ document.documentElement.dataset.tools=position;
+})();
+</script>
+<style>
+:root{color-scheme:light;--paper:#fffefa;--bg:#f5f0e7;--ink:#30241e;--muted:#77604e;--accent:#812536;--line:#e4d8c5;--gold:#d6a65b;--menu-line:#d6a65b;--wash:#f8edd9;--menu-ink:#fff1d2;--star:#efc478;--banner:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);--banner-ink:#ffe6af;--human:#812536;--ai:#b58333}
+html[data-theme=light]{--paper:#fffefa;--bg:#f2f3ec;--ink:#202e25;--muted:#526454;--accent:#08613e;--line:#d6ddce;--banner:linear-gradient(100deg,#053723,#096641 50%,#053b27);--banner-ink:#fffefa;--menu-ink:#fffefa;--menu-line:#c6ac70;--star:#fffefa;--wash:#e5eddf;--human:#08613e}
+html[data-theme=dark]{color-scheme:dark;--paper:#222925;--bg:#181d1b;--ink:#eee9dc;--muted:#b6bdb4;--accent:#a6d5b8;--line:#46504a;--banner:linear-gradient(100deg,#053723,#096641 50%,#053b27);--banner-ink:#fffefa;--menu-ink:#fffefa;--menu-line:#c6ac70;--star:#fffefa;--wash:#304337;--human:#8abfa0;--ai:#e8b865}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,2.5vw,18px)/1.7 Georgia,serif}
+[hidden]{display:none!important}
+
+main{max-width:950px;margin:auto;padding:18px clamp(10px,3vw,32px) 24px}
+.about-page{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 26px #4525120d;padding:clamp(20px,4vw,40px);margin:0 0 16px}
+.about-page h1{font-variant:small-caps;letter-spacing:.04em;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+@media(max-width:480px){.about-page{padding:18px 15px}}
+
+h1,h2{font-weight:400;line-height:1.2;color:var(--accent)}h1{font-size:clamp(2.25rem,7vw,3.15rem);margin:0 0 .65rem}h2{font-size:1.5rem;margin:2rem 0 .65rem}p{margin:0 0 1.15em}a{color:var(--accent);text-underline-offset:.18em;overflow-wrap:anywhere}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.lead{font-size:1.25rem;line-height:1.5}.rule{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
+figure{margin:1.8rem 0;padding:1.2rem 0;border-block:1px solid var(--line)}figcaption{font-size:1.3rem;color:var(--accent);margin:0 0 .8rem}.bar{display:flex;width:100%;height:18px;border-radius:3px;overflow:hidden;background:var(--line);outline:1px solid var(--line)}.bar .human{flex:30839;background:var(--human)}.bar .ai{flex:263;background:var(--ai)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.1rem}.stat{min-width:0}.stat+.stat{border-left:1px solid var(--line);padding-left:1rem}.stat-label{display:flex;align-items:center;gap:.4rem;font:.82rem/1.4 system-ui,sans-serif}.key{width:.75rem;height:.75rem;flex:none;border-radius:2px;background:var(--human)}.key.ai{background:var(--ai)}.percent{font-size:clamp(1.55rem,5.7vw,2.45rem);line-height:1.25;font-variant-numeric:tabular-nums;margin:.25rem 0}.count,.note,.pending{font:.83rem/1.5 system-ui,sans-serif;color:var(--muted)}.note{margin:.8rem 0 0}.resources{padding-left:1.2em;margin:.5em 0 1em}.resources li{margin:.55rem 0}footer{border-top:1px solid var(--line);padding:1.1rem 18px;text-align:center;font:.85rem/1.5 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:350px){.stats{gap:.45rem}.stat+.stat{padding-left:.55rem}}
+@media print{header,footer{display:none}body{background:white;color:black}main{max-width:none}figure{break-inside:avoid}.bar,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Biblio direct navigation and reading tools */
+:root{--biblio-bar-height:54px;--biblio-side-width:96px;--biblio-bottom-space:calc(58px + env(safe-area-inset-bottom,0px))}
+#biblio-sitebar{
+ position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:center;
+ min-height:var(--biblio-bar-height);padding:3px clamp(8px,2.5vw,24px);
+ background:var(--menu,var(--banner));color:var(--menu-title,var(--banner-ink));
+ border-block:3px double var(--menu-line);box-sizing:border-box;
+}
+#biblio-sitebar .biblio-sitebar-inner{
+ display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,76px);width:min(100%,950px)
+}
+#biblio-sitebar #brand{color:inherit;text-decoration:none;font:small-caps 23px Georgia,serif;letter-spacing:1px;white-space:nowrap}
+#biblio-sitebar #brand span{color:var(--star);margin-right:5px}
+#biblio-sitebar #brand:hover{text-decoration:underline}
+#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;gap:4px}
+#biblio-sitebar .biblio-nav-control{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:6px 13px;
+ background:transparent;color:var(--menu-ink);border:0;border-radius:7px;
+ text-decoration:none;font:small-caps 17px Georgia,serif;letter-spacing:.6px;cursor:pointer;white-space:nowrap
+}
+#biblio-sitebar .biblio-nav-control:hover,#biblio-sitebar .biblio-nav-control[aria-expanded=true],#biblio-sitebar .biblio-nav-control[aria-current=page]{background:#ffffff1c}
+#biblio-sitebar .biblio-nav-control:focus-visible,#biblio-sitebar #brand:focus-visible{outline:3px solid #ffda90;outline-offset:0}
+#biblio-saved-menu{position:relative;flex:none}
+#library span{font-size:.72em}
+#biblio-saved-links{
+ position:absolute;z-index:20;inset-block-start:100%;inset-inline-end:0;width:11rem;
+ padding:5px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+ border-top:3px solid var(--menu-line);border-radius:0 0 7px 7px;box-shadow:0 6px 20px #0003;
+}
+#biblio-saved-links :is(a,button){
+ display:flex;align-items:center;width:100%;min-height:44px;padding:6px 12px;
+ color:var(--accent);font:17px Georgia,serif;text-decoration:none;text-align:left;
+ border:0;border-radius:4px;background:transparent;cursor:pointer
+}
+#biblio-saved-links :is(a,button):hover,#biblio-saved-links :is(a,button):focus-visible{background:var(--wash)}
+#biblio-github-ribbon{
+ position:absolute;z-index:16;top:0;right:0;width:149px;height:149px;display:block;
+ clip-path:polygon(0 0,44% 0,100% 56%,100% 100%);
+}
+#biblio-github-ribbon img{display:block;width:100%;height:100%;border:0}
+#biblio-github-ribbon:focus-visible{filter:brightness(1.35);outline:2px solid var(--accent);outline-offset:-3px}
+#biblio-reader-tools{
+ position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,360px);display:flex;gap:2px;align-items:center;
+ padding:4px 5px calc(5px + env(safe-area-inset-bottom,0px));background:var(--paper);
+ color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;
+ box-shadow:0 -4px 16px #0002;box-sizing:border-box
+}
+#biblio-reader-tools button{
+ flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;
+ white-space:nowrap;font:15px Georgia,serif;color:var(--accent);
+ padding:5px 2px;border:0;border-radius:5px;background:transparent;cursor:pointer
+}
+#biblio-reader-tools button:hover,#biblio-reader-tools button[aria-expanded=true]{background:var(--wash)}
+#biblio-reader-tools button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body:not(.home):not(.biblio-about){padding-bottom:var(--biblio-bottom-space)}
+body.home #biblio-reader-tools,body.biblio-about #biblio-reader-tools{display:none}
+body.quiet #biblio-reader-tools button:not(#focus){display:none}
+body.quiet #biblio-reader-tools{width:min(100%,125px)}
+body.quiet .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 8px)}
+#clearHistory{margin:8px 0 4px;color:var(--accent);font-size:14px}
+#settings .biblio-toolbar-hint{display:none;font:12px/1.35 system-ui;color:var(--muted);margin:0}
+#player{z-index:10;bottom:var(--biblio-bottom-space);max-height:min(60dvh,calc(100dvh - 120px))}
+#settings{z-index:10;top:auto;bottom:calc(var(--biblio-bottom-space) + 8px);left:50%;right:auto;transform:translateX(-50%);max-height:calc(100dvh - 132px)}
+@media(min-width:801px){
+ html:is([data-tools=left],[data-tools=right]){--biblio-bottom-space:0px}
+ html[data-tools=left] body:not(.home):not(.biblio-about){padding-left:var(--biblio-side-width)}
+ html[data-tools=right] body:not(.home):not(.biblio-about){padding-right:var(--biblio-side-width)}
+ html[data-tools=left] body:not(.home):not(.biblio-about) #biblio-sitebar{margin-left:calc(-1 * var(--biblio-side-width));width:calc(100% + var(--biblio-side-width))}
+ html[data-tools=right] body:not(.home):not(.biblio-about) #biblio-sitebar{margin-right:calc(-1 * var(--biblio-side-width));width:calc(100% + var(--biblio-side-width))}
+ html:is([data-tools=left],[data-tools=right]) #biblio-reader-tools{
+  top:calc(var(--biblio-bar-height) + 12px);bottom:auto;left:auto;right:auto;transform:none;
+  flex-direction:column;width:calc(var(--biblio-side-width) - 16px);max-height:calc(100dvh - 76px);
+  padding:4px;overflow:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 14px #0002
+ }
+ html[data-tools=left] #biblio-reader-tools{left:8px}
+ html[data-tools=right] #biblio-reader-tools{right:8px}
+ html:is([data-tools=left],[data-tools=right]) #biblio-reader-tools button{width:100%;flex:none}
+ html:is([data-tools=left],[data-tools=right]) #settings{top:calc(var(--biblio-bar-height) + 12px);bottom:auto;transform:none;max-height:calc(100dvh - 80px)}
+ html[data-tools=left] #settings{left:calc(var(--biblio-side-width) + 8px);right:auto}
+ html[data-tools=right] #settings{right:calc(var(--biblio-side-width) + 8px);left:auto}
+}
+@media(max-width:800px){
+ #settings .biblio-toolbar-hint{display:block}
+ #biblio-sitebar #brand{font-size:20px}
+ #biblio-github-ribbon{width:105px;height:105px}
+}
+@media(max-width:720px){
+ :root{--biblio-bar-height:84px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-wrap:wrap;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font-size:19px;letter-spacing:.4px}
+ #biblio-sitebar .biblio-nav-items{justify-content:center;gap:3px}
+ #biblio-sitebar .biblio-nav-control{padding-inline:10px;font-size:16px}
+ #biblio-github-ribbon{width:84px;height:84px}
+}
+@media(max-width:360px){
+ #biblio-sitebar #brand{font-size:18px;letter-spacing:0}
+ #biblio-sitebar .biblio-nav-control{padding-inline:8px;font-size:15px}
+ #biblio-github-ribbon{width:72px;height:72px}
+}
+@media print{#biblio-sitebar,#biblio-reader-tools,#biblio-github-ribbon{display:none!important}body{padding:0!important}}
+/* Biblio consolidated footer */
+footer#biblio-footer{
+ max-width:950px;padding:14px clamp(12px,3vw,32px) 24px;
+ border-top:1px solid var(--line);color:var(--muted);
+}
+#biblio-footer h3{margin:0 0 .4rem}
+#biblio-footer p{margin:0 0 .45rem}
+#biblio-footer .biblio-footer-links{font-size:13px;line-height:1.5;margin:0}
+footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-serif}
+#biblio-footer .notice{font-size:13px;color:var(--muted)}
+#biblio-footer h3{font:normal 1.17em Georgia,serif}
+
+/* Biblio content page navigation */
+#biblio-sitebar .biblio-sitebar-inner{gap:clamp(12px,2vw,30px);width:min(100%,1100px)}
+#biblio-sitebar .biblio-nav-items{gap:2px;min-width:0}
+#biblio-sitebar .biblio-nav-control{padding-inline:9px;letter-spacing:.25px}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:1100px){
+ :root{--biblio-bar-height:84px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-wrap:wrap;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font-size:20px}
+ #biblio-sitebar .biblio-nav-items{justify-content:center;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ :root{--biblio-bar-height:112px}
+ #biblio-sitebar #brand{font-size:18px;line-height:1.5}
+ #biblio-sitebar .biblio-nav-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:1px}
+ #biblio-sitebar .biblio-nav-control{min-height:36px;width:100%;padding:3px 4px;font-size:15px;letter-spacing:0}
+ #biblio-github-ribbon{width:54px;height:54px}
+}
+</style>
+</head>
+<body class="biblio-about">
+<nav id="biblio-sitebar" aria-label="Site navigation">
+ <div class="biblio-sitebar-inner">
+  <a id="brand" href="index.html" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
+  <div class="biblio-nav-items">
+   <a class="biblio-nav-control" href="about.html">About</a>
+   <a class="biblio-nav-control" href="faq.html">FAQ</a>
+   <a class="biblio-nav-control" href="esperanto-101.html">Esperanto 101</a>
+   <a class="biblio-nav-control" href="bible-101.html" aria-current="page">Bible 101</a>
+   <a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search">Search</a>
+   <div id="biblio-saved-menu">
+    <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
+    <div id="biblio-saved-links" hidden>
+    <a href="index.html?biblio-panel=verses">Verses</a>
+    <a href="index.html?biblio-panel=words">Words</a>
+    <a href="index.html?biblio-panel=history">History</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</nav>
+
+<main><article class="page about-page">
+<h1>Bible 101</h1>
+</article></main>
+<footer id="biblio-footer"><div class="credits"><h3>Acknowledgements</h3><p><a href="https://ebible.org/engwebp/copyright.htm">World English Bible</a> · American English, 66-book edition (WEBP), public domain, eBible.org. ASV (1901) · public domain.</p></div><p class="notice">Sources: <a href="https://ebible.org/details.php?id=epo">Londona Biblio</a> · <a href="https://ebible.org/eng-asv/">American Standard Version</a>. Dictionary glosses adapted from Paul Denisowski’s ESPDIC (CSV via Zach Low, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Inflected forms may show a base meaning. Glosses are draft vocabulary aids, not a second translation.  Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><div class="biblio-footer-links">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a></div></footer>
+<script id="biblio-direct-script">
+(()=>{
+ const menu=document.getElementById('biblio-saved-menu'), toggle=document.getElementById('library');
+ const links=document.getElementById('biblio-saved-links'), position=document.getElementById('biblio-toolbar-position');
+ const tools=document.getElementById('biblio-reader-tools');
+ let pinned=false;
+ function show(open){
+  links.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(!open)pinned=false;
+ }
+ menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(true)});
+ menu.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'&&!pinned&&!links.contains(document.activeElement))show(false);
+ });
+ toggle.addEventListener('click',()=>{if(pinned&&!links.hidden){show(false);return}pinned=true;show(true)});
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))show(false)});
+ menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))show(false)});
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!links.hidden){e.preventDefault();show(false);toggle.focus()}
+ });
+ links.addEventListener('click',e=>{
+  const choice=e.target.closest('[data-shelf]');
+  if(choice&&typeof openSaved==='function'){show(false);openSaved(choice.dataset.shelf)}
+  else if(e.target.closest('a'))show(false);
+ });
+ window.addEventListener('hashchange',()=>show(false));
+ if(position){
+  function apply(value){
+   if(!['left','right','bottom'].includes(value))value='bottom';
+   document.documentElement.dataset.tools=value;position.value=value;
+  }
+  apply(document.documentElement.dataset.tools);
+  position.addEventListener('change',()=>{
+   apply(position.value);
+   try{localStorage.setItem('biblio-toolbar-position',position.value)}catch{}
+  });
+  window.addEventListener('storage',e=>{if(e.key==='biblio-toolbar-position')apply(e.newValue)});
+ }
+ if(tools)tools.hidden=false;
+ // From About, enter the actual reader's full-corpus search or selected saved shelf.
+ const params=new URLSearchParams(location.search), destination=params.get('biblio-panel');
+ const shelfName={saved:'marks',verses:'marks',words:'words',history:'historyTab'}[destination];
+ const finder=document.getElementById('find');
+ if(finder&&finder.tagName==='BUTTON'&&(destination==='search'||shelfName)){
+  if(destination==='search')finder.click();
+  else openSaved(shelfName);
+  params.delete('biblio-panel');
+  try{const url=new URL(location.href);url.search=params.toString();history.replaceState(null,'',url)}catch{}
+ }
+})();
+</script>
+</body>
+</html>

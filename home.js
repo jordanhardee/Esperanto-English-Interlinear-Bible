@@ -32,10 +32,14 @@ function showHome(){
  $('bookTitle').textContent='La Sankta Biblio'
  $('londona').hidden=$('edition').hidden=false
  const last=$('verse').value!==''&&$('verse').value!=null?current():keys.includes(saved.key)?groups.get(key)[Number(saved.verse)||0]:null
- $('resume').hidden=!last
+ $('resume').hidden=false
+ $('resume').classList.toggle('is-start',!last)
  if(last){
   $('resume').textContent='Continue reading · '+label(last.ref)+' →'
   $('resume').onclick=()=>go(last.ref)
+ }else{
+  $('resume').textContent='Start reading'
+  $('resume').onclick=()=>openChapter('JOH 1')
  }
  refreshDaily()
  const now=new Date()

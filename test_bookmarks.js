@@ -27,7 +27,7 @@ class Element {
   showModal(){this.open=true}
 }
 const names={GEN:'Genesis'}, verses=[1,2,3].map(n=>({ref:'GEN 1:'+n,text:'Verse '+n,web:'English '+n,asv:'English '+n}));
-const old={marks:['GEN 1:1'],words:[{word:'test',en:'test',ref:'GEN 1:1'}],recent:['GEN 1']};
+const old={marks:['GEN 1:1'],afterMarks:['GEN 1:1','GEN 1:3'],words:[{word:'test',en:'test',ref:'GEN 1:1'}],recent:['GEN 1']};
 const persisted=new Map([['learn10',JSON.stringify(old)]]);
 function setup(){
   const nodes=new Map();
@@ -51,28 +51,52 @@ function setup(){
   return {$,context,list,panel,buttons:n=>$('interlinear').children[n-1].children[2].children,
     read:()=>JSON.parse(persisted.get('learn10'))};
 }
-let a=setup(), [on,after]=a.buttons(1);
-assert.equal(on.attributes['aria-pressed'],'true');assert.equal(after.attributes['aria-pressed'],'false');
-after.onclick();
-assert.deepEqual(a.read().marks,old.marks);assert.deepEqual(a.read().afterMarks,['GEN 1:1']);
-assert.equal(after.attributes['aria-pressed'],'true');
-a=setup();[on,after]=a.buttons(1);
-assert.equal(after.attributes['aria-pressed'],'true');assert.equal(on.attributes['aria-pressed'],'true');
-a.context.shelf('marks');assert.equal(a.list.children.length,2);
-const [open,remove]=a.list.children[1].children;
-assert.equal(open.children[0].textContent,'After Genesis 1:1');
-open.onclick();assert.equal(a.context.lastGo,'GEN 1:1');assert.equal(after.scrolled.block,'center');
-remove.onclick();assert.deepEqual(a.read().marks,old.marks);assert.deepEqual(a.read().afterMarks,[]);
-assert.equal(after.attributes['aria-pressed'],'false');
-a.context.verseMenu(verses[2]);a.$('bookmarkAfter').onclick();
-assert.deepEqual(a.read().afterMarks,['GEN 1:3']);
-assert.equal(a.buttons(3)[1].attributes['aria-pressed'],'true');
-a.buttons(2)[0].onclick();assert.deepEqual(a.read().marks,['GEN 1:2','GEN 1:1']);
+let a=setup(), [on]=a.buttons(1);
+assert.equal(a.buttons(1).length,1);
+assert.equal(on.attributes['aria-pressed'],'true');
+assert.deepEqual(a.read().marks,['GEN 1:1','GEN 1:3']);
+assert.equal(a.read().afterMarks,undefined);
+assert.equal(a.buttons(3)[0].attributes['aria-pressed'],'true');
+a.buttons(2)[0].onclick();
+assert.deepEqual(a.read().marks,['GEN 1:2','GEN 1:1','GEN 1:3']);
+a=setup();
+assert.equal(a.buttons(2)[0].attributes['aria-pressed'],'true');
+a.context.shelf('marks');assert.equal(a.list.children.length,3);
+const [open,remove]=a.list.children[0].children;
+assert.equal(open.children[0].textContent,'Genesis 1:2');
+open.onclick();assert.equal(a.context.lastGo,'GEN 1:2');
+remove.onclick();assert.deepEqual(a.read().marks,['GEN 1:1','GEN 1:3']);
+assert.equal(a.buttons(2)[0].attributes['aria-pressed'],'false');
+a.context.verseMenu(verses[2]);a.$('bookmark').onclick();
+assert.deepEqual(a.read().marks,['GEN 1:1']);
 a.$('clearHistory').onclick();
 assert.deepEqual(a.read().recent,[]);assert.deepEqual(a.read().words,old.words);
-assert.deepEqual(a.read().afterMarks,['GEN 1:3']);assert.deepEqual(a.read().marks,['GEN 1:2','GEN 1:1']);
+assert.deepEqual(a.read().marks,['GEN 1:1']);
 a.context.shelf('words');assert.equal(a.list.children.length,1);
 a.context.shelf('historyTab');assert.equal(a.list.textContent,'No reading history.');
 assert(html.includes("unit.append(line,english);if(target.id==='interlinear')unit.append(bookmarkActions(v));target.append(unit)"));
 assert(html.includes(from('function hasBookmark(','const wordPlayer=')));
-console.log('PASS old storage, independent verse and place bookmarks, persistence, exact resume, removal, verse menu, history and word preservation');
+assert(!html.includes('id="bookmarkAfter"'));
+console.log('PASS legacy bookmark conversion, single verse bookmark, persistence, removal, verse menu, history and word preservation');
+
+// Exercise the actual first-visit/returning-reader shortcut logic separately.
+const home=fs.readFileSync(__dirname+'/home.js','utf8');
+const showHome=home.slice(home.indexOf('function showHome(){'),home.indexOf('function leaveHome(){'));
+function shortcut(previous,verseValue=''){
+  const nodes=new Map(), classes=new Set();
+  const $=id=>{if(!nodes.has(id))nodes.set(id,new Element('div'));return nodes.get(id)};
+  $('verse').value=verseValue;
+  $('resume').classList={toggle:(name,on)=>on?classes.add(name):classes.delete(name)};
+  const ctx=vm.createContext({$,saved:previous,key:'GEN 1',keys:['GEN 1','JOH 1'],
+    groups:new Map([['GEN 1',verses]]),current:()=>verses[Number(verseValue)],
+    player:{},document:{body:{classList:{add(){},remove(){}}},documentElement:{dataset:{}}},
+    halt(){},closeSettings(){},applySettings(){},refreshDaily(){},clearTimeout(){},setTimeout(){},
+    label:r=>r,go:r=>{ctx.destination=r},openChapter:k=>{ctx.destination=k}});
+  vm.runInContext('let midnight;'+showHome+';showHome()',ctx);
+  const button=$('resume');button.onclick();
+  return {text:button.textContent,hidden:button.hidden,start:classes.has('is-start'),dest:ctx.destination};
+}
+assert.deepEqual(shortcut({}),{text:'Start reading',hidden:false,start:true,dest:'JOH 1'});
+assert.deepEqual(shortcut({key:'GEN 1',verse:'1'}),{text:'Continue reading · GEN 1:2 →',hidden:false,start:false,dest:'GEN 1:2'});
+assert.deepEqual(shortcut({},'2'),{text:'Continue reading · GEN 1:3 →',hidden:false,start:false,dest:'GEN 1:3'});
+console.log('PASS Start reading opens John 1; returning readers resume their verse');

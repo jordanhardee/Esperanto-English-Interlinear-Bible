@@ -14,20 +14,32 @@ from datetime import datetime
 from deploy_about import (with_reader, same_footer, validate_ribbon, SITE_CSS, SITE_JS,
                           SIMPLE_CSS, SIMPLE_JS, TOOL_POSITION, CLEAR_HISTORY, RIBBON_NAME, GITHUB_URL,
                           sitebar, toolbar, BOOKMARK_CSS, BOOKMARK_JS, BOOKMARK_INIT, BOOKMARK_MENU,
-                          BOOKMARK_MENU_OLD, BOOKMARK_BUTTON, BOOKMARK_RENDER, BOOKMARK_SHELF)
+                          BOOKMARK_MENU_OLD, BOOKMARK_BUTTON, BOOKMARK_RENDER, BOOKMARK_SHELF,
+                          VERSE_BOOKMARK_JS, VERSE_BOOKMARK_INIT, VERSE_BOOKMARK_MENU, VERSE_BOOKMARK_SHELF,
+                          START_NEW, START_OLD, START_CSS, CONTENT_NAV_CSS, CONTENT_PAGES, with_content_nav)
 
 ROOT = Path(__file__).resolve().parent
 template = (ROOT / "reader.html").read_text()
 about = (ROOT / "about.html").read_text()
 assert with_reader(template) == template
 assert same_footer(about,template) == about
-for s in (template,about):
+for s in (template,*( (ROOT / page).read_text() for page in CONTENT_PAGES)):
     assert SIMPLE_CSS in s and SIMPLE_JS in s
     assert s.count('id="biblio-sitebar"') == 1
     assert s.count('id="biblio-saved-links"') == 1
     assert 'id="biblio-menu-toggle"' not in s
     assert 'id="biblio-about-nav"' not in s
+    for page in CONTENT_PAGES: assert f'href="{page}"' in s
 assert 'class="page about-page"' in about
+assert '<figcaption id="audio-chart-title">Narration</figcaption>' in about
+assert 'Provisional alignment estimate' in about
+for page,title in CONTENT_PAGES.items():
+    content=(ROOT/page).read_text()
+    assert with_content_nav(content,page)==content
+    assert same_footer(content,template)==content
+    if page!='about.html':
+        assert re.search(r'<main><article class="page about-page">\s*<h1>'+title+r'</h1>\s*</article></main>',content)
+        assert 'id="biblio-github-ribbon"' not in content
 assert 'id="biblio-reader-tools"' not in about
 assert 'id="biblio-github-ribbon"' not in template
 assert f'href="{GITHUB_URL}"><img src="{RIBBON_NAME}"' in about
@@ -42,14 +54,22 @@ png=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',149,149,8,6,0,0,0
 assert validate_ribbon(png)==png
 
 # Enough synthetic Scripture for the real reader and its daily reading.
-names={"GEN":"Genesis","LUK":"Luke"}
+names={"GEN":"Genesis","LUK":"Luke","JOH":"John"}
 verses=[dict(ref=f"{b} 1:{i}",text="Testo",web="Test",asv="Test",g=[0])
-        for b,n in [("GEN",5),("LUK",80)] for i in range(1,n+1)]
+        for b,n in [("GEN",5),("LUK",80),("JOH",51)] for i in range(1,n+1)]
 verses[0].update(text="Komenco",web="Beginning",asv="Beginning")
 data=json.dumps(dict(names=names,verses=verses,entries=[["test","noun"]]))
 html=template.replace("__DATA__", data)
-# Simulate a VPS that has not installed the new bookmarks or the last navigation update.
-pre_bookmarks=(html.replace("\n"+BOOKMARK_CSS,"").replace(BOOKMARK_JS,"")
+# Simulate both the immediate prior version and a VPS that skipped it.
+prior=(html.replace("\n"+CONTENT_NAV_CSS,"").replace("\n"+START_CSS,"").replace(START_NEW,START_OLD)
+       .replace(VERSE_BOOKMARK_JS,BOOKMARK_JS).replace(VERSE_BOOKMARK_INIT,BOOKMARK_INIT)
+       .replace("marks:[],words:[]","marks:[],afterMarks:[],words:[]")
+       .replace(VERSE_BOOKMARK_MENU,BOOKMARK_MENU).replace(VERSE_BOOKMARK_SHELF,BOOKMARK_SHELF)
+       .replace('<button id="bookmark"></button>','<button id="bookmark"></button> '+BOOKMARK_BUTTON))
+for page,title in list(CONTENT_PAGES.items())[1:]:
+    prior=prior.replace(f'   <a class="biblio-nav-control" href="{page}">{title}</a>\n','')
+assert with_reader(prior)==html
+pre_bookmarks=(prior.replace("\n"+BOOKMARK_CSS,"").replace(BOOKMARK_JS,"")
                .replace(BOOKMARK_INIT,"").replace("marks:[],afterMarks:[],words:[]","marks:[],words:[]")
                .replace(BOOKMARK_MENU,BOOKMARK_MENU_OLD).replace(" "+BOOKMARK_BUTTON,"")
                .replace(BOOKMARK_RENDER,"unit.append(line,english);target.append(unit)")
@@ -78,14 +98,14 @@ assert 'id="biblio-menu-toggle"' in old and 'id="biblio-github-ribbon"' in old
 
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp);site=root/"site";site.mkdir();deploy_dir=root/"deploy";deploy_dir.mkdir()
-    for name in ("deploy_about.py","about.html"):
+    for name in ("deploy_about.py",*CONTENT_PAGES):
         shutil.copyfile(ROOT/name,deploy_dir/name)
     # Test reuse of the already-installed ribbon instead of a new download.
     (site/RIBBON_NAME).write_bytes(png)
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v25-bookmarks","v23-universal-navigation"))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v26-content-pages","v23-universal-navigation"))
     (site/"audio-index.json").write_text('{"fixture":true}')
     (site/"recording.mp3").write_bytes(b"untouched")
     (site/"word-audio-index.json").write_text('{"fixture":true}')
@@ -101,7 +121,12 @@ with tempfile.TemporaryDirectory() as tmp:
     reader=(site/"index.html").read_text()
     assert data in reader and 'id="biblio-github-ribbon"' not in reader
     assert 'id="clearHistory"' in reader and "function openSaved(" in reader
-    assert 'id="bookmarkAfter"' in reader and BOOKMARK_RENDER in reader and BOOKMARK_JS in reader
+    assert 'id="bookmarkAfter"' not in reader and BOOKMARK_RENDER in reader and VERSE_BOOKMARK_JS in reader
+    assert START_NEW in reader
+    for page in CONTENT_PAGES:
+        assert (site/page).is_file()
+        assert same_footer((site/page).read_text(),reader)==(site/page).read_text()
+        assert "'"+page+"'" in (site/"sw.js").read_text()
     assert same_footer((site/"about.html").read_text(),reader)==(site/"about.html").read_text()
     assert (site/"Interactive.html").read_text()==reader
     assert (site/"index.html").stat().st_mode & 0o777==0o644
@@ -128,6 +153,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.on("pageerror",lambda err:errors.append(str(err)))
                 page.clock.install(time=datetime(2026,12,19,12))
                 page.goto(url)
+                expect(page.locator("#resume")).to_have_text("Start reading")
+                page.locator("#resume").click()
+                expect(page.locator("#heading")).to_have_text("John 1")
+                page.locator("#brand").click()
+                expect(page.locator("#resume")).to_contain_text("Continue reading · John 1:1")
                 page.evaluate("""localStorage.setItem('learn10',JSON.stringify({marks:['GEN 1:1'],words:[{word:'Komenco',en:'beginning',ref:'GEN 1:1'}],recent:['GEN 1']}))""")
                 page.reload()
                 saved=page.locator("#library");links=page.locator("#biblio-saved-links")
@@ -142,6 +172,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#biblio-sitebar").get_by_text("About",exact=True).click()
                 expect(page.locator(".about-page")).to_be_visible()
                 expect(page.locator("#biblio-github-ribbon")).to_be_visible()
+                for title in ("FAQ","Esperanto 101","Bible 101"):
+                    page.locator("#biblio-sitebar").get_by_text(title,exact=True).click()
+                    expect(page.locator("main h1")).to_have_text(title)
+                    expect(page.locator("#biblio-github-ribbon")).to_have_count(0)
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 page.locator("#find").click()
                 expect(page.locator("#query")).to_be_visible()
                 for query in ("Genesis 1:1","komenco","beginning"):
@@ -165,28 +200,22 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.locator("#oldBooks button").first.click()
                 expect(page.locator("#biblio-reader-tools")).to_be_visible()
                 verse=page.locator('#interlinear .unit').first
-                on=verse.locator('.bookmark-verse');after=verse.locator('.bookmark-between')
+                on=verse.locator('.bookmark-verse')
                 expect(on).to_have_attribute('aria-pressed','true') # pre-existing bookmark
-                expect(after).to_have_attribute('aria-pressed','false')
-                after.click()
-                expect(after).to_have_attribute('aria-pressed','true')
-                page.reload()
-                # The reader may start at home, so use Saved to resume the exact place.
+                expect(verse.locator('.bookmark-between')).to_have_count(0)
+                next_on=page.locator('#interlinear .unit').nth(1).locator('.bookmark-verse')
+                next_on.click()
+                expect(next_on).to_have_attribute('aria-pressed','true')
                 open_saved();links.get_by_text("Verses",exact=True).click()
                 expect(page.locator('#results .bookmark-open')).to_have_count(2)
-                page.locator('#results .bookmark-open').filter(has_text="After Genesis 1:1").click()
-                expect(after).to_have_attribute('aria-pressed','true')
-                expect(on).to_have_attribute('aria-pressed','true')
-                # Removing the place does not remove the verse bookmark.
-                open_saved();links.get_by_text("Verses",exact=True).click()
-                page.get_by_role('button',name="Remove bookmark after Genesis 1:1",exact=True).click()
+                page.get_by_role('button',name="Remove bookmark on Genesis 1:2",exact=True).click()
                 expect(page.locator('#results .bookmark-open')).to_have_count(1)
                 close_panel()
-                expect(after).to_have_attribute('aria-pressed','false')
-                expect(on).to_have_attribute('aria-pressed','true')
+                expect(next_on).to_have_attribute('aria-pressed','false')
                 verse.locator('.num').click()
-                page.locator('#bookmarkAfter').click()
-                expect(after).to_have_attribute('aria-pressed','true')
+                expect(page.locator('#bookmarkAfter')).to_have_count(0)
+                page.locator('#bookmark').click()
+                expect(on).to_have_attribute('aria-pressed','false')
                 page.locator("#settingsButton").click()
                 page.locator("#biblio-toolbar-position").select_option("right")
                 expect(page.locator("html")).to_have_attribute("data-tools","right")
