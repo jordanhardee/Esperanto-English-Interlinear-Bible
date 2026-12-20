@@ -14,6 +14,12 @@ Run `python3 build.py` from this repository. It restores the public-domain text 
 
 The website uses the public-domain World English Bible, American English 66-book edition (WEBP), as the default and includes ASV as an alternative. No NET or BSB text or recorded audio is bundled in the source or generated website. See https://ebible.org/engwebp/copyright.htm. The WEB source is bundled in numbered compressed archive parts and checked by SHA-256; if the publisher updates it, use the reviewed snapshot or explicitly update the pin.
 
+## WEB translation footnotes
+
+All 1,231 regular translation footnotes from the publisher's WEBP USFX source are displayed beneath the corresponding English verses, including notes for the four empty main-text verses. The three Psalm-heading notes are attached to verse 1, because the pinned VPL includes those headings in verse 1. The two doxology notes retain their source references. Separately encoded cross-references are not imported. Footnotes are hidden when ASV or Esperanto-only reading is selected, and are available in the WEB verse-number dialog and script-free chapter pages.
+
+`web-footnotes.json` is an offline, reproducible note snapshot. `extract_web_footnotes.py` extracts the publisher's regular USFX notes from https://ebible.org/Scriptures/engwebp_usfx.zip and checks note-bearing verse references against the pinned VPL text. The publisher's December 19, 2026 snapshot contains seven main-text differences compared with the pinned VPL; none is a note-bearing verse. No Scripture text has been replaced. Source checksums and import counts are recorded in the JSON. To reproduce the snapshot, supply those two ZIP files and the unpacked pinned VPL to `python3 extract_web_footnotes.py --usfx engwebp_usfx.zip --vpl engwebp_vpl.zip --pinned inputs/engwebp_vpl.txt`. Run `node test_web_footnotes.js` to check the reader integration.
+
 ## Audio on the VPS
 
 The existing recordings are staged in `/srv/biblio/audio` by the VPS setup script. They do not need to be downloaded again, copied, or checked into Git. Build the reader and index the recordings where they already are:

@@ -23,7 +23,7 @@ The World English Bible, American English 66-book edition (WEBP), is public doma
 
 ## Alignment
 
-All 31,102 Esperanto references remain intact. The WEB source has 31,103 references including five blank placeholders. The closing doxology is placed at WEB Romans 14:24–26 and is displayed alongside Esperanto Romans 16:25–27, explicitly labeled with its original WEB numbering. The extra blank WEB Romans 16:25 placeholder is not displayed. Four corresponding main-text gaps (Luke 17:36, Acts 8:37, 15:34, 24:7) are identified without substitution. No words have been added, removed, or rewritten in the WEB text. The ASV-based vocabulary choices remain fixed.
+All 31,102 Esperanto references remain intact. The WEB source has 31,103 references including five blank placeholders. The closing doxology is placed at WEB Romans 14:24–26 and is displayed alongside Esperanto Romans 16:25–27, explicitly labeled with its original WEB numbering. The extra blank WEB Romans 16:25 placeholder is not displayed. Four corresponding main-text gaps (Luke 17:36, Acts 8:37, 15:34, 24:7) are identified without substitution. No words have been added, removed, or rewritten in the WEB text. The separately displayed regular translation footnotes are from the public-domain publisher USFX source (https://ebible.org/Scriptures/engwebp_usfx.zip); they are not AI-generated or part of the main text. The ASV-based vocabulary choices remain fixed.
 
 Extract the website archive and open Interactive.html in a browser. Settings → Word meanings switches between Reading and All meanings. Select a word to see the available alternatives. Chapters.html offers offline chapter pages with expandable notes.
 

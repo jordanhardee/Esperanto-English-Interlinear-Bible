@@ -4,6 +4,7 @@ from collections import defaultdict
 import json,zipfile
 from stat import S_IFREG
 from time import localtime
+from deploy_about import load_web_footnotes, with_static_footnotes
 
 
 def write_html(archive, name, content):
@@ -19,6 +20,7 @@ data=json.JSONDecoder().raw_decode(src.split('const DATA=',1)[1])[0]
 chap=defaultdict(list)
 for v in data['verses']:chap[v['ref'].split(':')[0]].append(v)
 keys=list(chap)
+web_notes=load_web_footnotes()
 def filename(k):return k.replace(' ','-')+'.html'
 def title(k):
  b,c=k.split()
@@ -60,7 +62,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
     top+='</div>'
     bottom+='<p>'+(h(v['web']) or '<em>No main-text verse at this number in the English source. The Esperanto text is retained above.</em>')+('<small> · WEB '+h(title(v['webRef'].split(':')[0])+':'+v['webRef'].split(':')[1])+'</small>' if v.get('webRef') else '')+'</p>'
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
-  write_html(z,'chapters/'+filename(k),page+nav+foot)
+  write_html(z,'chapters/'+filename(k),with_static_footnotes(page+nav+foot,k,web_notes))
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert z.testzip() is None and len(z.namelist())==1200
  assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
@@ -73,6 +75,8 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
   assert ('href="'+page+'"').encode() in z.read('index.html') and b'id="biblio-sitebar"' in z.read(page)
  assert b'id="biblio-read"' in z.read('index.html') and b'class="biblio-search-icon"' in z.read('index.html')
  assert 'esperanto-101.html' not in z.namelist() and 'bible-101.html' not in z.namelist()
+ assert b'id="biblio-web-footnotes"' in z.read('index.html')
+ assert 'TR adds “and set him over the works of your hands”' in z.read('chapters/HEB-2.html').decode()
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)

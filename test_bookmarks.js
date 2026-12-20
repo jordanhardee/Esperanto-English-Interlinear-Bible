@@ -36,7 +36,7 @@ function setup(){
   const localStorage={getItem:k=>persisted.get(k),setItem:(k,v)=>persisted.set(k,v)};
   const context=vm.createContext({$,list,panel,names,groups:new Map([['GEN 1',verses]]),
     el:(...args)=>new Element(...args),document:{createTextNode:s=>s},localStorage,alert:()=>assert.fail('storage error'),confirm:()=>true,
-    save(){},go(ref){context.lastGo=ref}});
+    save(){},webFootnoteList:()=>null,go(ref){context.lastGo=ref}});
   vm.runInContext(from('let db=','function beforeRender()') +
     from('function hasBookmark(','const wordPlayer=') +
     from('function result(','function openSaved(') +

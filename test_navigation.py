@@ -21,7 +21,10 @@ from deploy_about import (with_reader, same_footer, validate_ribbon, SITE_CSS, S
                           READ_HELPERS, READ_LAST_NEW, READ_LAST_OLD, READ_HASH_NEW, READ_HASH_OLD,
                           READ_INITIAL_NEW, READ_INITIAL_OLD, RETIRED_PAGES, CENTERED_HEADER_CSS,
                           TAGLINE_MARKUP,TAGLINE_MARKUP_OLD,TAGLINE_SETTINGS,TAGLINE_SETTINGS_OLD,
-                          TAGLINE_HOME,TAGLINE_HOME_OLD, FRESH_HTML_FETCH, with_cache)
+                          TAGLINE_HOME,TAGLINE_HOME_OLD, FRESH_HTML_FETCH, with_cache,
+                          WEB_NOTES_FILE, WEB_NOTES_CSS, WEB_NOTES_JS, WEB_NOTE_RENDER,
+                          WEB_NOTE_MODAL_OLD, WEB_NOTE_MODAL_NEW, WEB_NOTE_DIALOG_OLD, WEB_NOTE_DIALOG_NEW,
+                          load_web_footnotes, with_static_footnotes)
 
 ROOT = Path(__file__).resolve().parent
 template = (ROOT / "reader.html").read_text()
@@ -72,8 +75,16 @@ verses=[dict(ref=f"{b} 1:{i}",text="Testo",web="Test",asv="Test",g=[0])
 verses[0].update(text="Komenco",web="Beginning",asv="Beginning")
 data=json.dumps(dict(names=names,verses=verses,entries=[["test","noun"]]))
 html=template.replace("__DATA__", data)
+# Exercise deployment into a genuinely pre-footnote reader, then the older
+# navigation/bookmark versions below.
+pre_notes=re.sub(r'<script id="biblio-web-footnotes">.*?</script>','',html,count=1,flags=re.S)
+pre_notes=(pre_notes.replace("\n"+WEB_NOTES_CSS,"").replace(WEB_NOTES_JS,"")
+           .replace(WEB_NOTE_RENDER,"").replace(WEB_NOTE_MODAL_NEW,WEB_NOTE_MODAL_OLD)
+           .replace(WEB_NOTE_DIALOG_NEW,WEB_NOTE_DIALOG_OLD))
+assert with_reader(pre_notes)==html
+
 # Simulate both the immediate prior version and a VPS that skipped it.
-previous_header=(html.replace("\n"+CENTERED_HEADER_CSS,"\n"+CONTENT_NAV_CSS)
+previous_header=(pre_notes.replace("\n"+CENTERED_HEADER_CSS,"\n"+CONTENT_NAV_CSS)
                  .replace(TAGLINE_MARKUP,TAGLINE_MARKUP_OLD).replace(TAGLINE_SETTINGS,TAGLINE_SETTINGS_OLD).replace(TAGLINE_HOME,TAGLINE_HOME_OLD)
                  .replace(SHARED_HEADER_JS,SIMPLE_JS).replace(SEARCH_HANDLER_NEW,SEARCH_HANDLER_OLD)
                  .replace(READ_HELPERS,"").replace(READ_LAST_NEW,READ_LAST_OLD)
@@ -116,19 +127,29 @@ assert 'id="biblio-menu-toggle"' in old and 'id="biblio-github-ribbon"' in old
 
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp);site=root/"site";site.mkdir();deploy_dir=root/"deploy";deploy_dir.mkdir()
-    for name in ("deploy_about.py",*CONTENT_PAGES):
+    for name in ("deploy_about.py",WEB_NOTES_FILE,*CONTENT_PAGES):
         shutil.copyfile(ROOT/name,deploy_dir/name)
     # Test reuse of the already-installed ribbon instead of a new download.
     (site/RIBBON_NAME).write_bytes(png)
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v28-centered-header","v23-universal-navigation").replace("\x27faq.html\x27,","\x27faq.html\x27,\x27esperanto-101.html\x27,\x27bible-101.html\x27,"))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v29-web-footnotes","v23-universal-navigation").replace("\x27faq.html\x27,","\x27faq.html\x27,\x27esperanto-101.html\x27,\x27bible-101.html\x27,"))
     for page in RETIRED_PAGES: (site/page).write_text("<h1>Retired</h1>")
+    static=site/'chapters';static.mkdir()
+    chapter=static/'HEB-2.html'
+    untouched_chapter=static/'HEB-1.html'
+    original_static='<style></style>'+''.join(f'<section><div lang=eo><sup>{i}</sup> Esperanto {i}</div><article><p>English {i}</p></article></section>' for i in range(1,19))
+    chapter.write_text(original_static)
+    # HEB 1 also has notes, so use a chapter with no notes for the unchanged check.
+    notes=load_web_footnotes()
+    no_note_chapter=next(f'PSA {i}' for i in range(1,151) if not any(ref.startswith(f'PSA {i}:') for ref in notes))
+    untouched_chapter=static/(no_note_chapter.replace(' ','-')+'.html')
+    untouched_chapter.write_text('Unrelated fixture page')
     (site/"audio-index.json").write_text('{"fixture":true}')
     (site/"recording.mp3").write_bytes(b"untouched")
     (site/"word-audio-index.json").write_text('{"fixture":true}')
-    def snapshots():return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in site.iterdir()}
+    def snapshots():return {str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in site.rglob("*") if p.is_file()}
     def deploy(*args):return subprocess.check_output([sys.executable,str(deploy_dir/"deploy_about.py"),str(site),*args],text=True)
     before=snapshots()
     deploy("--check")
@@ -138,6 +159,12 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("recording.mp3","audio-index.json","word-audio-index.json",RIBBON_NAME):
         assert before[name]==installed[name]
     reader=(site/"index.html").read_text()
+    assert 'id="biblio-web-footnotes"' in reader
+    assert chapter.read_text()==with_static_footnotes(original_static,'HEB 2',notes)
+    assert chapter.read_text().count('class="web-footnote"')==3
+    assert 'TR adds “and set him over the works of your hands”' in chapter.read_text()
+    assert untouched_chapter.read_text()=='Unrelated fixture page'
+
     assert data in reader and 'id="biblio-github-ribbon"' not in reader
     assert 'id="clearHistory"' in reader and "function openSaved(" in reader
     assert 'id="bookmarkAfter"' not in reader and BOOKMARK_RENDER in reader and VERSE_BOOKMARK_JS in reader

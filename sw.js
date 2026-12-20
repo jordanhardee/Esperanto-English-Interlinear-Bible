@@ -1,4 +1,4 @@
-const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v28-centered-header';
+const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v29-web-footnotes';
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>/* Biblio fresh precache */Promise.all(['Interactive.html','about.html','faq.html','forkme_right_red_aa0000.png','Chapters.html','reader.webmanifest','icon192.png','icon512.png'].map(async name=>{
  const core=['Interactive.html','about.html','faq.html'].includes(name);
  try{
@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
  let name=e.request.url.slice(self.registration.scope.length).split('?')[0];
  if(name.toLowerCase()==='start.html'){e.respondWith(Response.redirect(new URL('./',self.registration.scope)));return}
  if(!name||name==='index.html')name='Interactive.html';
- if(name.startsWith('chapters/')){e.respondWith(fetch(e.request).catch(()=>Response.redirect(new URL('../Interactive.html',e.request.url))));return}
+ if(name.startsWith('chapters/')){e.respondWith(fetch(e.request,{cache:'no-cache'}).catch(()=>Response.redirect(new URL('../Interactive.html',e.request.url))));return}
  // Biblio online-first HTML: do not let old About/FAQ pages outlive the reader.
  if(['Interactive.html','about.html','faq.html','Chapters.html'].includes(name)){
   e.respondWith(caches.open(cacheName).then(async c=>{

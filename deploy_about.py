@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Deploy the About page, navigation, theme and footer to an existing static Biblio site."""
+"""Deploy published WEB footnotes and cumulative updates to an existing Biblio site."""
 import argparse
 import hashlib
+import json
+from html import escape as escape_html
 import os
 from pathlib import Path
 import re
@@ -1127,6 +1129,118 @@ def with_tagline(html):
         html=replace_bookmark_part(html,TAGLINE_SETTINGS_OLD,TAGLINE_SETTINGS,'chapter subtitle logic')
     return with_home_tagline(html)
 
+# This published snapshot is independently sourced from eBible's USFX notes.
+# It stays separate from the Scripture JSON and is embedded for offline reading.
+WEB_NOTES_FILE = 'web-footnotes.json'
+WEB_NOTES_CSS = """/* Biblio published WEB footnotes */
+.web-footnotes{margin:.4rem 0 0;color:var(--muted);font:clamp(12px,calc(var(--english) * .8),16px)/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.web-footnote{margin:.28rem 0}
+.web-footnote strong{font-weight:600}
+.noEnglish .web-footnotes{display:none!important}
+"""
+WEB_NOTES_JS = """function webFootnoteList(v){
+ const notes=WEB_FOOTNOTES[v.ref]
+ if(!notes||!notes.length)return null
+ const box=el('div',undefined,'web-footnotes')
+ box.lang='en'
+ for(const note of notes){
+  const p=el('p',undefined,'web-footnote')
+  const title=note.sourceRef.endsWith(':0')?'WEB heading footnote':note.sourceRef!==(v.webRef||v.ref)?'WEB footnote ('+note.sourceRef.split(' ')[1]+')':'WEB footnote'
+  p.append(el('strong',title+': '),document.createTextNode(note.text))
+  box.append(p)
+ }
+ return box
+}
+"""
+WEB_NOTE_RENDER = """\nif(useWeb){
+ const footnotes=webFootnoteList(v)
+ if(footnotes)english.after(footnotes)
+}
+"""
+WEB_NOTE_MODAL_OLD = """ const button=$('bookmark')
+ paintBookmark(button,v.ref,true)"""
+WEB_NOTE_MODAL_NEW = """ const webNoteReveal=$('webNoteReveal')
+ webNoteReveal.replaceChildren()
+ if($('translation').value!=='asv'){
+  const footnotes=webFootnoteList(v)
+  if(footnotes)webNoteReveal.append(footnotes)
+ }
+ const button=$('bookmark')
+ paintBookmark(button,v.ref,true)"""
+WEB_NOTE_DIALOG_OLD = '<p id="reveal" lang="en"></p></dialog>'
+WEB_NOTE_DIALOG_NEW = '<p id="reveal" lang="en"></p><div id="webNoteReveal"></div></dialog>'
+
+def load_web_footnotes():
+    data=json.loads(Path(__file__).resolve().with_name(WEB_NOTES_FILE).read_text(encoding='utf-8'))
+    notes=data.get('notes',{})
+    if (data.get('version')!=1 or data.get('footnoteCount')!=1231
+            or len(notes)!=data.get('verseCount') or sum(map(len,notes.values()))!=1231):
+        raise ValueError("Invalid published WEB footnote snapshot.")
+    for ref,group in notes.items():
+        if not re.fullmatch(r'[1-3A-Z]{3} \d+:\d+',ref) or not group:
+            raise ValueError(f"Invalid footnote reference {ref}.")
+        for note in group:
+            if not re.fullmatch(r'[1-3A-Z]{3} \d+:\d+',note['sourceRef']) or not isinstance(note['text'],str) or not note['text']:
+                raise ValueError(f"Invalid footnote at {ref}.")
+    return notes
+
+def with_footnotes(html):
+    notes=load_web_footnotes()
+    data=json.dumps(notes,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    script='<script id="biblio-web-footnotes">const WEB_FOOTNOTES='+data+';</script>'
+    if 'id="biblio-web-footnotes"' in html:
+        html,n=re.subn(r'<script id="biblio-web-footnotes">.*?</script>',lambda _:script,html,count=1,flags=re.S)
+        if n!=1:raise ValueError("Unrecognized WEB footnote data.")
+    else:
+        html=replace_bookmark_part(html,'</head>',script+'</head>','footnote data location')
+    if 'function webFootnoteList(v)' not in html:
+        html=replace_bookmark_part(html,'function renderVerses(verses,target){',WEB_NOTES_JS+'function renderVerses(verses,target){','footnote renderer')
+    if WEB_NOTE_RENDER not in html:
+        html=replace_bookmark_part(html,BOOKMARK_RENDER,BOOKMARK_RENDER+WEB_NOTE_RENDER,'inline footnote placement')
+    if WEB_NOTE_DIALOG_NEW not in html:
+        html=replace_bookmark_part(html,WEB_NOTE_DIALOG_OLD,WEB_NOTE_DIALOG_NEW,'verse dialog footnotes')
+    if WEB_NOTE_MODAL_NEW not in html:
+        html=replace_bookmark_part(html,WEB_NOTE_MODAL_OLD,WEB_NOTE_MODAL_NEW,'verse dialog footnote renderer')
+    # Always keep this stylesheet last, including when migrating older navigation.
+    html=html.replace('\n'+WEB_NOTES_CSS,'',1)
+    return html.replace('</style>','\n'+WEB_NOTES_CSS+'</style>',1)
+
+STATIC_NOTE_CSS = """/* Biblio published WEB footnotes */
+.web-footnotes{display:block;margin:.4em 0 0;gap:0;color:var(--sub);font:.83em/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.web-footnotes p{margin:.28em 0}
+.web-footnotes strong{font:inherit;font-weight:600;color:inherit;letter-spacing:0;margin:0}
+"""
+def static_footnote_html(ref,notes):
+    source=({f'ROM 16:{i}':f'ROM 14:{i-1}' for i in range(25,28)}).get(ref,ref)
+    lines=[]
+    for n in notes.get(ref,[]):
+        nref=n['sourceRef']
+        label='WEB heading footnote' if nref.endswith(':0') else 'WEB footnote'+(' ('+nref.split(' ')[1]+')' if nref!=source else '')
+        lines.append('<p class="web-footnote"><strong>'+escape_html(label)+': </strong>'+escape_html(n['text'])+'</p>')
+    return '<div class="web-footnotes" lang="en">'+''.join(lines)+'</div>' if lines else ''
+
+def with_static_footnotes(html,chapter,notes):
+    required={ref for ref in notes if ref.split(':')[0]==chapter}
+    if not required:return html
+    seen=set()
+    def section(match):
+        block=match[0]
+        verse=re.match(r'<section><div lang=eo><sup>(\d+)</sup>',block)
+        if not verse:return block
+        ref=chapter+':'+verse[1]
+        if ref not in required:return block
+        if ref in seen:raise ValueError(f"Duplicate static verse {ref}.")
+        seen.add(ref)
+        block=re.sub(r'<div class="web-footnotes" lang="en">.*?</div>','',block,flags=re.S)
+        if '</article></section>' not in block:raise ValueError(f"Unexpected static verse structure at {ref}.")
+        return block.replace('</article></section>',static_footnote_html(ref,notes)+'</article></section>',1)
+    html=re.sub(r'<section>.*?</section>',section,html,flags=re.S)
+    if seen!=required:
+        raise ValueError(f"Static chapter format not recognized at {chapter}: {sorted(required-seen)}.")
+    if '/* Biblio published WEB footnotes */' not in html:
+        html=html.replace('</style>','\n'+STATIC_NOTE_CSS+'</style>',1)
+    return html
+
 def with_reader(html):
     if 'id="biblio-direct-script"' not in html:
         if 'id="biblio-sitebar"' in html:
@@ -1140,7 +1254,7 @@ def with_reader(html):
     html = with_tagline(html)
     if '/* Biblio first-visit reading button */' not in html:
         html=html.replace('</style>', '\n'+START_CSS+'</style>',1)
-    return with_content_nav(html)
+    return with_footnotes(with_content_nav(html))
 
 CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
 
@@ -1197,6 +1311,7 @@ def with_cache(sw, digest):
         if not match:
             raise ValueError("Unrecognized Biblio static fetch handler; no files changed.")
         sw=sw[:match.start()]+FRESH_HTML_FETCH+sw[match.start():]
+    sw=sw.replace("fetch(e.request).catch(()=>Response.redirect(new URL('../Interactive.html',e.request.url)))","fetch(e.request,{cache:'no-cache'}).catch(()=>Response.redirect(new URL('../Interactive.html',e.request.url)))")
     return sw
 
 def main():
@@ -1233,7 +1348,20 @@ def main():
         if target.is_symlink():
             raise SystemExit(f"Unexpected symlink: {target}")
         pages[target] = same_footer(with_content_nav(source.read_text(encoding="utf-8"), filename),reader).encode("utf-8")
-    digest = hashlib.sha256(b"".join(pages.values()) + ribbon + Path(__file__).read_bytes()).hexdigest()[:12]
+    notes=load_web_footnotes()
+    notes_path=Path(__file__).resolve().with_name(WEB_NOTES_FILE)
+    digest = hashlib.sha256(b"".join(pages.values()) + ribbon + Path(__file__).read_bytes() + notes_path.read_bytes()).hexdigest()[:12]
+    chapters=site/"chapters"
+    if chapters.is_symlink():
+        raise SystemExit(f"Unexpected symlink: {chapters}")
+    if chapters.is_dir():
+        for chapter in sorted({ref.split(':')[0] for ref in notes}):
+            path=chapters/(chapter.replace(' ','-')+'.html')
+            if path.is_symlink():
+                raise SystemExit(f"Unexpected symlink: {path}")
+            if path.is_file():
+                html=path.read_text(encoding="utf-8")
+                edits[path]=with_static_footnotes(html,chapter,notes).encode("utf-8")
     sw = site / "sw.js"
     if sw.is_symlink():
         raise SystemExit(f"Unexpected symlink: {sw}")
@@ -1270,7 +1398,7 @@ def main():
         # Prepare all writes before touching any live file.
         for path, data in changed.items():
             mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o644
-            with tempfile.NamedTemporaryFile(dir=site, prefix=".biblio-about-", delete=False) as f:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".biblio-about-", delete=False) as f:
                 temp = Path(f.name)
                 staged[path] = temp
                 f.write(data)
@@ -1286,7 +1414,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Centered header, homepage subtitle, About, FAQ and fresh offline-capable cache deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Published WEB footnotes and cumulative site updates deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()

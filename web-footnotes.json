@@ -1,0 +1,7180 @@
+{
+  "version": 1,
+  "source": "https://ebible.org/Scriptures/engwebp_usfx.zip",
+  "sourceVpl": "https://ebible.org/Scriptures/engwebp_vpl.zip",
+  "usfxZipSha256": "734abede52e5a59852bfd220030c2cfe2c5e7a6601c605ad0ba31024d7a51f72",
+  "usfxXmlSha256": "4faa4810cf7b1263e83055919263e3c60c28a6562f25e1a23f0ebb1c8f5ff768",
+  "sourceVplSha256": "4331867f59782c19f011577589f4e6d2f053d826eb69f30eb763e63810ceda7e",
+  "pinnedVplSha256": "a6df38da0fa7f92b7a5d249b14799dcfd583986db3fca0a3ab4c26857ca7d3f8",
+  "sourceTextDifferences": [
+    "EXO 15:13",
+    "EXO 15:16",
+    "EXO 35:23",
+    "MAL 2:13",
+    "MAL 2:14",
+    "MAL 2:16",
+    "MAL 2:9"
+  ],
+  "footnoteCount": 1231,
+  "verseCount": 1116,
+  "headingNoteCount": 3,
+  "excludedCrossReferences": 340,
+  "notes": {
+    "GEN 1:1": [
+      {
+        "sourceRef": "GEN 1:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "GEN 1:29": [
+      {
+        "sourceRef": "GEN 1:29",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "GEN 2:4": [
+      {
+        "sourceRef": "GEN 2:4",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "GEN 2:12": [
+      {
+        "sourceRef": "GEN 2:12",
+        "text": "or, aromatic resin"
+      }
+    ],
+    "GEN 2:18": [
+      {
+        "sourceRef": "GEN 2:18",
+        "text": "or, suitable for, or appropriate for."
+      }
+    ],
+    "GEN 3:24": [
+      {
+        "sourceRef": "GEN 3:24",
+        "text": "cherubim are powerful angelic creatures, messengers of God with wings. See Ezekiel 10."
+      }
+    ],
+    "GEN 4:1": [
+      {
+        "sourceRef": "GEN 4:1",
+        "text": "or, lay with, or, had relations with"
+      },
+      {
+        "sourceRef": "GEN 4:1",
+        "text": "or, became pregnant"
+      }
+    ],
+    "GEN 5:2": [
+      {
+        "sourceRef": "GEN 5:2",
+        "text": "“Adam” and “Man” are spelled with the exact same consonants in Hebrew, so this can be correctly translated either way."
+      }
+    ],
+    "GEN 6:4": [
+      {
+        "sourceRef": "GEN 6:4",
+        "text": "or, giants"
+      }
+    ],
+    "GEN 6:15": [
+      {
+        "sourceRef": "GEN 6:15",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "GEN 7:20": [
+      {
+        "sourceRef": "GEN 7:20",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "GEN 11:2": [
+      {
+        "sourceRef": "GEN 11:2",
+        "text": "LXX reads “from the east”."
+      }
+    ],
+    "GEN 12:7": [
+      {
+        "sourceRef": "GEN 12:7",
+        "text": "or, seed"
+      }
+    ],
+    "GEN 12:8": [
+      {
+        "sourceRef": "GEN 12:8",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "GEN 15:2": [
+      {
+        "sourceRef": "GEN 15:2",
+        "text": "The word translated “Lord” is “Adonai”."
+      }
+    ],
+    "GEN 16:14": [
+      {
+        "sourceRef": "GEN 16:14",
+        "text": "Beer Lahai Roi means “well of the one who lives and sees me”."
+      }
+    ],
+    "GEN 17:19": [
+      {
+        "sourceRef": "GEN 17:19",
+        "text": "Isaac means “he laughs”."
+      }
+    ],
+    "GEN 18:6": [
+      {
+        "sourceRef": "GEN 18:6",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      }
+    ],
+    "GEN 19:22": [
+      {
+        "sourceRef": "GEN 19:22",
+        "text": "Zoar means “little”."
+      }
+    ],
+    "GEN 21:3": [
+      {
+        "sourceRef": "GEN 21:3",
+        "text": "Isaac means “He laughs”."
+      }
+    ],
+    "GEN 21:31": [
+      {
+        "sourceRef": "GEN 21:31",
+        "text": "Beersheba can mean “well of the oath” or “well of seven”."
+      }
+    ],
+    "GEN 21:33": [
+      {
+        "sourceRef": "GEN 21:33",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "GEN 22:14": [
+      {
+        "sourceRef": "GEN 22:14",
+        "text": "or, the LORD Jireh, or, the LORD Seeing"
+      }
+    ],
+    "GEN 23:15": [
+      {
+        "sourceRef": "GEN 23:15",
+        "text": "A shekel is about 10 grams, so 400 shekels would be about 4 kg. or 8.8 pounds."
+      }
+    ],
+    "GEN 24:22": [
+      {
+        "sourceRef": "GEN 24:22",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "GEN 25:30": [
+      {
+        "sourceRef": "GEN 25:30",
+        "text": "“Edom” means “red”."
+      }
+    ],
+    "GEN 26:19": [
+      {
+        "sourceRef": "GEN 26:19",
+        "text": "Or, living. Or, fresh."
+      }
+    ],
+    "GEN 26:20": [
+      {
+        "sourceRef": "GEN 26:20",
+        "text": "“Esek” means “contention”."
+      }
+    ],
+    "GEN 26:21": [
+      {
+        "sourceRef": "GEN 26:21",
+        "text": "“Sitnah” means “hostility”."
+      }
+    ],
+    "GEN 26:22": [
+      {
+        "sourceRef": "GEN 26:22",
+        "text": "“Rehoboth” means “broad places”."
+      }
+    ],
+    "GEN 26:33": [
+      {
+        "sourceRef": "GEN 26:33",
+        "text": "Shibah means “oath” or “seven”."
+      },
+      {
+        "sourceRef": "GEN 26:33",
+        "text": "Beersheba means “well of the oath” or “well of the seven”"
+      }
+    ],
+    "GEN 30:24": [
+      {
+        "sourceRef": "GEN 30:24",
+        "text": "Joseph means “may he add”."
+      }
+    ],
+    "GEN 31:19": [
+      {
+        "sourceRef": "GEN 31:19",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "GEN 31:47": [
+      {
+        "sourceRef": "GEN 31:47",
+        "text": "“Jegar Sahadutha” means “Witness Heap” in Aramaic."
+      },
+      {
+        "sourceRef": "GEN 31:47",
+        "text": "“Galeed” means “Witness Heap” in Hebrew."
+      }
+    ],
+    "GEN 32:2": [
+      {
+        "sourceRef": "GEN 32:2",
+        "text": "“Mahanaim” means “two camps”."
+      }
+    ],
+    "GEN 32:30": [
+      {
+        "sourceRef": "GEN 32:30",
+        "text": "Peniel means “face of God”."
+      }
+    ],
+    "GEN 33:17": [
+      {
+        "sourceRef": "GEN 33:17",
+        "text": "succoth means shelters or booths."
+      }
+    ],
+    "GEN 33:20": [
+      {
+        "sourceRef": "GEN 33:20",
+        "text": "El Elohe Israel means “God, the God of Israel” or “The God of Israel is mighty”."
+      }
+    ],
+    "GEN 34:17": [
+      {
+        "sourceRef": "GEN 34:17",
+        "text": "Hebrew has, literally, “daughter”"
+      }
+    ],
+    "GEN 35:18": [
+      {
+        "sourceRef": "GEN 35:18",
+        "text": "“Benoni” means “son of my trouble”."
+      },
+      {
+        "sourceRef": "GEN 35:18",
+        "text": "“Benjamin” means “son of my right hand”."
+      }
+    ],
+    "GEN 37:35": [
+      {
+        "sourceRef": "GEN 37:35",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "GEN 38:29": [
+      {
+        "sourceRef": "GEN 38:29",
+        "text": "Perez means “breaking out”."
+      }
+    ],
+    "GEN 38:30": [
+      {
+        "sourceRef": "GEN 38:30",
+        "text": "Zerah means “scarlet” or “brightness”."
+      }
+    ],
+    "GEN 41:51": [
+      {
+        "sourceRef": "GEN 41:51",
+        "text": "“Manasseh” sounds like the Hebrew for “forget”."
+      }
+    ],
+    "GEN 41:52": [
+      {
+        "sourceRef": "GEN 41:52",
+        "text": "“Ephraim” sounds like the Hebrew for “twice fruitful”."
+      }
+    ],
+    "GEN 42:38": [
+      {
+        "sourceRef": "GEN 42:38",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "GEN 44:29": [
+      {
+        "sourceRef": "GEN 44:29",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "GEN 44:31": [
+      {
+        "sourceRef": "GEN 44:31",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "EXO 1:9": [
+      {
+        "sourceRef": "EXO 1:9",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "EXO 1:17": [
+      {
+        "sourceRef": "EXO 1:17",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "EXO 2:10": [
+      {
+        "sourceRef": "EXO 2:10",
+        "text": "“Moses” sounds like the Hebrew for “draw out”."
+      }
+    ],
+    "EXO 2:22": [
+      {
+        "sourceRef": "EXO 2:22",
+        "text": "“Gershom” sounds like the Hebrew for “an alien there”."
+      }
+    ],
+    "EXO 3:2": [
+      {
+        "sourceRef": "EXO 3:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "EXO 3:15": [
+      {
+        "sourceRef": "EXO 3:15",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 4:10": [
+      {
+        "sourceRef": "EXO 4:10",
+        "text": "The word translated “Lord” is “Adonai”."
+      }
+    ],
+    "EXO 6:3": [
+      {
+        "sourceRef": "EXO 6:3",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 10:19": [
+      {
+        "sourceRef": "EXO 10:19",
+        "text": "“Red Sea” is the translation for the Hebrew “Yam Suf”, which could be more literally translated “Sea of Reeds” or “Sea of Cattails”. It refers to the body of water currently known as the Red Sea, or possibly to one of the bodies of water connected to it or near it."
+      }
+    ],
+    "EXO 14:8": [
+      {
+        "sourceRef": "EXO 14:8",
+        "text": "or, defiantly."
+      }
+    ],
+    "EXO 15:1": [
+      {
+        "sourceRef": "EXO 15:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 15:2": [
+      {
+        "sourceRef": "EXO 15:2",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "EXO 15:3": [
+      {
+        "sourceRef": "EXO 15:3",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 15:23": [
+      {
+        "sourceRef": "EXO 15:23",
+        "text": "Marah means bitter."
+      }
+    ],
+    "EXO 16:16": [
+      {
+        "sourceRef": "EXO 16:16",
+        "text": "An omer is about 2.2 liters or about 2.3 quarts"
+      }
+    ],
+    "EXO 16:31": [
+      {
+        "sourceRef": "EXO 16:31",
+        "text": "“Manna” means “What is it?”"
+      }
+    ],
+    "EXO 16:36": [
+      {
+        "sourceRef": "EXO 16:36",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "EXO 17:7": [
+      {
+        "sourceRef": "EXO 17:7",
+        "text": "Massah means testing."
+      },
+      {
+        "sourceRef": "EXO 17:7",
+        "text": "Meribah means quarreling."
+      }
+    ],
+    "EXO 17:15": [
+      {
+        "sourceRef": "EXO 17:15",
+        "text": "Or, The LORD Nissi. LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 17:16": [
+      {
+        "sourceRef": "EXO 17:16",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "EXO 17:16",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 18:3": [
+      {
+        "sourceRef": "EXO 18:3",
+        "text": "“Gershom” sounds like the Hebrew for “an alien there”."
+      }
+    ],
+    "EXO 18:4": [
+      {
+        "sourceRef": "EXO 18:4",
+        "text": "Eliezer means “God is my helper”."
+      }
+    ],
+    "EXO 20:1": [
+      {
+        "sourceRef": "EXO 20:1",
+        "text": "After “God”, the Hebrew has the two letters “Aleph Tav” (the first and last letters of the Hebrew alphabet), not as a word, but as a grammatical marker."
+      }
+    ],
+    "EXO 20:7": [
+      {
+        "sourceRef": "EXO 20:7",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      },
+      {
+        "sourceRef": "EXO 20:7",
+        "text": "or, You shall not take the name of the LORD your God in vain"
+      }
+    ],
+    "EXO 21:32": [
+      {
+        "sourceRef": "EXO 21:32",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 30 shekels is about 300 grams or about 10.6 ounces."
+      }
+    ],
+    "EXO 24:10": [
+      {
+        "sourceRef": "EXO 24:10",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "EXO 25:5": [
+      {
+        "sourceRef": "EXO 25:5",
+        "text": "or, fine leather"
+      }
+    ],
+    "EXO 25:10": [
+      {
+        "sourceRef": "EXO 25:10",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 25:39": [
+      {
+        "sourceRef": "EXO 25:39",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "EXO 26:2": [
+      {
+        "sourceRef": "EXO 26:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 27:1": [
+      {
+        "sourceRef": "EXO 27:1",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      },
+      {
+        "sourceRef": "EXO 27:1",
+        "text": "The altar was to be about 2.3×2.3×1.4 meters or about 7½×7½×4½ feet."
+      }
+    ],
+    "EXO 28:16": [
+      {
+        "sourceRef": "EXO 28:16",
+        "text": "A span is the length from the tip of a man’s thumb to the tip of his little finger when his hand is stretched out (about half a cubit, or 9 inches, or 22.8 cm.)"
+      }
+    ],
+    "EXO 28:18": [
+      {
+        "sourceRef": "EXO 28:18",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "EXO 29:40": [
+      {
+        "sourceRef": "EXO 29:40",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "EXO 29:40",
+        "text": "A hin is about 6.5 liters or 1.7 gallons, so a fourth of a hin is about 1.6 liters."
+      }
+    ],
+    "EXO 30:2": [
+      {
+        "sourceRef": "EXO 30:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 30:13": [
+      {
+        "sourceRef": "EXO 30:13",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      },
+      {
+        "sourceRef": "EXO 30:13",
+        "text": "a gerah is about 0.5 grams or about 7.7 grains"
+      }
+    ],
+    "EXO 30:15": [
+      {
+        "sourceRef": "EXO 30:15",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "EXO 30:23": [
+      {
+        "sourceRef": "EXO 30:23",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 500 shekels is about 5 kilograms or about 11 pounds."
+      }
+    ],
+    "EXO 30:24": [
+      {
+        "sourceRef": "EXO 30:24",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "EXO 32:13": [
+      {
+        "sourceRef": "EXO 32:13",
+        "text": "or, seed"
+      }
+    ],
+    "EXO 34:5": [
+      {
+        "sourceRef": "EXO 34:5",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "EXO 36:9": [
+      {
+        "sourceRef": "EXO 36:9",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 37:1": [
+      {
+        "sourceRef": "EXO 37:1",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 37:24": [
+      {
+        "sourceRef": "EXO 37:24",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "EXO 38:1": [
+      {
+        "sourceRef": "EXO 38:1",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EXO 38:24": [
+      {
+        "sourceRef": "EXO 38:24",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces."
+      },
+      {
+        "sourceRef": "EXO 38:24",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces."
+      }
+    ],
+    "EXO 38:25": [
+      {
+        "sourceRef": "EXO 38:25",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      },
+      {
+        "sourceRef": "EXO 38:25",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "EXO 38:26": [
+      {
+        "sourceRef": "EXO 38:26",
+        "text": "a beka is about 5 grams or about 0.175 ounces"
+      },
+      {
+        "sourceRef": "EXO 38:26",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "EXO 38:27": [
+      {
+        "sourceRef": "EXO 38:27",
+        "text": "A talent is about 30 kilograms or 66 pounds."
+      }
+    ],
+    "EXO 38:28": [
+      {
+        "sourceRef": "EXO 38:28",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 1775 shekels is about 17.75 kilograms or about 39 pounds."
+      }
+    ],
+    "EXO 38:29": [
+      {
+        "sourceRef": "EXO 38:29",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      },
+      {
+        "sourceRef": "EXO 38:29",
+        "text": "70 talents + 2400 shekels is about 2124 kilograms, or 2.124 metric tons."
+      }
+    ],
+    "EXO 39:9": [
+      {
+        "sourceRef": "EXO 39:9",
+        "text": "A span is the length from the tip of a man’s thumb to the tip of his little finger when his hand is stretched out (about half a cubit, or 9 inches, or 22.8 cm.)"
+      }
+    ],
+    "EXO 39:11": [
+      {
+        "sourceRef": "EXO 39:11",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "LEV 1:1": [
+      {
+        "sourceRef": "LEV 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "LEV 2:13": [
+      {
+        "sourceRef": "LEV 2:13",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "LEV 5:11": [
+      {
+        "sourceRef": "LEV 5:11",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "LEV 5:15": [
+      {
+        "sourceRef": "LEV 5:15",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "LEV 6:20": [
+      {
+        "sourceRef": "LEV 6:20",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "LEV 10:16": [
+      {
+        "sourceRef": "LEV 10:16",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "LEV 11:5": [
+      {
+        "sourceRef": "LEV 11:5",
+        "text": "or rock badger, or cony"
+      }
+    ],
+    "LEV 13:48": [
+      {
+        "sourceRef": "LEV 13:48",
+        "text": "warp and woof are the vertical and horizontal threads in woven cloth"
+      }
+    ],
+    "LEV 14:10": [
+      {
+        "sourceRef": "LEV 14:10",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "LEV 14:10",
+        "text": "a log is a liquid measure of about 300 ml or 10 ounces"
+      }
+    ],
+    "LEV 14:21": [
+      {
+        "sourceRef": "LEV 14:21",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "LEV 14:21",
+        "text": "a log is a liquid measure of about 300 ml or 10 ounces"
+      }
+    ],
+    "LEV 18:21": [
+      {
+        "sourceRef": "LEV 18:21",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "LEV 19:12": [
+      {
+        "sourceRef": "LEV 19:12",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "LEV 19:16": [
+      {
+        "sourceRef": "LEV 19:16",
+        "text": "literally, “blood”"
+      }
+    ],
+    "LEV 19:23": [
+      {
+        "sourceRef": "LEV 19:23",
+        "text": "literally, “uncircumcised”"
+      }
+    ],
+    "LEV 19:36": [
+      {
+        "sourceRef": "LEV 19:36",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "LEV 19:36",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "LEV 20:2": [
+      {
+        "sourceRef": "LEV 20:2",
+        "text": "or, seed"
+      }
+    ],
+    "LEV 22:2": [
+      {
+        "sourceRef": "LEV 22:2",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "LEV 22:32": [
+      {
+        "sourceRef": "LEV 22:32",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "LEV 23:13": [
+      {
+        "sourceRef": "LEV 23:13",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "LEV 23:13",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "LEV 23:17": [
+      {
+        "sourceRef": "LEV 23:17",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "LEV 23:34": [
+      {
+        "sourceRef": "LEV 23:34",
+        "text": "or, feast of tents, or Succoth"
+      }
+    ],
+    "LEV 23:42": [
+      {
+        "sourceRef": "LEV 23:42",
+        "text": "or, booths"
+      },
+      {
+        "sourceRef": "LEV 23:42",
+        "text": "or, booths"
+      }
+    ],
+    "LEV 23:43": [
+      {
+        "sourceRef": "LEV 23:43",
+        "text": "or, booths"
+      }
+    ],
+    "LEV 24:5": [
+      {
+        "sourceRef": "LEV 24:5",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "LEV 27:3": [
+      {
+        "sourceRef": "LEV 27:3",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "LEV 27:16": [
+      {
+        "sourceRef": "LEV 27:16",
+        "text": "1 homer is about 220 liters or 6 bushels"
+      },
+      {
+        "sourceRef": "LEV 27:16",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "LEV 27:25": [
+      {
+        "sourceRef": "LEV 27:25",
+        "text": "A gerah is about 0.5 grams or about 7.7 grains."
+      },
+      {
+        "sourceRef": "LEV 27:25",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "NUM 1:1": [
+      {
+        "sourceRef": "NUM 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "NUM 1:16": [
+      {
+        "sourceRef": "NUM 1:16",
+        "text": "or, chiefs, or, leaders"
+      }
+    ],
+    "NUM 3:12": [
+      {
+        "sourceRef": "NUM 3:12",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "NUM 3:34": [
+      {
+        "sourceRef": "NUM 3:34",
+        "text": "+ 22,000 is the sum rounded to 2 significant digits. The sum of the Gershonites, Kohathites, and Merarites given above is 22,300, but the traditional Hebrew text has the number rounded to 2 significant digits, not 3 significant digits."
+      }
+    ],
+    "NUM 3:47": [
+      {
+        "sourceRef": "NUM 3:47",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      },
+      {
+        "sourceRef": "NUM 3:47",
+        "text": "A gerah is about 0.5 grams or about 7.7 grains."
+      }
+    ],
+    "NUM 3:50": [
+      {
+        "sourceRef": "NUM 3:50",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 1365 shekels is about 13.65 kilograms or about 30 pounds."
+      }
+    ],
+    "NUM 5:15": [
+      {
+        "sourceRef": "NUM 5:15",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "NUM 5:28": [
+      {
+        "sourceRef": "NUM 5:28",
+        "text": "or, seed"
+      }
+    ],
+    "NUM 6:7": [
+      {
+        "sourceRef": "NUM 6:7",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "NUM 7:13": [
+      {
+        "sourceRef": "NUM 7:13",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "NUM 11:3": [
+      {
+        "sourceRef": "NUM 11:3",
+        "text": "Taberah means “burning”"
+      }
+    ],
+    "NUM 11:7": [
+      {
+        "sourceRef": "NUM 11:7",
+        "text": "Bdellium is a resin extracted from certain African trees."
+      }
+    ],
+    "NUM 11:31": [
+      {
+        "sourceRef": "NUM 11:31",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "NUM 11:32": [
+      {
+        "sourceRef": "NUM 11:32",
+        "text": "1 homer is about 220 liters or 6 bushels"
+      }
+    ],
+    "NUM 11:34": [
+      {
+        "sourceRef": "NUM 11:34",
+        "text": "Kibroth Hattaavah means “graves of lust”"
+      }
+    ],
+    "NUM 13:33": [
+      {
+        "sourceRef": "NUM 13:33",
+        "text": "or, giants"
+      },
+      {
+        "sourceRef": "NUM 13:33",
+        "text": "or, giants"
+      }
+    ],
+    "NUM 14:17": [
+      {
+        "sourceRef": "NUM 14:17",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "NUM 15:4": [
+      {
+        "sourceRef": "NUM 15:4",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "NUM 15:4",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "NUM 15:6": [
+      {
+        "sourceRef": "NUM 15:6",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "NUM 15:9": [
+      {
+        "sourceRef": "NUM 15:9",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "NUM 15:38": [
+      {
+        "sourceRef": "NUM 15:38",
+        "text": "or, tassels (Hebrew צִיצִ֛ת)"
+      },
+      {
+        "sourceRef": "NUM 15:38",
+        "text": "or, tassel"
+      }
+    ],
+    "NUM 15:39": [
+      {
+        "sourceRef": "NUM 15:39",
+        "text": "or, tassel"
+      }
+    ],
+    "NUM 16:30": [
+      {
+        "sourceRef": "NUM 16:30",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "NUM 16:33": [
+      {
+        "sourceRef": "NUM 16:33",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "NUM 18:16": [
+      {
+        "sourceRef": "NUM 18:16",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      },
+      {
+        "sourceRef": "NUM 18:16",
+        "text": "A gerah is about 0.5 grams or about 7.7 grains."
+      }
+    ],
+    "NUM 20:13": [
+      {
+        "sourceRef": "NUM 20:13",
+        "text": "“Meribah” means “quarreling”."
+      }
+    ],
+    "NUM 21:3": [
+      {
+        "sourceRef": "NUM 21:3",
+        "text": "“Hormah” means “destruction”."
+      }
+    ],
+    "NUM 28:5": [
+      {
+        "sourceRef": "NUM 28:5",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "NUM 28:5",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "NUM 28:7": [
+      {
+        "sourceRef": "NUM 28:7",
+        "text": "One hin is about 6.5 liters, so 1/4 hin is about 1.6 liters or 1.7 quarts."
+      }
+    ],
+    "NUM 28:9": [
+      {
+        "sourceRef": "NUM 28:9",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "NUM 28:12": [
+      {
+        "sourceRef": "NUM 28:12",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "NUM 31:52": [
+      {
+        "sourceRef": "NUM 31:52",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 16,750 shekels is about 167.5 kilograms or about 368.5 pounds."
+      }
+    ],
+    "NUM 35:4": [
+      {
+        "sourceRef": "NUM 35:4",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "DEU 1:3": [
+      {
+        "sourceRef": "DEU 1:3",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "DEU 1:6": [
+      {
+        "sourceRef": "DEU 1:6",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "DEU 1:8": [
+      {
+        "sourceRef": "DEU 1:8",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      },
+      {
+        "sourceRef": "DEU 1:8",
+        "text": "or, seed"
+      }
+    ],
+    "DEU 3:11": [
+      {
+        "sourceRef": "DEU 3:11",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "DEU 3:24": [
+      {
+        "sourceRef": "DEU 3:24",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "DEU 5:11": [
+      {
+        "sourceRef": "DEU 5:11",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      },
+      {
+        "sourceRef": "DEU 5:11",
+        "text": "or, You shall not take the name of the LORD your God in vain;"
+      }
+    ],
+    "DEU 22:12": [
+      {
+        "sourceRef": "DEU 22:12",
+        "text": "or, tassels"
+      }
+    ],
+    "DEU 22:19": [
+      {
+        "sourceRef": "DEU 22:19",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 100 shekels is about a kilogram or 2.2 pounds."
+      }
+    ],
+    "DEU 22:29": [
+      {
+        "sourceRef": "DEU 22:29",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "DEU 23:18": [
+      {
+        "sourceRef": "DEU 23:18",
+        "text": "literally, dog"
+      }
+    ],
+    "DEU 26:5": [
+      {
+        "sourceRef": "DEU 26:5",
+        "text": "or, forefather"
+      }
+    ],
+    "DEU 27:20": [
+      {
+        "sourceRef": "DEU 27:20",
+        "text": "i.e., has sexual relations with"
+      }
+    ],
+    "DEU 28:58": [
+      {
+        "sourceRef": "DEU 28:58",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "DEU 32:22": [
+      {
+        "sourceRef": "DEU 32:22",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "DEU 32:43": [
+      {
+        "sourceRef": "DEU 32:43",
+        "text": "For this verse, LXX reads: Rejoice, you heavens, with him, and let all the angels of God worship him; rejoice you Gentiles, with his people, and let all the sons of God strengthen themselves in him; for he will avenge the blood of his sons, and he will give vengeance, and recompense justice to his enemies, and will reward them that hate him; and the Lord shall purge the land of his people."
+      }
+    ],
+    "DEU 33:2": [
+      {
+        "sourceRef": "DEU 33:2",
+        "text": "another manuscript reads “He came with myriads of holy ones from the south, from his mountain slopes.”"
+      }
+    ],
+    "DEU 33:16": [
+      {
+        "sourceRef": "DEU 33:16",
+        "text": "i.e., the burning bush of Exodus 3:3-4."
+      }
+    ],
+    "DEU 34:3": [
+      {
+        "sourceRef": "DEU 34:3",
+        "text": "or, Negev"
+      }
+    ],
+    "JOS 1:1": [
+      {
+        "sourceRef": "JOS 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JOS 1:9": [
+      {
+        "sourceRef": "JOS 1:9",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JOS 2:2": [
+      {
+        "sourceRef": "JOS 2:2",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JOS 3:4": [
+      {
+        "sourceRef": "JOS 3:4",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters, so 2,000 cubits is about 920 meters."
+      }
+    ],
+    "JOS 3:11": [
+      {
+        "sourceRef": "JOS 3:11",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "JOS 3:13": [
+      {
+        "sourceRef": "JOS 3:13",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JOS 5:9": [
+      {
+        "sourceRef": "JOS 5:9",
+        "text": "“Gilgal” sounds like the Hebrew for “roll.”"
+      }
+    ],
+    "JOS 7:21": [
+      {
+        "sourceRef": "JOS 7:21",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "JOS 9:9": [
+      {
+        "sourceRef": "JOS 9:9",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "JOS 24:3": [
+      {
+        "sourceRef": "JOS 24:3",
+        "text": "or, seed"
+      }
+    ],
+    "JOS 24:32": [
+      {
+        "sourceRef": "JOS 24:32",
+        "text": "Hebrew: kesitahs. A kesitah was a kind of silver coin."
+      }
+    ],
+    "JDG 1:1": [
+      {
+        "sourceRef": "JDG 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JDG 1:2": [
+      {
+        "sourceRef": "JDG 1:2",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JDG 1:7": [
+      {
+        "sourceRef": "JDG 1:7",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JDG 2:5": [
+      {
+        "sourceRef": "JDG 2:5",
+        "text": "“Bochim” means “weepers”."
+      }
+    ],
+    "JDG 3:16": [
+      {
+        "sourceRef": "JDG 3:16",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "JDG 3:24": [
+      {
+        "sourceRef": "JDG 3:24",
+        "text": "or, “relieving himself”."
+      }
+    ],
+    "JDG 6:15": [
+      {
+        "sourceRef": "JDG 6:15",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "JDG 6:19": [
+      {
+        "sourceRef": "JDG 6:19",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "JDG 6:24": [
+      {
+        "sourceRef": "JDG 6:24",
+        "text": "or, Shalom"
+      }
+    ],
+    "JDG 6:32": [
+      {
+        "sourceRef": "JDG 6:32",
+        "text": "“Jerub-Baal” means “Let Baal contend”."
+      }
+    ],
+    "JDG 8:26": [
+      {
+        "sourceRef": "JDG 8:26",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 1700 shekels is about 17 kilograms or 37.4 pounds."
+      }
+    ],
+    "JDG 9:21": [
+      {
+        "sourceRef": "JDG 9:21",
+        "text": "“Beer” is Hebrew for “well”, i.e., a village named for its well."
+      }
+    ],
+    "JDG 13:18": [
+      {
+        "sourceRef": "JDG 13:18",
+        "text": "or, wonderful"
+      }
+    ],
+    "JDG 15:17": [
+      {
+        "sourceRef": "JDG 15:17",
+        "text": "“Ramath” means “hill” and “Lehi” means “jawbone”."
+      }
+    ],
+    "JDG 17:5": [
+      {
+        "sourceRef": "JDG 17:5",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "JDG 18:14": [
+      {
+        "sourceRef": "JDG 18:14",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "RUT 1:6": [
+      {
+        "sourceRef": "RUT 1:6",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "RUT 1:15": [
+      {
+        "sourceRef": "RUT 1:15",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "RUT 1:16": [
+      {
+        "sourceRef": "RUT 1:16",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "RUT 1:20": [
+      {
+        "sourceRef": "RUT 1:20",
+        "text": "“Naomi” means “pleasant”."
+      },
+      {
+        "sourceRef": "RUT 1:20",
+        "text": "“Mara” means “bitter”."
+      }
+    ],
+    "RUT 2:17": [
+      {
+        "sourceRef": "RUT 2:17",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "RUT 4:12": [
+      {
+        "sourceRef": "RUT 4:12",
+        "text": "or, seed"
+      }
+    ],
+    "1SA 1:3": [
+      {
+        "sourceRef": "1SA 1:3",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "1SA 1:17": [
+      {
+        "sourceRef": "1SA 1:17",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "1SA 1:20": [
+      {
+        "sourceRef": "1SA 1:20",
+        "text": "Samuel sounds like the Hebrew for “heard by God.”"
+      }
+    ],
+    "1SA 1:24": [
+      {
+        "sourceRef": "1SA 1:24",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "1SA 2:6": [
+      {
+        "sourceRef": "1SA 2:6",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "1SA 2:20": [
+      {
+        "sourceRef": "1SA 2:20",
+        "text": "or, seed"
+      }
+    ],
+    "1SA 2:31": [
+      {
+        "sourceRef": "1SA 2:31",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "1SA 2:33": [
+      {
+        "sourceRef": "1SA 2:33",
+        "text": "or, blind your eyes with tears"
+      }
+    ],
+    "1SA 4:21": [
+      {
+        "sourceRef": "1SA 4:21",
+        "text": "“Ichabod” means “no glory”."
+      }
+    ],
+    "1SA 7:12": [
+      {
+        "sourceRef": "1SA 7:12",
+        "text": "“Ebenezer” means “stone of help”."
+      }
+    ],
+    "1SA 9:8": [
+      {
+        "sourceRef": "1SA 9:8",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 1/4 shekel would be a small coin of about 2.5 grams."
+      }
+    ],
+    "1SA 13:1": [
+      {
+        "sourceRef": "1SA 13:1",
+        "text": "The traditional Hebrew text omits “thirty” and “forty-”. The blanks are filled in here from a few manuscripts of the Septuagint."
+      }
+    ],
+    "1SA 13:21": [
+      {
+        "sourceRef": "1SA 13:21",
+        "text": "A payim (or pim) was 2/3 shekel of silver, or 0.26 ounces, or 7.6 grams"
+      }
+    ],
+    "1SA 15:23": [
+      {
+        "sourceRef": "1SA 15:23",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "1SA 17:4": [
+      {
+        "sourceRef": "1SA 17:4",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters. A span is the length from the tip of a man’s thumb to the tip of his little finger when his hand is stretched out (about half a cubit, or 9 inches, or 22.8 cm.) Therefore, Goliath was about 9 feet and 9 inches or 2.97 meters tall."
+      }
+    ],
+    "1SA 17:5": [
+      {
+        "sourceRef": "1SA 17:5",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 5000 shekels is about 50 kilograms or 110 pounds."
+      }
+    ],
+    "1SA 17:7": [
+      {
+        "sourceRef": "1SA 17:7",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 600 shekels is about 6 kilograms or about 13 pounds."
+      }
+    ],
+    "1SA 17:17": [
+      {
+        "sourceRef": "1SA 17:17",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "1SA 19:13": [
+      {
+        "sourceRef": "1SA 19:13",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "1SA 23:28": [
+      {
+        "sourceRef": "1SA 23:28",
+        "text": "“Sela Hammahlekoth” means “rock of parting”."
+      }
+    ],
+    "1SA 25:18": [
+      {
+        "sourceRef": "1SA 25:18",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      }
+    ],
+    "1SA 25:22": [
+      {
+        "sourceRef": "1SA 25:22",
+        "text": "or, male."
+      }
+    ],
+    "1SA 25:25": [
+      {
+        "sourceRef": "1SA 25:25",
+        "text": "“Nabal” means “foolish”."
+      }
+    ],
+    "1SA 25:34": [
+      {
+        "sourceRef": "1SA 25:34",
+        "text": "or, one male."
+      }
+    ],
+    "1SA 31:13": [
+      {
+        "sourceRef": "1SA 31:13",
+        "text": "or, salt cedar"
+      }
+    ],
+    "2SA 1:2": [
+      {
+        "sourceRef": "2SA 1:2",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "2SA 1:12": [
+      {
+        "sourceRef": "2SA 1:12",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "2SA 2:16": [
+      {
+        "sourceRef": "2SA 2:16",
+        "text": "“Helkath Hazzurim” means “field of daggers”."
+      }
+    ],
+    "2SA 2:27": [
+      {
+        "sourceRef": "2SA 2:27",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "2SA 4:8": [
+      {
+        "sourceRef": "2SA 4:8",
+        "text": "or, seed"
+      }
+    ],
+    "2SA 5:20": [
+      {
+        "sourceRef": "2SA 5:20",
+        "text": "“Baal Perazim” means “Lord who breaks out”."
+      }
+    ],
+    "2SA 6:8": [
+      {
+        "sourceRef": "2SA 6:8",
+        "text": "“Perez Uzzah” means “outbreak against Uzzah”."
+      }
+    ],
+    "2SA 7:18": [
+      {
+        "sourceRef": "2SA 7:18",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "2SA 12:25": [
+      {
+        "sourceRef": "2SA 12:25",
+        "text": "“Jedidiah” means “loved by the LORD”."
+      }
+    ],
+    "2SA 12:30": [
+      {
+        "sourceRef": "2SA 12:30",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "2SA 14:26": [
+      {
+        "sourceRef": "2SA 14:26",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 200 shekels is about 2 kilograms or about 4.4 pounds."
+      }
+    ],
+    "2SA 22:6": [
+      {
+        "sourceRef": "2SA 22:6",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "2SA 24:24": [
+      {
+        "sourceRef": "2SA 24:24",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 50 shekels is about 0.5 kilograms or 1.1 pounds."
+      }
+    ],
+    "1KI 1:14": [
+      {
+        "sourceRef": "1KI 1:14",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "1KI 1:17": [
+      {
+        "sourceRef": "1KI 1:17",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      },
+      {
+        "sourceRef": "1KI 1:17",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "1KI 2:6": [
+      {
+        "sourceRef": "1KI 2:6",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "1KI 2:9": [
+      {
+        "sourceRef": "1KI 2:9",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "1KI 2:26": [
+      {
+        "sourceRef": "1KI 2:26",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "1KI 2:33": [
+      {
+        "sourceRef": "1KI 2:33",
+        "text": "or, seed"
+      }
+    ],
+    "1KI 4:22": [
+      {
+        "sourceRef": "1KI 4:22",
+        "text": "1 cor is the same as a homer, or about 55.9 U. S. gallons (liquid) or 211 liters or 6 bushels"
+      }
+    ],
+    "1KI 5:11": [
+      {
+        "sourceRef": "1KI 5:11",
+        "text": "20,000 cors would be about 120,000 bushels or about 4.2 megaliters of wheat, which would weigh about 3,270 metric tons."
+      },
+      {
+        "sourceRef": "1KI 5:11",
+        "text": "20 cors is about 1,100 gallons or about 4220 liters."
+      }
+    ],
+    "1KI 6:2": [
+      {
+        "sourceRef": "1KI 6:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "1KI 6:23": [
+      {
+        "sourceRef": "1KI 6:23",
+        "text": "“Cherubim” is plural of “cherub”, an angelic being."
+      }
+    ],
+    "1KI 7:2": [
+      {
+        "sourceRef": "1KI 7:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "1KI 7:38": [
+      {
+        "sourceRef": "1KI 7:38",
+        "text": "1 bath is one tenth of a cor, or about 5.6 U. S. gallons or 21 liters, so 40 baths was about 224 gallons or 840 liters."
+      }
+    ],
+    "1KI 9:13": [
+      {
+        "sourceRef": "1KI 9:13",
+        "text": "“Cabul” sounds like Hebrew for “good-for-nothing”."
+      }
+    ],
+    "1KI 9:14": [
+      {
+        "sourceRef": "1KI 9:14",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 120 talents is about 3.6 metric tons"
+      }
+    ],
+    "1KI 9:28": [
+      {
+        "sourceRef": "1KI 9:28",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 420 talents is about 12.6 metric tons"
+      }
+    ],
+    "1KI 10:11": [
+      {
+        "sourceRef": "1KI 10:11",
+        "text": "possibly an Indian sandalwood, with nice grain and a pleasant scent, and good for woodworking"
+      }
+    ],
+    "1KI 10:14": [
+      {
+        "sourceRef": "1KI 10:14",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 666 talents is about 20 metric tons"
+      }
+    ],
+    "1KI 10:16": [
+      {
+        "sourceRef": "1KI 10:16",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 600 shekels is about 6 kilograms or 13.2 pounds or 192 Troy ounces."
+      }
+    ],
+    "1KI 10:17": [
+      {
+        "sourceRef": "1KI 10:17",
+        "text": "A mina is about 600 grams or 1.3 U. S. pounds."
+      }
+    ],
+    "1KI 10:29": [
+      {
+        "sourceRef": "1KI 10:29",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "1KI 14:10": [
+      {
+        "sourceRef": "1KI 14:10",
+        "text": "or, male"
+      }
+    ],
+    "1KI 14:15": [
+      {
+        "sourceRef": "1KI 14:15",
+        "text": "That is, the Euphrates."
+      }
+    ],
+    "1KI 16:11": [
+      {
+        "sourceRef": "1KI 16:11",
+        "text": "or, male"
+      }
+    ],
+    "1KI 16:24": [
+      {
+        "sourceRef": "1KI 16:24",
+        "text": "A talent is about 30 kilograms or 66 pounds."
+      }
+    ],
+    "1KI 18:32": [
+      {
+        "sourceRef": "1KI 18:32",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      }
+    ],
+    "1KI 20:39": [
+      {
+        "sourceRef": "1KI 20:39",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      }
+    ],
+    "1KI 21:21": [
+      {
+        "sourceRef": "1KI 21:21",
+        "text": "or, male"
+      }
+    ],
+    "2KI 1:3": [
+      {
+        "sourceRef": "2KI 1:3",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      },
+      {
+        "sourceRef": "2KI 1:3",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "2KI 1:9": [
+      {
+        "sourceRef": "2KI 1:9",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "2KI 5:5": [
+      {
+        "sourceRef": "2KI 5:5",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      }
+    ],
+    "2KI 5:22": [
+      {
+        "sourceRef": "2KI 5:22",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      }
+    ],
+    "2KI 5:27": [
+      {
+        "sourceRef": "2KI 5:27",
+        "text": "or, seed"
+      }
+    ],
+    "2KI 6:25": [
+      {
+        "sourceRef": "2KI 6:25",
+        "text": "A kab was about 2 liters, so a fourth of a kab would be about 500 milliliters or about a pint"
+      }
+    ],
+    "2KI 7:1": [
+      {
+        "sourceRef": "2KI 7:1",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      },
+      {
+        "sourceRef": "2KI 7:1",
+        "text": "A shekel is about 10 grams or about 0.35 ounces. In this context, it was probably a silver coin weighing that much."
+      }
+    ],
+    "2KI 7:6": [
+      {
+        "sourceRef": "2KI 7:6",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "2KI 7:16": [
+      {
+        "sourceRef": "2KI 7:16",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      },
+      {
+        "sourceRef": "2KI 7:16",
+        "text": "A shekel is about 10 grams or about 0.35 ounces. In this context, it was probably a silver coin weighing that much."
+      }
+    ],
+    "2KI 7:18": [
+      {
+        "sourceRef": "2KI 7:18",
+        "text": "1 seah is about 7 liters or 1.9 gallons or 0.8 pecks"
+      },
+      {
+        "sourceRef": "2KI 7:18",
+        "text": "A shekel is about 10 grams or about 0.35 ounces. In this context, it was probably a silver coin weighing that much."
+      }
+    ],
+    "2KI 9:8": [
+      {
+        "sourceRef": "2KI 9:8",
+        "text": "or, male"
+      }
+    ],
+    "2KI 14:13": [
+      {
+        "sourceRef": "2KI 14:13",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "2KI 15:19": [
+      {
+        "sourceRef": "2KI 15:19",
+        "text": "A talent is about 30 kilograms or 66 pounds, so 1000 talents is about 30 metric tons"
+      }
+    ],
+    "2KI 15:20": [
+      {
+        "sourceRef": "2KI 15:20",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 50 shekels was about 0.5 kilograms or 1.1 pounds."
+      }
+    ],
+    "2KI 17:27": [
+      {
+        "sourceRef": "2KI 17:27",
+        "text": "Hebrew: them"
+      }
+    ],
+    "2KI 18:14": [
+      {
+        "sourceRef": "2KI 18:14",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "2KI 23:24": [
+      {
+        "sourceRef": "2KI 23:24",
+        "text": "teraphim were household idols."
+      }
+    ],
+    "2KI 23:33": [
+      {
+        "sourceRef": "2KI 23:33",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "2KI 25:17": [
+      {
+        "sourceRef": "2KI 25:17",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "1CH 2:3": [
+      {
+        "sourceRef": "1CH 2:3",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "1CH 4:9": [
+      {
+        "sourceRef": "1CH 4:9",
+        "text": "“Jabez” sounds similar to the Hebrew word for “pain”."
+      }
+    ],
+    "1CH 4:10": [
+      {
+        "sourceRef": "1CH 4:10",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "1CH 4:13": [
+      {
+        "sourceRef": "1CH 4:13",
+        "text": "Greek and Vulgate add “and Meonothai”"
+      }
+    ],
+    "1CH 7:23": [
+      {
+        "sourceRef": "1CH 7:23",
+        "text": "“Beriah” is similar to the Hebrew word for “misfortune”."
+      }
+    ],
+    "1CH 9:1": [
+      {
+        "sourceRef": "1CH 9:1",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "1CH 11:23": [
+      {
+        "sourceRef": "1CH 11:23",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters. Therefore this Egyptian was about 7 feet and 6 inches or 2.28 meters tall."
+      }
+    ],
+    "1CH 14:11": [
+      {
+        "sourceRef": "1CH 14:11",
+        "text": "“Baal Perazim” means “The Lord who breaks out”."
+      }
+    ],
+    "1CH 16:13": [
+      {
+        "sourceRef": "1CH 16:13",
+        "text": "or, seed"
+      }
+    ],
+    "1CH 19:6": [
+      {
+        "sourceRef": "1CH 19:6",
+        "text": "A talent is about 30 kilograms or 66 pounds, so 1000 talents is about 30 metric tons"
+      }
+    ],
+    "1CH 19:16": [
+      {
+        "sourceRef": "1CH 19:16",
+        "text": "or, the Euphrates River"
+      }
+    ],
+    "1CH 20:2": [
+      {
+        "sourceRef": "1CH 20:2",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "1CH 21:25": [
+      {
+        "sourceRef": "1CH 21:25",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 600 shekels was about 6 kilograms or about 192 Troy ounces."
+      }
+    ],
+    "1CH 22:14": [
+      {
+        "sourceRef": "1CH 22:14",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 100,000 talents is about 3 metric tons"
+      },
+      {
+        "sourceRef": "1CH 22:14",
+        "text": "about 30,000 metric tons"
+      }
+    ],
+    "1CH 29:4": [
+      {
+        "sourceRef": "1CH 29:4",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 3000 talents is about 90 metric tons"
+      },
+      {
+        "sourceRef": "1CH 29:4",
+        "text": "about 210 metric tons"
+      }
+    ],
+    "1CH 29:7": [
+      {
+        "sourceRef": "1CH 29:7",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 5000 talents is about 150 metric tons"
+      },
+      {
+        "sourceRef": "1CH 29:7",
+        "text": "a daric was a gold coin issued by a Persian king, weighing about 8.4 grams or about 0.27 troy ounces each."
+      }
+    ],
+    "2CH 1:1": [
+      {
+        "sourceRef": "2CH 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      },
+      {
+        "sourceRef": "2CH 1:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "2CH 1:17": [
+      {
+        "sourceRef": "2CH 1:17",
+        "text": "The pieces of silver were probably shekels, so 600 pieces would be about 13.2 pounds or 6 kilograms of silver, and 150 would be about 3.3 pounds or 1.5 kilograms of silver."
+      },
+      {
+        "sourceRef": "2CH 1:17",
+        "text": "or, Aramean"
+      }
+    ],
+    "2CH 2:4": [
+      {
+        "sourceRef": "2CH 2:4",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "2CH 2:10": [
+      {
+        "sourceRef": "2CH 2:10",
+        "text": "1 cor is the same as a homer, or about 55.9 U. S. gallons (liquid) or 211 liters or 6 bushels, so 20,000 cors of wheat would weigh about 545 metric tons"
+      },
+      {
+        "sourceRef": "2CH 2:10",
+        "text": "1 bath is one tenth of a cor, or about 5.6 U. S. gallons or 21 liters or 2.4 pecks. 20,000 baths of barley would weigh about 262 metric tons."
+      }
+    ],
+    "2CH 2:13": [
+      {
+        "sourceRef": "2CH 2:13",
+        "text": "or, Huram, my father"
+      }
+    ],
+    "2CH 3:3": [
+      {
+        "sourceRef": "2CH 3:3",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "2CH 3:8": [
+      {
+        "sourceRef": "2CH 3:8",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 600 talents is about 18 metric tons"
+      }
+    ],
+    "2CH 3:9": [
+      {
+        "sourceRef": "2CH 3:9",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 50 shekels was about 0.5 kilograms or about 16 Troy ounces."
+      }
+    ],
+    "2CH 4:1": [
+      {
+        "sourceRef": "2CH 4:1",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "2CH 4:2": [
+      {
+        "sourceRef": "2CH 4:2",
+        "text": "or, pool, or, reservoir"
+      }
+    ],
+    "2CH 4:5": [
+      {
+        "sourceRef": "2CH 4:5",
+        "text": "A bath is about 5.6 U. S. gallons or 21.1 liters, so 3,000 baths is about 16,800 gallons or 63.3 kiloliters."
+      }
+    ],
+    "2CH 4:16": [
+      {
+        "sourceRef": "2CH 4:16",
+        "text": "“abi” means “his father”"
+      }
+    ],
+    "2CH 6:13": [
+      {
+        "sourceRef": "2CH 6:13",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "2CH 8:13": [
+      {
+        "sourceRef": "2CH 8:13",
+        "text": "or, feast of tents (Sukkot)"
+      }
+    ],
+    "2CH 8:18": [
+      {
+        "sourceRef": "2CH 8:18",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 450 talents is about 13.5 metric tons"
+      }
+    ],
+    "2CH 9:4": [
+      {
+        "sourceRef": "2CH 9:4",
+        "text": "or, she was breathless."
+      }
+    ],
+    "2CH 9:9": [
+      {
+        "sourceRef": "2CH 9:9",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 120 talents is about 3.6 metric tons"
+      }
+    ],
+    "2CH 9:10": [
+      {
+        "sourceRef": "2CH 9:10",
+        "text": "possibly Indian sandalwood, which has nice grain and a pleasant scent and is good for woodworking"
+      }
+    ],
+    "2CH 9:13": [
+      {
+        "sourceRef": "2CH 9:13",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces, so 666 talents is about 20 metric tons"
+      }
+    ],
+    "2CH 9:15": [
+      {
+        "sourceRef": "2CH 9:15",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 600 shekels was about 6 kilograms or about 192 Troy ounces."
+      }
+    ],
+    "2CH 9:16": [
+      {
+        "sourceRef": "2CH 9:16",
+        "text": "A shekel is about 10 grams or about 0.32 Troy ounces, so 300 shekels was about 3 kilograms or about 96 Troy ounces."
+      }
+    ],
+    "2CH 20:1": [
+      {
+        "sourceRef": "2CH 20:1",
+        "text": "The LXX reads Meunites. Heb. reads Ammonites."
+      }
+    ],
+    "2CH 20:7": [
+      {
+        "sourceRef": "2CH 20:7",
+        "text": "or, seed"
+      }
+    ],
+    "2CH 20:26": [
+      {
+        "sourceRef": "2CH 20:26",
+        "text": "“Beracah” means “blessing”."
+      }
+    ],
+    "2CH 23:3": [
+      {
+        "sourceRef": "2CH 23:3",
+        "text": "Hebrew He"
+      }
+    ],
+    "2CH 25:6": [
+      {
+        "sourceRef": "2CH 25:6",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      }
+    ],
+    "2CH 25:9": [
+      {
+        "sourceRef": "2CH 25:9",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      }
+    ],
+    "2CH 25:23": [
+      {
+        "sourceRef": "2CH 25:23",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters, so 400 cubits is about 200 yards or 184 meters."
+      }
+    ],
+    "2CH 27:5": [
+      {
+        "sourceRef": "2CH 27:5",
+        "text": "A talent is about 30 kilograms or 66 pounds"
+      },
+      {
+        "sourceRef": "2CH 27:5",
+        "text": "1 cor is the same as a homer, or about 55.9 U. S. gallons (liquid) or 211 liters or 6 bushels. 10,000 cors of wheat would weigh about 1,640 metric tons."
+      },
+      {
+        "sourceRef": "2CH 27:5",
+        "text": "10,000 cors of barley would weigh about 1,310 metric tons."
+      }
+    ],
+    "2CH 32:21": [
+      {
+        "sourceRef": "2CH 32:21",
+        "text": "i.e., his own sons"
+      }
+    ],
+    "2CH 33:19": [
+      {
+        "sourceRef": "2CH 33:19",
+        "text": "or, the seers"
+      }
+    ],
+    "2CH 36:2": [
+      {
+        "sourceRef": "2CH 36:2",
+        "text": "Joahaz is a variant of Jehoahaz."
+      }
+    ],
+    "2CH 36:3": [
+      {
+        "sourceRef": "2CH 36:3",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "2CH 36:4": [
+      {
+        "sourceRef": "2CH 36:4",
+        "text": "Joahaz is a variant of Jehoahaz."
+      }
+    ],
+    "EZR 1:1": [
+      {
+        "sourceRef": "EZR 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "EZR 1:2": [
+      {
+        "sourceRef": "EZR 1:2",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "EZR 2:59": [
+      {
+        "sourceRef": "EZR 2:59",
+        "text": "or, seed"
+      }
+    ],
+    "EZR 2:69": [
+      {
+        "sourceRef": "EZR 2:69",
+        "text": "a daric was a gold coin issued by a Persian king, weighing about 8.4 grams or about 0.27 troy ounces each."
+      },
+      {
+        "sourceRef": "EZR 2:69",
+        "text": "A mina is about 600 grams or 1.3 U. S. pounds, so 5,000 minas is about 3 metric tons."
+      }
+    ],
+    "EZR 6:3": [
+      {
+        "sourceRef": "EZR 6:3",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EZR 7:22": [
+      {
+        "sourceRef": "EZR 7:22",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      },
+      {
+        "sourceRef": "EZR 7:22",
+        "text": "1 cor is the same as a homer, or about 55.9 U. S. gallons (liquid) or 211 liters or 6 bushels."
+      },
+      {
+        "sourceRef": "EZR 7:22",
+        "text": "1 bath is one tenth of a cor, or about 5.6 U. S. gallons or 21 liters or 2.4 pecks. 100 baths would be about 2,100 liters."
+      }
+    ],
+    "EZR 8:26": [
+      {
+        "sourceRef": "EZR 8:26",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "EZR 8:27": [
+      {
+        "sourceRef": "EZR 8:27",
+        "text": "a daric was a gold coin issued by a Persian king, weighing about 8.4 grams or about 0.27 troy ounces each."
+      }
+    ],
+    "EZR 9:15": [
+      {
+        "sourceRef": "EZR 9:15",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "NEH 1:4": [
+      {
+        "sourceRef": "NEH 1:4",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "NEH 1:5": [
+      {
+        "sourceRef": "NEH 1:5",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "NEH 1:11": [
+      {
+        "sourceRef": "NEH 1:11",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "NEH 3:13": [
+      {
+        "sourceRef": "NEH 3:13",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "NEH 5:5": [
+      {
+        "sourceRef": "NEH 5:5",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "NEH 5:15": [
+      {
+        "sourceRef": "NEH 5:15",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "NEH 7:61": [
+      {
+        "sourceRef": "NEH 7:61",
+        "text": "or, seed"
+      }
+    ],
+    "NEH 7:70": [
+      {
+        "sourceRef": "NEH 7:70",
+        "text": "a daric was a gold coin issued by a Persian king, weighing about 8.4 grams or about 0.27 troy ounces each."
+      }
+    ],
+    "NEH 7:71": [
+      {
+        "sourceRef": "NEH 7:71",
+        "text": "A mina is about 600 grams or 1.3 U. S. pounds, so 2,200 minas is about 1.3 metric tons."
+      }
+    ],
+    "NEH 8:15": [
+      {
+        "sourceRef": "NEH 8:15",
+        "text": "or, booths"
+      }
+    ],
+    "NEH 8:16": [
+      {
+        "sourceRef": "NEH 8:16",
+        "text": "or, booths"
+      }
+    ],
+    "NEH 8:17": [
+      {
+        "sourceRef": "NEH 8:17",
+        "text": "or, booths"
+      }
+    ],
+    "NEH 10:32": [
+      {
+        "sourceRef": "NEH 10:32",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "EST 3:9": [
+      {
+        "sourceRef": "EST 3:9",
+        "text": "A talent is about 30 kilograms or 66 pounds or 965 Troy ounces"
+      }
+    ],
+    "EST 5:14": [
+      {
+        "sourceRef": "EST 5:14",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EST 6:5": [
+      {
+        "sourceRef": "EST 6:5",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "EST 7:9": [
+      {
+        "sourceRef": "EST 7:9",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EST 9:26": [
+      {
+        "sourceRef": "EST 9:26",
+        "text": "Purim is the Hebrew plural for pur, which means lot."
+      }
+    ],
+    "EST 9:28": [
+      {
+        "sourceRef": "EST 9:28",
+        "text": "or, seed"
+      }
+    ],
+    "JOB 1:1": [
+      {
+        "sourceRef": "JOB 1:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JOB 1:6": [
+      {
+        "sourceRef": "JOB 1:6",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JOB 1:12": [
+      {
+        "sourceRef": "JOB 1:12",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JOB 5:25": [
+      {
+        "sourceRef": "JOB 5:25",
+        "text": "or, seed"
+      }
+    ],
+    "JOB 7:9": [
+      {
+        "sourceRef": "JOB 7:9",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 11:8": [
+      {
+        "sourceRef": "JOB 11:8",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 14:13": [
+      {
+        "sourceRef": "JOB 14:13",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 17:13": [
+      {
+        "sourceRef": "JOB 17:13",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 17:16": [
+      {
+        "sourceRef": "JOB 17:16",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 21:13": [
+      {
+        "sourceRef": "JOB 21:13",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 24:19": [
+      {
+        "sourceRef": "JOB 24:19",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOB 26:6": [
+      {
+        "sourceRef": "JOB 26:6",
+        "text": "Sheol is the place of the dead."
+      },
+      {
+        "sourceRef": "JOB 26:6",
+        "text": "Abaddon means Destroyer."
+      }
+    ],
+    "JOB 28:16": [
+      {
+        "sourceRef": "JOB 28:16",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "JOB 28:28": [
+      {
+        "sourceRef": "JOB 28:28",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "JOB 32:8": [
+      {
+        "sourceRef": "JOB 32:8",
+        "text": "or, breath"
+      }
+    ],
+    "JOB 41:1": [
+      {
+        "sourceRef": "JOB 41:1",
+        "text": "Leviathan is a name for a crocodile or similar creature."
+      }
+    ],
+    "JOB 42:11": [
+      {
+        "sourceRef": "JOB 42:11",
+        "text": "literally, kesitah, a unit of money, probably silver"
+      }
+    ],
+    "PSA 1:2": [
+      {
+        "sourceRef": "PSA 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 2:2": [
+      {
+        "sourceRef": "PSA 2:2",
+        "text": "The word “Anointed” is the same as the word for “Messiah” or “Christ”"
+      }
+    ],
+    "PSA 2:4": [
+      {
+        "sourceRef": "PSA 2:4",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "PSA 2:12": [
+      {
+        "sourceRef": "PSA 2:12",
+        "text": "or, Kiss the son"
+      }
+    ],
+    "PSA 3:2": [
+      {
+        "sourceRef": "PSA 3:2",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "PSA 6:5": [
+      {
+        "sourceRef": "PSA 6:5",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 7:14": [
+      {
+        "sourceRef": "PSA 7:14",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "PSA 8:5": [
+      {
+        "sourceRef": "PSA 8:5",
+        "text": "Hebrew: Elohim. The word Elohim, used here, usually means “God”, but can also mean “gods”, “princes”, or “angels”. The Septuagint reads “angels” here. See also the quote from the Septuagint in Hebrews 2:7."
+      }
+    ],
+    "PSA 9:17": [
+      {
+        "sourceRef": "PSA 9:17",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 16:10": [
+      {
+        "sourceRef": "PSA 16:10",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 18:5": [
+      {
+        "sourceRef": "PSA 18:5",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 18:50": [
+      {
+        "sourceRef": "PSA 18:50",
+        "text": "or, seed"
+      }
+    ],
+    "PSA 22:16": [
+      {
+        "sourceRef": "PSA 22:16",
+        "text": "So Dead Sea Scrolls. Masoretic Text reads, “Like a lion, they pin my hands and feet.”"
+      }
+    ],
+    "PSA 30:3": [
+      {
+        "sourceRef": "PSA 30:3",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 31:17": [
+      {
+        "sourceRef": "PSA 31:17",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 34:1": [
+      {
+        "sourceRef": "PSA 34:1",
+        "text": "Psalm 34 is an acrostic poem, with each verse starting with a letter of the alphabet (ordered from Alef to Tav)."
+      }
+    ],
+    "PSA 42:1": [
+      {
+        "sourceRef": "PSA 42:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "PSA 42:8": [
+      {
+        "sourceRef": "PSA 42:8",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 44:23": [
+      {
+        "sourceRef": "PSA 44:23",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "PSA 46:1": [
+      {
+        "sourceRef": "PSA 46:0",
+        "text": "Alamoth is a musical term."
+      }
+    ],
+    "PSA 49:14": [
+      {
+        "sourceRef": "PSA 49:14",
+        "text": "Sheol is the place of the dead."
+      },
+      {
+        "sourceRef": "PSA 49:14",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 49:15": [
+      {
+        "sourceRef": "PSA 49:15",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 55:15": [
+      {
+        "sourceRef": "PSA 55:15",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 68:4": [
+      {
+        "sourceRef": "PSA 68:4",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 68:16": [
+      {
+        "sourceRef": "PSA 68:16",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 68:18": [
+      {
+        "sourceRef": "PSA 68:18",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 68:20": [
+      {
+        "sourceRef": "PSA 68:20",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 73:1": [
+      {
+        "sourceRef": "PSA 73:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "PSA 73:20": [
+      {
+        "sourceRef": "PSA 73:20",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "PSA 73:28": [
+      {
+        "sourceRef": "PSA 73:28",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 83:18": [
+      {
+        "sourceRef": "PSA 83:18",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 86:13": [
+      {
+        "sourceRef": "PSA 86:13",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 87:4": [
+      {
+        "sourceRef": "PSA 87:4",
+        "text": "Rahab is a reference to Egypt."
+      }
+    ],
+    "PSA 88:3": [
+      {
+        "sourceRef": "PSA 88:3",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 89:8": [
+      {
+        "sourceRef": "PSA 89:8",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      },
+      {
+        "sourceRef": "PSA 89:8",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 89:48": [
+      {
+        "sourceRef": "PSA 89:48",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 90:1": [
+      {
+        "sourceRef": "PSA 90:0",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      },
+      {
+        "sourceRef": "PSA 90:1",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "PSA 90:13": [
+      {
+        "sourceRef": "PSA 90:13",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 94:1": [
+      {
+        "sourceRef": "PSA 94:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 94:7": [
+      {
+        "sourceRef": "PSA 94:7",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 94:12": [
+      {
+        "sourceRef": "PSA 94:12",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 97:7": [
+      {
+        "sourceRef": "PSA 97:7",
+        "text": "LXX reads “angels” instead of “gods”."
+      }
+    ],
+    "PSA 102:1": [
+      {
+        "sourceRef": "PSA 102:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 102:18": [
+      {
+        "sourceRef": "PSA 102:18",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 104:1": [
+      {
+        "sourceRef": "PSA 104:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 104:4": [
+      {
+        "sourceRef": "PSA 104:4",
+        "text": "or, angels"
+      }
+    ],
+    "PSA 104:35": [
+      {
+        "sourceRef": "PSA 104:35",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      },
+      {
+        "sourceRef": "PSA 104:35",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 105:1": [
+      {
+        "sourceRef": "PSA 105:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 105:45": [
+      {
+        "sourceRef": "PSA 105:45",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 106:1": [
+      {
+        "sourceRef": "PSA 106:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 106:48": [
+      {
+        "sourceRef": "PSA 106:48",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 107:1": [
+      {
+        "sourceRef": "PSA 107:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PSA 107:11": [
+      {
+        "sourceRef": "PSA 107:11",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "PSA 109:21": [
+      {
+        "sourceRef": "PSA 109:21",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "PSA 111:1": [
+      {
+        "sourceRef": "PSA 111:1",
+        "text": "Hebrew: יה Yah. Psalm 111 is an acrostic poem, with each verse after the initial “Praise the LORD!” starting with a letter of the alphabet (ordered from Alef to Tav)."
+      },
+      {
+        "sourceRef": "PSA 111:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 112:1": [
+      {
+        "sourceRef": "PSA 112:1",
+        "text": "Hebrew: יה Yah. Psalm 112 is an acrostic poem, with each verse after the initial “Praise the LORD!” starting with a letter of the alphabet (ordered from Alef to Tav)."
+      },
+      {
+        "sourceRef": "PSA 112:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 113:1": [
+      {
+        "sourceRef": "PSA 113:1",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 113:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה‎ Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 113:9": [
+      {
+        "sourceRef": "PSA 113:9",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 115:1": [
+      {
+        "sourceRef": "PSA 115:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 115:17": [
+      {
+        "sourceRef": "PSA 115:17",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 115:18": [
+      {
+        "sourceRef": "PSA 115:18",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 115:18",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 116:1": [
+      {
+        "sourceRef": "PSA 116:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 116:3": [
+      {
+        "sourceRef": "PSA 116:3",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 116:19": [
+      {
+        "sourceRef": "PSA 116:19",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 117:1": [
+      {
+        "sourceRef": "PSA 117:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 117:2": [
+      {
+        "sourceRef": "PSA 117:2",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 118:1": [
+      {
+        "sourceRef": "PSA 118:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 118:5": [
+      {
+        "sourceRef": "PSA 118:5",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 118:5",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 118:14": [
+      {
+        "sourceRef": "PSA 118:14",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 118:18": [
+      {
+        "sourceRef": "PSA 118:18",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 118:19": [
+      {
+        "sourceRef": "PSA 118:19",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 118:22": [
+      {
+        "sourceRef": "PSA 118:22",
+        "text": "Literally, head of the corner"
+      }
+    ],
+    "PSA 130:1": [
+      {
+        "sourceRef": "PSA 130:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 130:3": [
+      {
+        "sourceRef": "PSA 130:3",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 135:1": [
+      {
+        "sourceRef": "PSA 135:1",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 135:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 135:3": [
+      {
+        "sourceRef": "PSA 135:3",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 135:4": [
+      {
+        "sourceRef": "PSA 135:4",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 135:21": [
+      {
+        "sourceRef": "PSA 135:21",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 138:1": [
+      {
+        "sourceRef": "PSA 138:1",
+        "text": "The word elohim, used here, usually means “God” but can also mean “gods”, “princes”, or “angels”."
+      }
+    ],
+    "PSA 139:8": [
+      {
+        "sourceRef": "PSA 139:8",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 141:7": [
+      {
+        "sourceRef": "PSA 141:7",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PSA 145:1": [
+      {
+        "sourceRef": "PSA 145:0",
+        "text": "This is an acrostic psalm, with every verse (including the second half of verse 13) starting with a consecutive letter of the Hebrew alphabet."
+      }
+    ],
+    "PSA 145:13": [
+      {
+        "sourceRef": "PSA 145:13",
+        "text": "Some manuscripts omit these last two lines."
+      }
+    ],
+    "PSA 146:1": [
+      {
+        "sourceRef": "PSA 146:1",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 146:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 146:10": [
+      {
+        "sourceRef": "PSA 146:10",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 147:1": [
+      {
+        "sourceRef": "PSA 147:1",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 147:2": [
+      {
+        "sourceRef": "PSA 147:2",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 147:20": [
+      {
+        "sourceRef": "PSA 147:20",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 148:1": [
+      {
+        "sourceRef": "PSA 148:1",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 148:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 148:14": [
+      {
+        "sourceRef": "PSA 148:14",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 149:1": [
+      {
+        "sourceRef": "PSA 149:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "PSA 149:9": [
+      {
+        "sourceRef": "PSA 149:9",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 150:1": [
+      {
+        "sourceRef": "PSA 150:1",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PSA 150:6": [
+      {
+        "sourceRef": "PSA 150:6",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "PSA 150:6",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "PRO 1:7": [
+      {
+        "sourceRef": "PRO 1:7",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "PRO 1:12": [
+      {
+        "sourceRef": "PRO 1:12",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 1:23": [
+      {
+        "sourceRef": "PRO 1:23",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "PRO 2:5": [
+      {
+        "sourceRef": "PRO 2:5",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "PRO 5:5": [
+      {
+        "sourceRef": "PRO 5:5",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 7:27": [
+      {
+        "sourceRef": "PRO 7:27",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 9:18": [
+      {
+        "sourceRef": "PRO 9:18",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 11:21": [
+      {
+        "sourceRef": "PRO 11:21",
+        "text": "or, seed"
+      }
+    ],
+    "PRO 15:11": [
+      {
+        "sourceRef": "PRO 15:11",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 15:24": [
+      {
+        "sourceRef": "PRO 15:24",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 23:14": [
+      {
+        "sourceRef": "PRO 23:14",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 27:20": [
+      {
+        "sourceRef": "PRO 27:20",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 30:16": [
+      {
+        "sourceRef": "PRO 30:16",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "PRO 31:10": [
+      {
+        "sourceRef": "PRO 31:10",
+        "text": "Proverbs 31:10-31 form an acrostic, with each verse starting with each letter of the Hebrew alphabet, in order."
+      }
+    ],
+    "ECC 1:10": [
+      {
+        "sourceRef": "ECC 1:10",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "ECC 1:13": [
+      {
+        "sourceRef": "ECC 1:13",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "ECC 9:10": [
+      {
+        "sourceRef": "ECC 9:10",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "SOL 1:15": [
+      {
+        "sourceRef": "SOL 1:15",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "SOL 8:6": [
+      {
+        "sourceRef": "SOL 8:6",
+        "text": "Sheol is the place of the dead."
+      },
+      {
+        "sourceRef": "SOL 8:6",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "SOL 8:11": [
+      {
+        "sourceRef": "SOL 8:11",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 1000 shekels is about 10 kilograms or about 22 pounds."
+      }
+    ],
+    "ISA 1:2": [
+      {
+        "sourceRef": "ISA 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 1:4": [
+      {
+        "sourceRef": "ISA 1:4",
+        "text": "or, seed"
+      }
+    ],
+    "ISA 1:10": [
+      {
+        "sourceRef": "ISA 1:10",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "ISA 1:24": [
+      {
+        "sourceRef": "ISA 1:24",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "ISA 1:25": [
+      {
+        "sourceRef": "ISA 1:25",
+        "text": "tin is a metal that is separated from silver during the refining and purification process."
+      }
+    ],
+    "ISA 3:1": [
+      {
+        "sourceRef": "ISA 3:1",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      },
+      {
+        "sourceRef": "ISA 3:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 3:8": [
+      {
+        "sourceRef": "ISA 3:8",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 3:15": [
+      {
+        "sourceRef": "ISA 3:15",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 5:10": [
+      {
+        "sourceRef": "ISA 5:10",
+        "text": "literally, ten yokes, or the amount of land that ten yokes of oxen can plow in one day, which is about 10 acres or 4 hectares."
+      },
+      {
+        "sourceRef": "ISA 5:10",
+        "text": "1 bath is about 22 liters or 5.8 U. S. gallons"
+      },
+      {
+        "sourceRef": "ISA 5:10",
+        "text": "1 homer is about 220 liters or 6 bushels"
+      },
+      {
+        "sourceRef": "ISA 5:10",
+        "text": "1 ephah is about 22 liters or 0.6 bushels or about 2 pecks—only one tenth of what was sown."
+      }
+    ],
+    "ISA 5:14": [
+      {
+        "sourceRef": "ISA 5:14",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 7:14": [
+      {
+        "sourceRef": "ISA 7:14",
+        "text": "“Immanuel” means “God with us”."
+      }
+    ],
+    "ISA 7:23": [
+      {
+        "sourceRef": "ISA 7:23",
+        "text": "A shekel is about 10 grams or about 0.35 ounces, so 1000 shekels is about 10 kilograms or 22 pounds."
+      }
+    ],
+    "ISA 8:1": [
+      {
+        "sourceRef": "ISA 8:1",
+        "text": "“Maher Shalal Hash Baz” means “quick to the plunder, swift to the prey”."
+      }
+    ],
+    "ISA 10:16": [
+      {
+        "sourceRef": "ISA 10:16",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 10:20": [
+      {
+        "sourceRef": "ISA 10:20",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 10:23": [
+      {
+        "sourceRef": "ISA 10:23",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 12:1": [
+      {
+        "sourceRef": "ISA 12:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "ISA 12:2": [
+      {
+        "sourceRef": "ISA 12:2",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "ISA 12:2",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "ISA 14:9": [
+      {
+        "sourceRef": "ISA 14:9",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 14:11": [
+      {
+        "sourceRef": "ISA 14:11",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 14:15": [
+      {
+        "sourceRef": "ISA 14:15",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 19:4": [
+      {
+        "sourceRef": "ISA 19:4",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 22:5": [
+      {
+        "sourceRef": "ISA 22:5",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 22:12": [
+      {
+        "sourceRef": "ISA 22:12",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 22:14": [
+      {
+        "sourceRef": "ISA 22:14",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 25:6": [
+      {
+        "sourceRef": "ISA 25:6",
+        "text": "literally, fat things"
+      }
+    ],
+    "ISA 26:4": [
+      {
+        "sourceRef": "ISA 26:4",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      },
+      {
+        "sourceRef": "ISA 26:4",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "ISA 28:15": [
+      {
+        "sourceRef": "ISA 28:15",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 28:18": [
+      {
+        "sourceRef": "ISA 28:18",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 28:22": [
+      {
+        "sourceRef": "ISA 28:22",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ISA 29:2": [
+      {
+        "sourceRef": "ISA 29:2",
+        "text": "or, Ariel"
+      }
+    ],
+    "ISA 34:14": [
+      {
+        "sourceRef": "ISA 34:14",
+        "text": "literally, lilith, which could also be a night demon or night monster"
+      }
+    ],
+    "ISA 38:1": [
+      {
+        "sourceRef": "ISA 38:1",
+        "text": "LORD or GOD in all caps is from the Hebrew יהוה Yahweh except when otherwise noted as being from the short form יה Yah."
+      }
+    ],
+    "ISA 38:10": [
+      {
+        "sourceRef": "ISA 38:10",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 38:11": [
+      {
+        "sourceRef": "ISA 38:11",
+        "text": "Hebrew: יה Yah"
+      },
+      {
+        "sourceRef": "ISA 38:11",
+        "text": "Hebrew: יה Yah"
+      }
+    ],
+    "ISA 38:18": [
+      {
+        "sourceRef": "ISA 38:18",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 45:5": [
+      {
+        "sourceRef": "ISA 45:5",
+        "text": "or, equip"
+      }
+    ],
+    "ISA 52:15": [
+      {
+        "sourceRef": "ISA 52:15",
+        "text": "or, sprinkle"
+      }
+    ],
+    "ISA 53:11": [
+      {
+        "sourceRef": "ISA 53:11",
+        "text": "So read the Dead Sea Scrolls and Septuagint. Masoretic Text omits “the light”."
+      }
+    ],
+    "ISA 57:9": [
+      {
+        "sourceRef": "ISA 57:9",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "ISA 61:1": [
+      {
+        "sourceRef": "ISA 61:1",
+        "text": "LXX and DSS add: recovery of sight to the blind"
+      }
+    ],
+    "ISA 62:4": [
+      {
+        "sourceRef": "ISA 62:4",
+        "text": "Hephzibah means “I delight in her”."
+      },
+      {
+        "sourceRef": "ISA 62:4",
+        "text": "Beulah means “married”"
+      }
+    ],
+    "JER 1:2": [
+      {
+        "sourceRef": "JER 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JER 1:6": [
+      {
+        "sourceRef": "JER 1:6",
+        "text": "The word translated “Lord” is “Adonai.”"
+      },
+      {
+        "sourceRef": "JER 1:6",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JER 2:17": [
+      {
+        "sourceRef": "JER 2:17",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JER 2:18": [
+      {
+        "sourceRef": "JER 2:18",
+        "text": "i.e., the Euphrates River"
+      }
+    ],
+    "JER 2:19": [
+      {
+        "sourceRef": "JER 2:19",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JER 7:15": [
+      {
+        "sourceRef": "JER 7:15",
+        "text": "or, seed"
+      }
+    ],
+    "JER 20:3": [
+      {
+        "sourceRef": "JER 20:3",
+        "text": "“Magormissabib” means “surrounded by terror”"
+      }
+    ],
+    "JER 32:9": [
+      {
+        "sourceRef": "JER 32:9",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "JER 46:10": [
+      {
+        "sourceRef": "JER 46:10",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JER 48:1": [
+      {
+        "sourceRef": "JER 48:1",
+        "text": "or, The stronghold"
+      }
+    ],
+    "JER 50:25": [
+      {
+        "sourceRef": "JER 50:25",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JER 52:21": [
+      {
+        "sourceRef": "JER 52:21",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "JER 52:22": [
+      {
+        "sourceRef": "JER 52:22",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "LAM 1:5": [
+      {
+        "sourceRef": "LAM 1:5",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "LAM 1:14": [
+      {
+        "sourceRef": "LAM 1:14",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "LAM 3:41": [
+      {
+        "sourceRef": "LAM 3:41",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "EZE 1:1": [
+      {
+        "sourceRef": "EZE 1:1",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "EZE 1:3": [
+      {
+        "sourceRef": "EZE 1:3",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "EZE 1:4": [
+      {
+        "sourceRef": "EZE 1:4",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "EZE 1:26": [
+      {
+        "sourceRef": "EZE 1:26",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "EZE 2:4": [
+      {
+        "sourceRef": "EZE 2:4",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "EZE 3:7": [
+      {
+        "sourceRef": "EZE 3:7",
+        "text": "Literally, have a hard forehead"
+      }
+    ],
+    "EZE 4:10": [
+      {
+        "sourceRef": "EZE 4:10",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "EZE 4:11": [
+      {
+        "sourceRef": "EZE 4:11",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "EZE 10:1": [
+      {
+        "sourceRef": "EZE 10:1",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "EZE 17:13": [
+      {
+        "sourceRef": "EZE 17:13",
+        "text": "or, seed"
+      }
+    ],
+    "EZE 20:29": [
+      {
+        "sourceRef": "EZE 20:29",
+        "text": "“Bamah” means “High Place”."
+      }
+    ],
+    "EZE 21:6": [
+      {
+        "sourceRef": "EZE 21:6",
+        "text": "literally, the breaking of your thighs"
+      }
+    ],
+    "EZE 21:21": [
+      {
+        "sourceRef": "EZE 21:21",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "EZE 22:7": [
+      {
+        "sourceRef": "EZE 22:7",
+        "text": "Literally, made light of father and mother."
+      }
+    ],
+    "EZE 28:13": [
+      {
+        "sourceRef": "EZE 28:13",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "EZE 31:15": [
+      {
+        "sourceRef": "EZE 31:15",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "EZE 31:16": [
+      {
+        "sourceRef": "EZE 31:16",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "EZE 32:21": [
+      {
+        "sourceRef": "EZE 32:21",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "EZE 40:5": [
+      {
+        "sourceRef": "EZE 40:5",
+        "text": "A normal cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters. A handbreadth is about 4.3 inches or 11 centimeters, so the long cubit described here would be about 22.3 inches or 57 centimeters long. Thus, a 6 long cubit measuring reed would have been about 3 yards 26.6 inches or about 3.42 meters long."
+      }
+    ],
+    "EZE 41:2": [
+      {
+        "sourceRef": "EZE 41:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EZE 42:2": [
+      {
+        "sourceRef": "EZE 42:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EZE 43:13": [
+      {
+        "sourceRef": "EZE 43:13",
+        "text": "A normal cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters. A hand width is about 4.3 inches or 11 cm."
+      },
+      {
+        "sourceRef": "EZE 43:13",
+        "text": "A span is the length from the tip of a man’s thumb to the tip of his little finger when his hand is stretched out (about half a cubit, or 9 inches, or 22.8 cm.)"
+      }
+    ],
+    "EZE 45:2": [
+      {
+        "sourceRef": "EZE 45:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EZE 45:10": [
+      {
+        "sourceRef": "EZE 45:10",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "EZE 45:11": [
+      {
+        "sourceRef": "EZE 45:11",
+        "text": "1 homer is about 220 liters or 6 bushels"
+      }
+    ],
+    "EZE 45:12": [
+      {
+        "sourceRef": "EZE 45:12",
+        "text": "A shekel is about 10 grams or about 0.35 ounces."
+      },
+      {
+        "sourceRef": "EZE 45:12",
+        "text": "a gerah is about 0.5 grams or about 7.7 grains"
+      },
+      {
+        "sourceRef": "EZE 45:12",
+        "text": "A mina is about 600 grams or 1.3 U. S. pounds."
+      }
+    ],
+    "EZE 45:14": [
+      {
+        "sourceRef": "EZE 45:14",
+        "text": "1 cor is the same as 1 homer in volume, and is about 211 liters, 55.9 gallons, or 6 bushels. 1 bath is about 21.1 liters, 5.59 gallons, or 2.4 pecks."
+      }
+    ],
+    "EZE 45:24": [
+      {
+        "sourceRef": "EZE 45:24",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "EZE 45:24",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      }
+    ],
+    "EZE 46:5": [
+      {
+        "sourceRef": "EZE 46:5",
+        "text": "A hin is about 6.5 liters or 1.7 gallons."
+      },
+      {
+        "sourceRef": "EZE 46:5",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "EZE 46:11": [
+      {
+        "sourceRef": "EZE 46:11",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "EZE 46:14": [
+      {
+        "sourceRef": "EZE 46:14",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "EZE 46:22": [
+      {
+        "sourceRef": "EZE 46:22",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "EZE 47:3": [
+      {
+        "sourceRef": "EZE 47:3",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "DAN 1:2": [
+      {
+        "sourceRef": "DAN 1:2",
+        "text": "The word translated “Lord” is “Adonai.”"
+      },
+      {
+        "sourceRef": "DAN 1:2",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "DAN 1:3": [
+      {
+        "sourceRef": "DAN 1:3",
+        "text": "or, seed"
+      }
+    ],
+    "DAN 2:31": [
+      {
+        "sourceRef": "DAN 2:31",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "DAN 3:1": [
+      {
+        "sourceRef": "DAN 3:1",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "DAN 3:25": [
+      {
+        "sourceRef": "DAN 3:25",
+        "text": "Or, the Son of God."
+      }
+    ],
+    "DAN 9:2": [
+      {
+        "sourceRef": "DAN 9:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "DAN 9:25": [
+      {
+        "sourceRef": "DAN 9:25",
+        "text": "“Anointed One” can also be translated “Messiah” (same as “Christ”)."
+      }
+    ],
+    "DAN 9:26": [
+      {
+        "sourceRef": "DAN 9:26",
+        "text": "“Anointed One” can also be translated “Messiah” (same as “Christ”)."
+      }
+    ],
+    "DAN 10:4": [
+      {
+        "sourceRef": "DAN 10:4",
+        "text": "or, Tigris River"
+      }
+    ],
+    "HOS 1:1": [
+      {
+        "sourceRef": "HOS 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "HOS 1:6": [
+      {
+        "sourceRef": "HOS 1:6",
+        "text": "Lo-Ruhamah means “not loved”."
+      }
+    ],
+    "HOS 1:7": [
+      {
+        "sourceRef": "HOS 1:7",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "HOS 1:9": [
+      {
+        "sourceRef": "HOS 1:9",
+        "text": "Lo-Ammi means “not my people”."
+      }
+    ],
+    "HOS 2:1": [
+      {
+        "sourceRef": "HOS 2:1",
+        "text": "‘Ammi’ in Hebrew"
+      },
+      {
+        "sourceRef": "HOS 2:1",
+        "text": "‘Ruhamah’ in Hebrew"
+      }
+    ],
+    "HOS 2:6": [
+      {
+        "sourceRef": "HOS 2:6",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "HOS 3:2": [
+      {
+        "sourceRef": "HOS 3:2",
+        "text": "1 homer is about 220 liters or 6 bushels"
+      }
+    ],
+    "HOS 12:14": [
+      {
+        "sourceRef": "HOS 12:14",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "HOS 13:14": [
+      {
+        "sourceRef": "HOS 13:14",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "JOE 1:1": [
+      {
+        "sourceRef": "JOE 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JOE 1:13": [
+      {
+        "sourceRef": "JOE 1:13",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JOE 2:19": [
+      {
+        "sourceRef": "JOE 2:19",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "AMO 1:2": [
+      {
+        "sourceRef": "AMO 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "AMO 1:8": [
+      {
+        "sourceRef": "AMO 1:8",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "AMO 2:8": [
+      {
+        "sourceRef": "AMO 2:8",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "AMO 2:13": [
+      {
+        "sourceRef": "AMO 2:13",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "AMO 8:5": [
+      {
+        "sourceRef": "AMO 8:5",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      },
+      {
+        "sourceRef": "AMO 8:5",
+        "text": "a normal shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "AMO 9:2": [
+      {
+        "sourceRef": "AMO 9:2",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "AMO 9:5": [
+      {
+        "sourceRef": "AMO 9:5",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "OBA 1:1": [
+      {
+        "sourceRef": "OBA 1:1",
+        "text": "The word translated “Lord” is “Adonai.”"
+      },
+      {
+        "sourceRef": "OBA 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "OBA 1:2": [
+      {
+        "sourceRef": "OBA 1:2",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JON 1:1": [
+      {
+        "sourceRef": "JON 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "JON 1:6": [
+      {
+        "sourceRef": "JON 1:6",
+        "text": "or, gods"
+      },
+      {
+        "sourceRef": "JON 1:6",
+        "text": "or, gods"
+      }
+    ],
+    "JON 1:9": [
+      {
+        "sourceRef": "JON 1:9",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "JON 2:2": [
+      {
+        "sourceRef": "JON 2:2",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "MIC 1:1": [
+      {
+        "sourceRef": "MIC 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "MIC 1:2": [
+      {
+        "sourceRef": "MIC 1:2",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "MIC 1:3": [
+      {
+        "sourceRef": "MIC 1:3",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "MIC 1:10": [
+      {
+        "sourceRef": "MIC 1:10",
+        "text": "Beth Ophrah means literally “House of Dust.”"
+      }
+    ],
+    "MIC 3:7": [
+      {
+        "sourceRef": "MIC 3:7",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "MIC 6:10": [
+      {
+        "sourceRef": "MIC 6:10",
+        "text": "An ephah is a measure of volume (about 22 liters or about 2/3 of a bushel), and a short ephah is made smaller than a full ephah for the purpose of cheating customers."
+      }
+    ],
+    "NAH 1:2": [
+      {
+        "sourceRef": "NAH 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      },
+      {
+        "sourceRef": "NAH 1:2",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "NAH 1:15": [
+      {
+        "sourceRef": "NAH 1:15",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "NAH 3:8": [
+      {
+        "sourceRef": "NAH 3:8",
+        "text": "or, Thebes"
+      },
+      {
+        "sourceRef": "NAH 3:8",
+        "text": "or, Nile"
+      }
+    ],
+    "HAB 1:2": [
+      {
+        "sourceRef": "HAB 1:2",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "HAB 1:6": [
+      {
+        "sourceRef": "HAB 1:6",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "HAB 1:12": [
+      {
+        "sourceRef": "HAB 1:12",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "HAB 2:5": [
+      {
+        "sourceRef": "HAB 2:5",
+        "text": "Sheol is the place of the dead."
+      }
+    ],
+    "HAB 3:19": [
+      {
+        "sourceRef": "HAB 3:19",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "ZEP 1:1": [
+      {
+        "sourceRef": "ZEP 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ZEP 1:7": [
+      {
+        "sourceRef": "ZEP 1:7",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "ZEP 2:7": [
+      {
+        "sourceRef": "ZEP 2:7",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "ZEP 3:19": [
+      {
+        "sourceRef": "ZEP 3:19",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "HAG 1:1": [
+      {
+        "sourceRef": "HAG 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "HAG 1:9": [
+      {
+        "sourceRef": "HAG 1:9",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "HAG 1:12": [
+      {
+        "sourceRef": "HAG 1:12",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "ZEC 1:1": [
+      {
+        "sourceRef": "ZEC 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "ZEC 1:8": [
+      {
+        "sourceRef": "ZEC 1:8",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "ZEC 4:14": [
+      {
+        "sourceRef": "ZEC 4:14",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "ZEC 5:2": [
+      {
+        "sourceRef": "ZEC 5:2",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "ZEC 5:6": [
+      {
+        "sourceRef": "ZEC 5:6",
+        "text": "An ephah is a measure of volume of about 22 liters, 5.8 U. S. gallons, or about 2/3 of a bushel."
+      }
+    ],
+    "ZEC 5:7": [
+      {
+        "sourceRef": "ZEC 5:7",
+        "text": "A talent is about 30 kilograms or 66 pounds."
+      },
+      {
+        "sourceRef": "ZEC 5:7",
+        "text": "1 ephah is about 22 liters or about 2/3 of a bushel"
+      }
+    ],
+    "ZEC 6:15": [
+      {
+        "sourceRef": "ZEC 6:15",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "ZEC 10:2": [
+      {
+        "sourceRef": "ZEC 10:2",
+        "text": "teraphim were household idols that may have been associated with inheritance rights to the household property."
+      }
+    ],
+    "ZEC 12:10": [
+      {
+        "sourceRef": "ZEC 12:10",
+        "text": "After “me”, the Hebrew has the two letters “Aleph Tav” (the first and last letters of the Hebrew alphabet), not as a word, but as a grammatical marker."
+      }
+    ],
+    "ZEC 14:5": [
+      {
+        "sourceRef": "ZEC 14:5",
+        "text": "Septuagint reads “him” instead of “you”."
+      }
+    ],
+    "ZEC 14:21": [
+      {
+        "sourceRef": "ZEC 14:21",
+        "text": "or, merchant"
+      }
+    ],
+    "MAL 1:1": [
+      {
+        "sourceRef": "MAL 1:1",
+        "text": "When rendered in ALL CAPITAL LETTERS, “LORD” or “GOD” is the translation of God’s Proper Name (Hebrew “יהוה”, usually pronounced Yahweh)."
+      }
+    ],
+    "MAL 1:9": [
+      {
+        "sourceRef": "MAL 1:9",
+        "text": "The Hebrew word rendered “God” is “אֱלֹהִ֑ים” (Elohim)."
+      }
+    ],
+    "MAL 1:13": [
+      {
+        "sourceRef": "MAL 1:13",
+        "text": "“Behold”, from “הִנֵּה”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "MAL 1:14": [
+      {
+        "sourceRef": "MAL 1:14",
+        "text": "The word translated “Lord” is “Adonai.”"
+      }
+    ],
+    "MAL 2:3": [
+      {
+        "sourceRef": "MAL 2:3",
+        "text": "or, seed"
+      }
+    ],
+    "MAT 1:1": [
+      {
+        "sourceRef": "MAT 1:1",
+        "text": "Messiah (Hebrew) and Christ (Greek) both mean “Anointed One”"
+      }
+    ],
+    "MAT 1:6": [
+      {
+        "sourceRef": "MAT 1:6",
+        "text": "NU omits “the king”."
+      }
+    ],
+    "MAT 1:16": [
+      {
+        "sourceRef": "MAT 1:16",
+        "text": "“Jesus” means “Salvation”."
+      }
+    ],
+    "MAT 1:20": [
+      {
+        "sourceRef": "MAT 1:20",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "MAT 1:21": [
+      {
+        "sourceRef": "MAT 1:21",
+        "text": "“Jesus” means “Salvation”."
+      }
+    ],
+    "MAT 2:1": [
+      {
+        "sourceRef": "MAT 2:1",
+        "text": "The word for “wise men” (magoi) can also mean teachers, scientists, physicians, astrologers, seers, interpreters of dreams, or sorcerers."
+      }
+    ],
+    "MAT 3:11": [
+      {
+        "sourceRef": "MAT 3:11",
+        "text": "TR and NU add “and with fire”"
+      }
+    ],
+    "MAT 3:13": [
+      {
+        "sourceRef": "MAT 3:13",
+        "text": "i.e., the Jordan River"
+      }
+    ],
+    "MAT 4:10": [
+      {
+        "sourceRef": "MAT 4:10",
+        "text": "TR and NU read “Go away” instead of “Get behind me”"
+      }
+    ],
+    "MAT 4:18": [
+      {
+        "sourceRef": "MAT 4:18",
+        "text": "TR reads “Jesus” instead of “he”"
+      }
+    ],
+    "MAT 5:5": [
+      {
+        "sourceRef": "MAT 5:5",
+        "text": "or, land."
+      }
+    ],
+    "MAT 5:18": [
+      {
+        "sourceRef": "MAT 5:18",
+        "text": "literally, iota"
+      },
+      {
+        "sourceRef": "MAT 5:18",
+        "text": "or, serif"
+      }
+    ],
+    "MAT 5:22": [
+      {
+        "sourceRef": "MAT 5:22",
+        "text": "NU omits “without a cause”."
+      },
+      {
+        "sourceRef": "MAT 5:22",
+        "text": "“Raca” is an Aramaic insult, related to the word for “empty” and conveying the idea of empty-headedness."
+      },
+      {
+        "sourceRef": "MAT 5:22",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 5:26": [
+      {
+        "sourceRef": "MAT 5:26",
+        "text": "literally, kodrantes. A kodrantes was a small copper coin worth about 2 lepta (widow’s mites)—not enough to buy very much of anything."
+      }
+    ],
+    "MAT 5:27": [
+      {
+        "sourceRef": "MAT 5:27",
+        "text": "TR adds “to the ancients”."
+      }
+    ],
+    "MAT 5:29": [
+      {
+        "sourceRef": "MAT 5:29",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 5:30": [
+      {
+        "sourceRef": "MAT 5:30",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 5:43": [
+      {
+        "sourceRef": "MAT 5:43",
+        "text": "not in the Bible, but see Qumran Manual of Discipline Ix, 21-26"
+      }
+    ],
+    "MAT 5:47": [
+      {
+        "sourceRef": "MAT 5:47",
+        "text": "NU reads “Gentiles” instead of “tax collectors”."
+      }
+    ],
+    "MAT 6:1": [
+      {
+        "sourceRef": "MAT 6:1",
+        "text": "NU reads “acts of righteousness” instead of “charitable giving”"
+      }
+    ],
+    "MAT 6:13": [
+      {
+        "sourceRef": "MAT 6:13",
+        "text": "NU omits “For yours is the Kingdom, the power, and the glory forever. Amen.”"
+      }
+    ],
+    "MAT 6:27": [
+      {
+        "sourceRef": "MAT 6:27",
+        "text": "literally, cubit"
+      }
+    ],
+    "MAT 7:14": [
+      {
+        "sourceRef": "MAT 7:14",
+        "text": "TR reads “Because” instead of “How”"
+      }
+    ],
+    "MAT 8:15": [
+      {
+        "sourceRef": "MAT 8:15",
+        "text": "TR reads “them” instead of “him”"
+      }
+    ],
+    "MAT 8:28": [
+      {
+        "sourceRef": "MAT 8:28",
+        "text": "NU reads “Gadarenes”"
+      }
+    ],
+    "MAT 9:13": [
+      {
+        "sourceRef": "MAT 9:13",
+        "text": "NU omits “to repentance”."
+      }
+    ],
+    "MAT 9:20": [
+      {
+        "sourceRef": "MAT 9:20",
+        "text": "or, tassel"
+      }
+    ],
+    "MAT 9:36": [
+      {
+        "sourceRef": "MAT 9:36",
+        "text": "TR reads “weary” instead of “harassed”"
+      }
+    ],
+    "MAT 10:3": [
+      {
+        "sourceRef": "MAT 10:3",
+        "text": "NU omits “Lebbaeus, who was also called”"
+      }
+    ],
+    "MAT 10:8": [
+      {
+        "sourceRef": "MAT 10:8",
+        "text": "TR adds “raise the dead,”"
+      }
+    ],
+    "MAT 10:25": [
+      {
+        "sourceRef": "MAT 10:25",
+        "text": "Literally, Lord of the Flies, or the devil"
+      }
+    ],
+    "MAT 10:28": [
+      {
+        "sourceRef": "MAT 10:28",
+        "text": "or, Hell."
+      }
+    ],
+    "MAT 10:29": [
+      {
+        "sourceRef": "MAT 10:29",
+        "text": "An assarion is a small coin worth one tenth of a drachma or a sixteenth of a denarius. An assarion is approximately the wages of one half hour of agricultural labor."
+      }
+    ],
+    "MAT 11:12": [
+      {
+        "sourceRef": "MAT 11:12",
+        "text": "or, plunder it."
+      }
+    ],
+    "MAT 11:19": [
+      {
+        "sourceRef": "MAT 11:19",
+        "text": "NU reads “actions” instead of “children”"
+      }
+    ],
+    "MAT 11:23": [
+      {
+        "sourceRef": "MAT 11:23",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 12:35": [
+      {
+        "sourceRef": "MAT 12:35",
+        "text": "TR adds “of the heart”"
+      }
+    ],
+    "MAT 13:25": [
+      {
+        "sourceRef": "MAT 13:25",
+        "text": "darnel is a weed grass (probably bearded darnel or lolium temulentum) that looks very much like wheat until it is mature, when the difference becomes very apparent."
+      }
+    ],
+    "MAT 13:33": [
+      {
+        "sourceRef": "MAT 13:33",
+        "text": "literally, three sata. Three sata is about 39 liters or a bit more than a bushel"
+      }
+    ],
+    "MAT 13:49": [
+      {
+        "sourceRef": "MAT 13:49",
+        "text": "or, end of the age."
+      }
+    ],
+    "MAT 13:55": [
+      {
+        "sourceRef": "MAT 13:55",
+        "text": "or, Judah"
+      }
+    ],
+    "MAT 14:25": [
+      {
+        "sourceRef": "MAT 14:25",
+        "text": "The night was equally divided into four watches, so the fourth watch is approximately 3:00 a.m. to sunrise."
+      }
+    ],
+    "MAT 14:27": [
+      {
+        "sourceRef": "MAT 14:27",
+        "text": "or, I AM!"
+      }
+    ],
+    "MAT 14:36": [
+      {
+        "sourceRef": "MAT 14:36",
+        "text": "or, tassel"
+      }
+    ],
+    "MAT 16:18": [
+      {
+        "sourceRef": "MAT 16:18",
+        "text": "Peter’s name, Petros in Greek, is the word for a specific rock or stone."
+      },
+      {
+        "sourceRef": "MAT 16:18",
+        "text": "Greek, petra, a rock mass or bedrock."
+      },
+      {
+        "sourceRef": "MAT 16:18",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 17:2": [
+      {
+        "sourceRef": "MAT 17:2",
+        "text": "or, transfigured"
+      }
+    ],
+    "MAT 17:21": [
+      {
+        "sourceRef": "MAT 17:21",
+        "text": "NU omits verse 21."
+      }
+    ],
+    "MAT 17:24": [
+      {
+        "sourceRef": "MAT 17:24",
+        "text": "A didrachma is a Greek silver coin worth 2 drachmas, about as much as 2 Roman denarii, or about 2 days’ wages. It was commonly used to pay the half-shekel temple tax, because 2 drachmas were worth one half shekel of silver. A shekel is about 10 grams or about 0.35 ounces."
+      }
+    ],
+    "MAT 17:27": [
+      {
+        "sourceRef": "MAT 17:27",
+        "text": "A stater is a silver coin equivalent to four Attic or two Alexandrian drachmas, or a Jewish shekel: just exactly enough to cover the half-shekel temple tax for two people. A shekel is about 10 grams or about 0.35 ounces, usually in the form of a silver coin."
+      }
+    ],
+    "MAT 18:9": [
+      {
+        "sourceRef": "MAT 18:9",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 18:11": [
+      {
+        "sourceRef": "MAT 18:11",
+        "text": "NU omits verse 11."
+      }
+    ],
+    "MAT 18:24": [
+      {
+        "sourceRef": "MAT 18:24",
+        "text": "Ten thousand talents (about 300 metric tons of silver) represents an extremely large sum of money, equivalent to about 60,000,000 denarii, where one denarius was typical of one day’s wages for agricultural labor."
+      }
+    ],
+    "MAT 18:28": [
+      {
+        "sourceRef": "MAT 18:28",
+        "text": "100 denarii was about one sixtieth of a talent, or about 500 grams (1.1 pounds) of silver."
+      }
+    ],
+    "MAT 19:17": [
+      {
+        "sourceRef": "MAT 19:17",
+        "text": "So MT and TR. NU reads “Why do you ask me about what is good?”"
+      }
+    ],
+    "MAT 20:2": [
+      {
+        "sourceRef": "MAT 20:2",
+        "text": "A denarius is a silver Roman coin worth 1/25th of a Roman aureus. This was a common wage for a day of farm labor."
+      }
+    ],
+    "MAT 20:3": [
+      {
+        "sourceRef": "MAT 20:3",
+        "text": "Time was measured from sunrise to sunset, so the third hour would be about 9:00 a.m."
+      }
+    ],
+    "MAT 20:5": [
+      {
+        "sourceRef": "MAT 20:5",
+        "text": "noon and 3:00 p.m."
+      }
+    ],
+    "MAT 20:6": [
+      {
+        "sourceRef": "MAT 20:6",
+        "text": "5:00 p.m."
+      }
+    ],
+    "MAT 20:26": [
+      {
+        "sourceRef": "MAT 20:26",
+        "text": "TR reads “let him be” instead of “shall be”"
+      }
+    ],
+    "MAT 21:1": [
+      {
+        "sourceRef": "MAT 21:1",
+        "text": "TR & NU read “Bethphage” instead of “Bethsphage”"
+      }
+    ],
+    "MAT 21:9": [
+      {
+        "sourceRef": "MAT 21:9",
+        "text": "“Hosanna” means “save us” or “help us, we pray”."
+      }
+    ],
+    "MAT 22:24": [
+      {
+        "sourceRef": "MAT 22:24",
+        "text": "or, seed"
+      }
+    ],
+    "MAT 23:5": [
+      {
+        "sourceRef": "MAT 23:5",
+        "text": "phylacteries (tefillin in Hebrew) are small leather pouches that some Jewish men wear on their forehead and arm in prayer. They are used to carry a small scroll with some Scripture in it. See Deuteronomy 6:8."
+      },
+      {
+        "sourceRef": "MAT 23:5",
+        "text": "or, tassels"
+      }
+    ],
+    "MAT 23:7": [
+      {
+        "sourceRef": "MAT 23:7",
+        "text": "NU omits the second “Rabbi”."
+      }
+    ],
+    "MAT 23:14": [
+      {
+        "sourceRef": "MAT 23:14",
+        "text": "Some Greek texts reverse the order of verses 13 and 14, and some omit verse 13, numbering verse 14 as 13. NU omits verse 14."
+      }
+    ],
+    "MAT 23:15": [
+      {
+        "sourceRef": "MAT 23:15",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 23:21": [
+      {
+        "sourceRef": "MAT 23:21",
+        "text": "NU reads “lives”"
+      }
+    ],
+    "MAT 23:23": [
+      {
+        "sourceRef": "MAT 23:23",
+        "text": "cumin is an aromatic seed from Cuminum cyminum, resembling caraway in flavor and appearance. It is used as a spice."
+      }
+    ],
+    "MAT 23:25": [
+      {
+        "sourceRef": "MAT 23:25",
+        "text": "TR reads “self-indulgence” instead of “unrighteousness”"
+      }
+    ],
+    "MAT 23:33": [
+      {
+        "sourceRef": "MAT 23:33",
+        "text": "or, Hell"
+      }
+    ],
+    "MAT 24:21": [
+      {
+        "sourceRef": "MAT 24:21",
+        "text": "or, oppression"
+      }
+    ],
+    "MAT 24:28": [
+      {
+        "sourceRef": "MAT 24:28",
+        "text": "or, eagles"
+      }
+    ],
+    "MAT 24:29": [
+      {
+        "sourceRef": "MAT 24:29",
+        "text": "or, oppression"
+      }
+    ],
+    "MAT 24:34": [
+      {
+        "sourceRef": "MAT 24:34",
+        "text": "The word for “generation” (genea) can also be translated as “race.”"
+      }
+    ],
+    "MAT 24:36": [
+      {
+        "sourceRef": "MAT 24:36",
+        "text": "NU adds “nor the son”"
+      }
+    ],
+    "MAT 25:7": [
+      {
+        "sourceRef": "MAT 25:7",
+        "text": "The end of the wick of an oil lamp needs to be cut off periodically to avoid having it become clogged with carbon deposits. The wick height is also adjusted so that the flame burns evenly and gives good light without producing a lot of smoke."
+      }
+    ],
+    "MAT 25:15": [
+      {
+        "sourceRef": "MAT 25:15",
+        "text": "A talent is about 30 kilograms or 66 pounds (usually used to weigh silver unless otherwise specified)"
+      }
+    ],
+    "MAT 25:40": [
+      {
+        "sourceRef": "MAT 25:40",
+        "text": "The word for “brothers” here may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "MAT 26:26": [
+      {
+        "sourceRef": "MAT 26:26",
+        "text": "TR reads “blessed” instead of “gave thanks for”"
+      }
+    ],
+    "MAT 27:9": [
+      {
+        "sourceRef": "MAT 27:9",
+        "text": "some manuscripts omit “Jeremiah”"
+      }
+    ],
+    "MAT 27:34": [
+      {
+        "sourceRef": "MAT 27:34",
+        "text": "or, vinegar"
+      },
+      {
+        "sourceRef": "MAT 27:34",
+        "text": "Gall is a bitter-tasting, dark green oil from a wormwood plant that is alcoholic in its effect."
+      }
+    ],
+    "MAT 27:35": [
+      {
+        "sourceRef": "MAT 27:35",
+        "text": "TR adds “that it might be fulfilled which was spoken by the prophet: ‘They divided my garments among them, and for my clothing they cast lots;’” [see Psalms 22:18 and John 19:24]"
+      }
+    ],
+    "MAT 27:41": [
+      {
+        "sourceRef": "MAT 27:41",
+        "text": "TR omits “the Pharisees”"
+      }
+    ],
+    "MAT 27:45": [
+      {
+        "sourceRef": "MAT 27:45",
+        "text": "noon"
+      },
+      {
+        "sourceRef": "MAT 27:45",
+        "text": "3:00 p.m."
+      }
+    ],
+    "MAT 27:46": [
+      {
+        "sourceRef": "MAT 27:46",
+        "text": "TR reads “lama” instead of “lima”"
+      }
+    ],
+    "MAT 28:10": [
+      {
+        "sourceRef": "MAT 28:10",
+        "text": "The word for “brothers” here may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "MAT 28:19": [
+      {
+        "sourceRef": "MAT 28:19",
+        "text": "TR and NU add “therefore”"
+      }
+    ],
+    "MAR 1:2": [
+      {
+        "sourceRef": "MAR 1:2",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "MAR 1:4": [
+      {
+        "sourceRef": "MAR 1:4",
+        "text": "or, immersing"
+      }
+    ],
+    "MAR 1:8": [
+      {
+        "sourceRef": "MAR 1:8",
+        "text": "The Greek word (en) translated here as “in” could also be translated as “with” in some contexts."
+      }
+    ],
+    "MAR 1:31": [
+      {
+        "sourceRef": "MAR 1:31",
+        "text": "NU omits “immediately”."
+      }
+    ],
+    "MAR 3:29": [
+      {
+        "sourceRef": "MAR 3:29",
+        "text": "NU reads, guilty of an eternal sin."
+      }
+    ],
+    "MAR 3:32": [
+      {
+        "sourceRef": "MAR 3:32",
+        "text": "TR omits “your sisters”"
+      }
+    ],
+    "MAR 4:4": [
+      {
+        "sourceRef": "MAR 4:4",
+        "text": "TR adds “of the air”"
+      }
+    ],
+    "MAR 4:21": [
+      {
+        "sourceRef": "MAR 4:21",
+        "text": "literally, a modion, a dry measuring basket containing about a peck (about 9 liters)"
+      }
+    ],
+    "MAR 6:33": [
+      {
+        "sourceRef": "MAR 6:33",
+        "text": "TR reads “The multitudes” instead of “They”"
+      }
+    ],
+    "MAR 6:37": [
+      {
+        "sourceRef": "MAR 6:37",
+        "text": "200 denarii was about 7 or 8 months wages for an agricultural laborer."
+      }
+    ],
+    "MAR 6:44": [
+      {
+        "sourceRef": "MAR 6:44",
+        "text": "TR adds “about”"
+      }
+    ],
+    "MAR 6:50": [
+      {
+        "sourceRef": "MAR 6:50",
+        "text": "or, “I AM!”"
+      }
+    ],
+    "MAR 6:56": [
+      {
+        "sourceRef": "MAR 6:56",
+        "text": "or, tassel"
+      }
+    ],
+    "MAR 7:11": [
+      {
+        "sourceRef": "MAR 7:11",
+        "text": "Corban is a Hebrew word for an offering devoted to God."
+      }
+    ],
+    "MAR 7:16": [
+      {
+        "sourceRef": "MAR 7:16",
+        "text": "NU omits verse 16."
+      }
+    ],
+    "MAR 7:19": [
+      {
+        "sourceRef": "MAR 7:19",
+        "text": "NU ends Jesus’ direct quote and question after “latrine”, ending the verse with “Thus he declared all foods clean."
+      }
+    ],
+    "MAR 8:12": [
+      {
+        "sourceRef": "MAR 8:12",
+        "text": "The word translated “generation” here (genea) could also be translated “people”, “race”, or “family”."
+      }
+    ],
+    "MAR 9:43": [
+      {
+        "sourceRef": "MAR 9:43",
+        "text": "or, Hell"
+      }
+    ],
+    "MAR 9:44": [
+      {
+        "sourceRef": "MAR 9:44",
+        "text": "NU omits verse 44."
+      }
+    ],
+    "MAR 9:45": [
+      {
+        "sourceRef": "MAR 9:45",
+        "text": "or, Hell"
+      }
+    ],
+    "MAR 9:46": [
+      {
+        "sourceRef": "MAR 9:46",
+        "text": "NU omits verse 46."
+      }
+    ],
+    "MAR 9:47": [
+      {
+        "sourceRef": "MAR 9:47",
+        "text": "or, Hell"
+      }
+    ],
+    "MAR 10:51": [
+      {
+        "sourceRef": "MAR 10:51",
+        "text": "Rabboni is a transliteration of the Aramaic word for “great teacher.”"
+      }
+    ],
+    "MAR 11:1": [
+      {
+        "sourceRef": "MAR 11:1",
+        "text": "TR & NU read “Bethphage” instead of “Bethsphage”"
+      }
+    ],
+    "MAR 11:9": [
+      {
+        "sourceRef": "MAR 11:9",
+        "text": "“Hosanna” means “save us” or “help us, we pray”."
+      }
+    ],
+    "MAR 11:26": [
+      {
+        "sourceRef": "MAR 11:26",
+        "text": "NU omits verse 26."
+      }
+    ],
+    "MAR 12:42": [
+      {
+        "sourceRef": "MAR 12:42",
+        "text": "literally, lepta (or widow’s mites). Lepta are very small brass coins worth half a quadrans each, which is a quarter of the copper assarion. Lepta are worth less than 1% of an agricultural worker’s daily wages."
+      },
+      {
+        "sourceRef": "MAR 12:42",
+        "text": "A quadrans is a coin worth about 1/64 of a denarius. A denarius is about one day’s wages for an agricultural laborer."
+      }
+    ],
+    "MAR 13:6": [
+      {
+        "sourceRef": "MAR 13:6",
+        "text": "or, “I AM!”"
+      }
+    ],
+    "MAR 13:30": [
+      {
+        "sourceRef": "MAR 13:30",
+        "text": "The word translated “generation” (genea) could also be translated “race”, “family”, or “people”."
+      }
+    ],
+    "MAR 14:5": [
+      {
+        "sourceRef": "MAR 14:5",
+        "text": "300 denarii was about a year’s wages for an agricultural laborer."
+      }
+    ],
+    "MAR 14:36": [
+      {
+        "sourceRef": "MAR 14:36",
+        "text": "Abba is a Greek spelling for the Aramaic word for “Father” or “Daddy” used in a familiar, respectful, and loving way."
+      }
+    ],
+    "MAR 15:25": [
+      {
+        "sourceRef": "MAR 15:25",
+        "text": "9:00 a.m."
+      }
+    ],
+    "MAR 15:28": [
+      {
+        "sourceRef": "MAR 15:28",
+        "text": "NU omits verse 28."
+      }
+    ],
+    "MAR 15:32": [
+      {
+        "sourceRef": "MAR 15:32",
+        "text": "TR omits “him”"
+      }
+    ],
+    "MAR 15:33": [
+      {
+        "sourceRef": "MAR 15:33",
+        "text": "or, noon"
+      },
+      {
+        "sourceRef": "MAR 15:33",
+        "text": "3:00 p.m."
+      }
+    ],
+    "MAR 16:8": [
+      {
+        "sourceRef": "MAR 16:8",
+        "text": "TR adds “quickly”"
+      },
+      {
+        "sourceRef": "MAR 16:8",
+        "text": "One isolated manuscript omits verses 9-20 but adds this “short ending of Mark” to the end of verse 8: They told all that had been commanded them briefly to those around Peter. After that, Jesus himself sent them out, from east to west, with the sacred and imperishable proclamation of eternal salvation."
+      }
+    ],
+    "MAR 16:9": [
+      {
+        "sourceRef": "MAR 16:9",
+        "text": "NU includes the text of verses 9-20, but mentions in a footnote that a few manuscripts omitted it. The translators of the World English Bible regard Mark 16:9-20 as reliable based on an overwhelming majority of textual evidence, including not only the authoritative Greek Majority Text New Testament, but also the TR and many of the manuscripts cited in the NU text."
+      }
+    ],
+    "MAR 16:19": [
+      {
+        "sourceRef": "MAR 16:19",
+        "text": "NU adds “Jesus”"
+      }
+    ],
+    "LUK 1:20": [
+      {
+        "sourceRef": "LUK 1:20",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "LUK 1:37": [
+      {
+        "sourceRef": "LUK 1:37",
+        "text": "or, “For everything spoken by God is possible.”"
+      }
+    ],
+    "LUK 1:55": [
+      {
+        "sourceRef": "LUK 1:55",
+        "text": "or, seed"
+      }
+    ],
+    "LUK 2:11": [
+      {
+        "sourceRef": "LUK 2:11",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "LUK 2:26": [
+      {
+        "sourceRef": "LUK 2:26",
+        "text": "“Christ” (Greek) and “Messiah” (Hebrew) both mean “Anointed One”"
+      }
+    ],
+    "LUK 3:19": [
+      {
+        "sourceRef": "LUK 3:19",
+        "text": "a tetrarch is one of four governors of a province"
+      },
+      {
+        "sourceRef": "LUK 3:19",
+        "text": "TR reads “brother Philip’s” instead of “brother’s”"
+      }
+    ],
+    "LUK 3:33": [
+      {
+        "sourceRef": "LUK 3:33",
+        "text": "NU reads “Admin, the son of Arni” instead of “Aram”"
+      }
+    ],
+    "LUK 4:18": [
+      {
+        "sourceRef": "LUK 4:18",
+        "text": "NU omits “to heal the broken hearted”"
+      }
+    ],
+    "LUK 6:26": [
+      {
+        "sourceRef": "LUK 6:26",
+        "text": "TR adds “to you”"
+      },
+      {
+        "sourceRef": "LUK 6:26",
+        "text": "TR adds “all”"
+      }
+    ],
+    "LUK 6:38": [
+      {
+        "sourceRef": "LUK 6:38",
+        "text": "literally, into your bosom."
+      }
+    ],
+    "LUK 7:12": [
+      {
+        "sourceRef": "LUK 7:12",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "LUK 7:31": [
+      {
+        "sourceRef": "LUK 7:31",
+        "text": "TR adds “But the Lord said,”"
+      }
+    ],
+    "LUK 8:3": [
+      {
+        "sourceRef": "LUK 8:3",
+        "text": "TR reads “him” instead of “them”"
+      }
+    ],
+    "LUK 8:42": [
+      {
+        "sourceRef": "LUK 8:42",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "LUK 8:44": [
+      {
+        "sourceRef": "LUK 8:44",
+        "text": "or, tassel"
+      }
+    ],
+    "LUK 9:1": [
+      {
+        "sourceRef": "LUK 9:1",
+        "text": "TR reads “his twelve disciples” instead of “the twelve”"
+      }
+    ],
+    "LUK 9:10": [
+      {
+        "sourceRef": "LUK 9:10",
+        "text": "NU omits “a desert region of”."
+      }
+    ],
+    "LUK 9:23": [
+      {
+        "sourceRef": "LUK 9:23",
+        "text": "TR, NU add “daily”"
+      }
+    ],
+    "LUK 9:31": [
+      {
+        "sourceRef": "LUK 9:31",
+        "text": "literally, “exodus”"
+      }
+    ],
+    "LUK 9:38": [
+      {
+        "sourceRef": "LUK 9:38",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "LUK 10:1": [
+      {
+        "sourceRef": "LUK 10:1",
+        "text": "literally, “before his face”"
+      }
+    ],
+    "LUK 10:15": [
+      {
+        "sourceRef": "LUK 10:15",
+        "text": "Hades is the lower realm of the dead, or Hell."
+      }
+    ],
+    "LUK 12:5": [
+      {
+        "sourceRef": "LUK 12:5",
+        "text": "or, Hell"
+      }
+    ],
+    "LUK 12:6": [
+      {
+        "sourceRef": "LUK 12:6",
+        "text": "An assarion was a small copper coin worth about an hour’s wages for an agricultural laborer."
+      }
+    ],
+    "LUK 12:25": [
+      {
+        "sourceRef": "LUK 12:25",
+        "text": "A cubit is the length from the tip of the middle finger to the elbow on a man’s arm, or about 18 inches or 46 centimeters."
+      }
+    ],
+    "LUK 12:59": [
+      {
+        "sourceRef": "LUK 12:59",
+        "text": "literally, lepton. A lepton is a very small brass Jewish coin worth half a Roman quadrans each, which is worth a quarter of the copper assarion. Lepta are worth less than 1% of an agricultural worker’s daily wages."
+      }
+    ],
+    "LUK 13:21": [
+      {
+        "sourceRef": "LUK 13:21",
+        "text": "literally, three sata. 3 sata is about 39 liters or a bit more than a bushel."
+      }
+    ],
+    "LUK 14:5": [
+      {
+        "sourceRef": "LUK 14:5",
+        "text": "TR reads “donkey” instead of “son”"
+      }
+    ],
+    "LUK 14:24": [
+      {
+        "sourceRef": "LUK 14:24",
+        "text": "RP MT includes the last sentence. TR, NU, and FH MT omit: For many are called, but few are chosen."
+      }
+    ],
+    "LUK 14:26": [
+      {
+        "sourceRef": "LUK 14:26",
+        "text": "or, hate"
+      }
+    ],
+    "LUK 15:8": [
+      {
+        "sourceRef": "LUK 15:8",
+        "text": "A drachma coin was worth about a days wages for an agricultural laborer."
+      }
+    ],
+    "LUK 16:6": [
+      {
+        "sourceRef": "LUK 16:6",
+        "text": "100 batos is about 395 liters or 104 U. S. gallons."
+      }
+    ],
+    "LUK 16:7": [
+      {
+        "sourceRef": "LUK 16:7",
+        "text": "100 cors = about 2,110 liters or 600 bushels."
+      }
+    ],
+    "LUK 16:13": [
+      {
+        "sourceRef": "LUK 16:13",
+        "text": "“Mammon” refers to riches or a false god of wealth."
+      }
+    ],
+    "LUK 16:23": [
+      {
+        "sourceRef": "LUK 16:23",
+        "text": "or, Hell"
+      }
+    ],
+    "LUK 17:36": [
+      {
+        "sourceRef": "LUK 17:36",
+        "text": "Some Greek manuscripts add: “Two will be in the field: the one taken, and the other left.”"
+      }
+    ],
+    "LUK 19:13": [
+      {
+        "sourceRef": "LUK 19:13",
+        "text": "10 minas was more than 3 years’ wages for an agricultural laborer."
+      }
+    ],
+    "LUK 19:29": [
+      {
+        "sourceRef": "LUK 19:29",
+        "text": "TR, NU read “Bethpage” instead of “Bethsphage”"
+      }
+    ],
+    "LUK 20:1": [
+      {
+        "sourceRef": "LUK 20:1",
+        "text": "TR adds “chief”"
+      }
+    ],
+    "LUK 20:9": [
+      {
+        "sourceRef": "LUK 20:9",
+        "text": "NU (in brackets) and TR add “certain”"
+      }
+    ],
+    "LUK 21:2": [
+      {
+        "sourceRef": "LUK 21:2",
+        "text": "literally, “two lepta.” 2 lepta was about 1% of a day’s wages for an agricultural laborer."
+      }
+    ],
+    "LUK 21:8": [
+      {
+        "sourceRef": "LUK 21:8",
+        "text": "or, I AM"
+      }
+    ],
+    "LUK 22:32": [
+      {
+        "sourceRef": "LUK 22:32",
+        "text": "The word for “brothers” here may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "LUK 23:17": [
+      {
+        "sourceRef": "LUK 23:17",
+        "text": "NU omits verse 17."
+      }
+    ],
+    "LUK 23:44": [
+      {
+        "sourceRef": "LUK 23:44",
+        "text": "Time was counted from sunrise, so the sixth hour was about noon."
+      },
+      {
+        "sourceRef": "LUK 23:44",
+        "text": "3:00 p.m."
+      }
+    ],
+    "LUK 24:13": [
+      {
+        "sourceRef": "LUK 24:13",
+        "text": "60 stadia = about 11 kilometers or about 7 miles."
+      }
+    ],
+    "JOH 1:5": [
+      {
+        "sourceRef": "JOH 1:5",
+        "text": "The word translated “overcome” (κατέλαβεν) can also be translated “comprehended.” It refers to getting a grip on an enemy to defeat him."
+      }
+    ],
+    "JOH 1:14": [
+      {
+        "sourceRef": "JOH 1:14",
+        "text": "The phrase “only born” is from the Greek word “μονογενους”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "JOH 1:17": [
+      {
+        "sourceRef": "JOH 1:17",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "JOH 1:18": [
+      {
+        "sourceRef": "JOH 1:18",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      },
+      {
+        "sourceRef": "JOH 1:18",
+        "text": "NU reads “God”"
+      }
+    ],
+    "JOH 1:29": [
+      {
+        "sourceRef": "JOH 1:29",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JOH 1:39": [
+      {
+        "sourceRef": "JOH 1:39",
+        "text": "4:00 p.m."
+      }
+    ],
+    "JOH 1:41": [
+      {
+        "sourceRef": "JOH 1:41",
+        "text": "“Messiah” (Hebrew) and “Christ” (Greek) both mean “Anointed One”."
+      }
+    ],
+    "JOH 1:42": [
+      {
+        "sourceRef": "JOH 1:42",
+        "text": "“Cephas” (Aramaic) and “Peter” (Greek) both mean “Rock”."
+      }
+    ],
+    "JOH 2:6": [
+      {
+        "sourceRef": "JOH 2:6",
+        "text": "2 to 3 metretes is about 20 to 30 U. S. Gallons, or 75 to 115 liters."
+      }
+    ],
+    "JOH 3:3": [
+      {
+        "sourceRef": "JOH 3:3",
+        "text": "The word translated “anew” here and in John 3:7 (ἄνωθεν) also means “again” and “from above”."
+      }
+    ],
+    "JOH 3:8": [
+      {
+        "sourceRef": "JOH 3:8",
+        "text": "The same Greek word (πνεῦμα) means wind, breath, and spirit."
+      }
+    ],
+    "JOH 3:16": [
+      {
+        "sourceRef": "JOH 3:16",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "JOH 3:36": [
+      {
+        "sourceRef": "JOH 3:36",
+        "text": "The same word can be translated “disobeys” or “disbelieves” in this context."
+      }
+    ],
+    "JOH 4:6": [
+      {
+        "sourceRef": "JOH 4:6",
+        "text": "noon"
+      }
+    ],
+    "JOH 4:25": [
+      {
+        "sourceRef": "JOH 4:25",
+        "text": "“Messiah” (Hebrew) and “Christ” (Greek) both mean “Anointed One”."
+      }
+    ],
+    "JOH 4:52": [
+      {
+        "sourceRef": "JOH 4:52",
+        "text": "1:00 p.m."
+      }
+    ],
+    "JOH 5:4": [
+      {
+        "sourceRef": "JOH 5:4",
+        "text": "NU omits from “waiting” in verse 3 to the end of verse 4."
+      }
+    ],
+    "JOH 6:7": [
+      {
+        "sourceRef": "JOH 6:7",
+        "text": "A denarius was a silver coin worth about a day’s wages for an agricultural laborer, so 200 denarii would be between 6 and 7 month’s pay."
+      }
+    ],
+    "JOH 6:19": [
+      {
+        "sourceRef": "JOH 6:19",
+        "text": "25 to 30 stadia is about 5 to 6 kilometers or about 3 to 4 miles"
+      }
+    ],
+    "JOH 6:20": [
+      {
+        "sourceRef": "JOH 6:20",
+        "text": "or, I AM"
+      }
+    ],
+    "JOH 6:31": [
+      {
+        "sourceRef": "JOH 6:31",
+        "text": "Greek and Hebrew use the same word for “heaven”, “the heavens”, “the sky”, and “the air”."
+      }
+    ],
+    "JOH 7:42": [
+      {
+        "sourceRef": "JOH 7:42",
+        "text": "or, seed"
+      }
+    ],
+    "JOH 8:11": [
+      {
+        "sourceRef": "JOH 8:11",
+        "text": "NU includes John 7:53–John 8:11, but puts brackets around it to indicate that the textual critics had less confidence that this was original."
+      }
+    ],
+    "JOH 8:24": [
+      {
+        "sourceRef": "JOH 8:24",
+        "text": "or, I AM"
+      }
+    ],
+    "JOH 10:22": [
+      {
+        "sourceRef": "JOH 10:22",
+        "text": "The “Feast of the Dedication” is the Greek name for “Hanukkah”, a celebration of the rededication of the Temple."
+      }
+    ],
+    "JOH 11:16": [
+      {
+        "sourceRef": "JOH 11:16",
+        "text": "“Didymus” means “Twin”."
+      }
+    ],
+    "JOH 11:18": [
+      {
+        "sourceRef": "JOH 11:18",
+        "text": "15 stadia is about 2.8 kilometers or 1.7 miles"
+      }
+    ],
+    "JOH 11:41": [
+      {
+        "sourceRef": "JOH 11:41",
+        "text": "NU omits “from the place where the dead man was lying.”"
+      }
+    ],
+    "JOH 12:3": [
+      {
+        "sourceRef": "JOH 12:3",
+        "text": "a Roman pound of 12 ounces, or about 340 grams"
+      }
+    ],
+    "JOH 12:5": [
+      {
+        "sourceRef": "JOH 12:5",
+        "text": "300 denarii was about a year’s wages for an agricultural laborer."
+      }
+    ],
+    "JOH 12:13": [
+      {
+        "sourceRef": "JOH 12:13",
+        "text": "“Hosanna” means “save us” or “help us, we pray”."
+      }
+    ],
+    "JOH 14:16": [
+      {
+        "sourceRef": "JOH 14:16",
+        "text": "Greek παρακλητον: Counselor, Helper, Intercessor, Advocate, and Comforter."
+      }
+    ],
+    "JOH 15:26": [
+      {
+        "sourceRef": "JOH 15:26",
+        "text": "Greek Parakletos: Counselor, Helper, Advocate, Intercessor, and Comforter."
+      }
+    ],
+    "JOH 16:3": [
+      {
+        "sourceRef": "JOH 16:3",
+        "text": "TR adds “to you”"
+      }
+    ],
+    "JOH 16:15": [
+      {
+        "sourceRef": "JOH 16:15",
+        "text": "TR reads “will take” instead of “takes”"
+      }
+    ],
+    "JOH 19:14": [
+      {
+        "sourceRef": "JOH 19:14",
+        "text": "“the sixth hour” would have been 6:00 a.m. according to the Roman timekeeping system, or noon for the Jewish timekeeping system in use, then."
+      }
+    ],
+    "JOH 19:28": [
+      {
+        "sourceRef": "JOH 19:28",
+        "text": "NU, TR read “knowing” instead of “seeing”"
+      }
+    ],
+    "JOH 19:39": [
+      {
+        "sourceRef": "JOH 19:39",
+        "text": "100 Roman pounds of 12 ounces each, or about 72 pounds, or 33 Kilograms."
+      }
+    ],
+    "JOH 20:16": [
+      {
+        "sourceRef": "JOH 20:16",
+        "text": "Rabboni is a transliteration of the Aramaic word for “great teacher.”"
+      },
+      {
+        "sourceRef": "JOH 20:16",
+        "text": "or, Master"
+      }
+    ],
+    "JOH 20:24": [
+      {
+        "sourceRef": "JOH 20:24",
+        "text": "or, Twin"
+      }
+    ],
+    "JOH 20:29": [
+      {
+        "sourceRef": "JOH 20:29",
+        "text": "TR adds “Thomas,”"
+      }
+    ],
+    "JOH 21:2": [
+      {
+        "sourceRef": "JOH 21:2",
+        "text": "or, Twin"
+      }
+    ],
+    "JOH 21:8": [
+      {
+        "sourceRef": "JOH 21:8",
+        "text": "200 cubits is about 100 yards or about 91 meters"
+      }
+    ],
+    "JOH 21:23": [
+      {
+        "sourceRef": "JOH 21:23",
+        "text": "The word for “brothers” here may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 1:10": [
+      {
+        "sourceRef": "ACT 1:10",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "ACT 2:15": [
+      {
+        "sourceRef": "ACT 2:15",
+        "text": "about 9:00 a.m."
+      }
+    ],
+    "ACT 2:27": [
+      {
+        "sourceRef": "ACT 2:27",
+        "text": "or, Hell"
+      }
+    ],
+    "ACT 2:30": [
+      {
+        "sourceRef": "ACT 2:30",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "ACT 2:31": [
+      {
+        "sourceRef": "ACT 2:31",
+        "text": "or, Hell"
+      }
+    ],
+    "ACT 3:1": [
+      {
+        "sourceRef": "ACT 3:1",
+        "text": "3:00 p.m."
+      }
+    ],
+    "ACT 3:17": [
+      {
+        "sourceRef": "ACT 3:17",
+        "text": "The word for “brothers” here may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 3:25": [
+      {
+        "sourceRef": "ACT 3:25",
+        "text": "or, seed"
+      }
+    ],
+    "ACT 4:26": [
+      {
+        "sourceRef": "ACT 4:26",
+        "text": "Christ (Greek) and Messiah (Hebrew) both mean Anointed One."
+      }
+    ],
+    "ACT 4:27": [
+      {
+        "sourceRef": "ACT 4:27",
+        "text": "nu adds “in this city,”"
+      }
+    ],
+    "ACT 6:1": [
+      {
+        "sourceRef": "ACT 6:1",
+        "text": "The Hellenists used Greek language and culture, even though they were also of Hebrew descent."
+      }
+    ],
+    "ACT 7:23": [
+      {
+        "sourceRef": "ACT 7:23",
+        "text": "The word for “brothers” here and where the context allows may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 7:37": [
+      {
+        "sourceRef": "ACT 7:37",
+        "text": "TR adds “You shall listen to him.”"
+      }
+    ],
+    "ACT 7:42": [
+      {
+        "sourceRef": "ACT 7:42",
+        "text": "This idiom could also be translated “host of heaven”, or “angelic beings”, or “heavenly bodies.”"
+      }
+    ],
+    "ACT 8:37": [
+      {
+        "sourceRef": "ACT 8:37",
+        "text": "TR adds Philip said, “If you believe with all your heart, you may.” He answered, “I believe that Jesus Christ is the Son of God.”"
+      }
+    ],
+    "ACT 9:5": [
+      {
+        "sourceRef": "ACT 9:5",
+        "text": "TR adds “It’s hard for you to kick against the cattle prods.”"
+      }
+    ],
+    "ACT 9:6": [
+      {
+        "sourceRef": "ACT 9:6",
+        "text": "TR omits “But”"
+      }
+    ],
+    "ACT 9:11": [
+      {
+        "sourceRef": "ACT 9:11",
+        "text": "or, Judas"
+      }
+    ],
+    "ACT 9:28": [
+      {
+        "sourceRef": "ACT 9:28",
+        "text": "TR and NU add “and going out”"
+      }
+    ],
+    "ACT 9:29": [
+      {
+        "sourceRef": "ACT 9:29",
+        "text": "TR and NU omit “Jesus” and reverse the order of verses 28 & 29."
+      },
+      {
+        "sourceRef": "ACT 9:29",
+        "text": "The Hellenists were Hebrews who used Greek language and culture."
+      }
+    ],
+    "ACT 9:30": [
+      {
+        "sourceRef": "ACT 9:30",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 9:36": [
+      {
+        "sourceRef": "ACT 9:36",
+        "text": "“Dorcas” is Greek for “Gazelle.”"
+      }
+    ],
+    "ACT 9:38": [
+      {
+        "sourceRef": "ACT 9:38",
+        "text": "Reading from NU, TR; MT omits “two men”"
+      }
+    ],
+    "ACT 10:3": [
+      {
+        "sourceRef": "ACT 10:3",
+        "text": "3:00 p.m."
+      }
+    ],
+    "ACT 10:6": [
+      {
+        "sourceRef": "ACT 10:6",
+        "text": "TR adds “This one will tell you what it is necessary for you to do.”"
+      }
+    ],
+    "ACT 10:19": [
+      {
+        "sourceRef": "ACT 10:19",
+        "text": "Reading from TR and NU. MT omits “three”"
+      }
+    ],
+    "ACT 10:30": [
+      {
+        "sourceRef": "ACT 10:30",
+        "text": "3:00 p.m."
+      }
+    ],
+    "ACT 10:39": [
+      {
+        "sourceRef": "ACT 10:39",
+        "text": "TR omits “also”"
+      }
+    ],
+    "ACT 11:1": [
+      {
+        "sourceRef": "ACT 11:1",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 11:20": [
+      {
+        "sourceRef": "ACT 11:20",
+        "text": "A Hellenist is someone who keeps Greek customs and culture."
+      }
+    ],
+    "ACT 12:25": [
+      {
+        "sourceRef": "ACT 12:25",
+        "text": "TR reads “from” instead of “to”"
+      }
+    ],
+    "ACT 13:17": [
+      {
+        "sourceRef": "ACT 13:17",
+        "text": "TR, NU add “Israel”"
+      }
+    ],
+    "ACT 13:23": [
+      {
+        "sourceRef": "ACT 13:23",
+        "text": "TR, NU read “a Savior, Jesus” instead of “salvation”"
+      }
+    ],
+    "ACT 13:24": [
+      {
+        "sourceRef": "ACT 13:24",
+        "text": "TR, NU read “to all the people of Israel” instead of “to Israel”"
+      }
+    ],
+    "ACT 13:38": [
+      {
+        "sourceRef": "ACT 13:38",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 14:2": [
+      {
+        "sourceRef": "ACT 14:2",
+        "text": "or, disobedient"
+      }
+    ],
+    "ACT 14:17": [
+      {
+        "sourceRef": "ACT 14:17",
+        "text": "TR reads “us” instead of “you”"
+      }
+    ],
+    "ACT 15:1": [
+      {
+        "sourceRef": "ACT 15:1",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 15:11": [
+      {
+        "sourceRef": "ACT 15:11",
+        "text": "TR adds “Christ”"
+      }
+    ],
+    "ACT 15:22": [
+      {
+        "sourceRef": "ACT 15:22",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 15:34": [
+      {
+        "sourceRef": "ACT 15:34",
+        "text": "Some manuscripts add: But it seemed good to Silas to stay there."
+      }
+    ],
+    "ACT 17:5": [
+      {
+        "sourceRef": "ACT 17:5",
+        "text": "TR reads “And the Jews who were unpersuaded, becoming envious and taking along” instead of “But the unpersuaded Jews took along”"
+      }
+    ],
+    "ACT 17:6": [
+      {
+        "sourceRef": "ACT 17:6",
+        "text": "The word for “brothers” here and where the context allows may be also correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 17:18": [
+      {
+        "sourceRef": "ACT 17:18",
+        "text": "TR omits “also”"
+      }
+    ],
+    "ACT 18:18": [
+      {
+        "sourceRef": "ACT 18:18",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 19:4": [
+      {
+        "sourceRef": "ACT 19:4",
+        "text": "NU omits Christ."
+      }
+    ],
+    "ACT 19:19": [
+      {
+        "sourceRef": "ACT 19:19",
+        "text": "The 50,000 pieces of silver here probably referred to 50,000 drachmas. If so, the value of the burned books was equivalent to about 160 man-years of wages for agricultural laborers"
+      }
+    ],
+    "ACT 20:8": [
+      {
+        "sourceRef": "ACT 20:8",
+        "text": "TR reads “they” instead of “we”"
+      }
+    ],
+    "ACT 20:21": [
+      {
+        "sourceRef": "ACT 20:21",
+        "text": "TR adds “Christ”"
+      }
+    ],
+    "ACT 20:28": [
+      {
+        "sourceRef": "ACT 20:28",
+        "text": "TR, NU omit “the Lord and”"
+      }
+    ],
+    "ACT 20:32": [
+      {
+        "sourceRef": "ACT 20:32",
+        "text": "The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 23:23": [
+      {
+        "sourceRef": "ACT 23:23",
+        "text": "about 9:00 p.m."
+      }
+    ],
+    "ACT 24:6": [
+      {
+        "sourceRef": "ACT 24:6",
+        "text": "TR adds “We wanted to judge him according to our law,”"
+      }
+    ],
+    "ACT 24:7": [
+      {
+        "sourceRef": "ACT 24:7",
+        "text": "TR adds “but the commanding officer, Lysias, came by and with great violence took him out of our hands,”"
+      }
+    ],
+    "ACT 24:8": [
+      {
+        "sourceRef": "ACT 24:8",
+        "text": "TR adds “commanding his accusers to come to you.”"
+      }
+    ],
+    "ACT 27:14": [
+      {
+        "sourceRef": "ACT 27:14",
+        "text": "Or, “a northeaster”."
+      }
+    ],
+    "ACT 27:28": [
+      {
+        "sourceRef": "ACT 27:28",
+        "text": "20 fathoms = 120 feet = 36.6 meters"
+      },
+      {
+        "sourceRef": "ACT 27:28",
+        "text": "15 fathoms = 90 feet = 27.4 meters"
+      }
+    ],
+    "ACT 28:1": [
+      {
+        "sourceRef": "ACT 28:1",
+        "text": "NU reads “we”"
+      }
+    ],
+    "ACT 28:14": [
+      {
+        "sourceRef": "ACT 28:14",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ACT 28:29": [
+      {
+        "sourceRef": "ACT 28:29",
+        "text": "NU omits verse 29."
+      }
+    ],
+    "ROM 1:1": [
+      {
+        "sourceRef": "ROM 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "ROM 1:3": [
+      {
+        "sourceRef": "ROM 1:3",
+        "text": "or, seed"
+      }
+    ],
+    "ROM 3:25": [
+      {
+        "sourceRef": "ROM 3:25",
+        "text": "or, a propitiation"
+      }
+    ],
+    "ROM 7:1": [
+      {
+        "sourceRef": "ROM 7:1",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ROM 8:1": [
+      {
+        "sourceRef": "ROM 8:1",
+        "text": "NU omits “who don’t walk according to the flesh, but according to the Spirit”"
+      }
+    ],
+    "ROM 8:15": [
+      {
+        "sourceRef": "ROM 8:15",
+        "text": "Abba is an Aramaic word for “Father” or “Daddy”, which can be used affectionately and respectfully in prayer to our Father in heaven."
+      }
+    ],
+    "ROM 8:29": [
+      {
+        "sourceRef": "ROM 8:29",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ROM 9:11": [
+      {
+        "sourceRef": "ROM 9:11",
+        "text": "NU puts the phrase “not of works, but of him who calls” at the beginning of verse 12 instead of the end of verse 11."
+      }
+    ],
+    "ROM 9:29": [
+      {
+        "sourceRef": "ROM 9:29",
+        "text": "Greek: Sabaoth (or Hebrew: Tze’va’ot)"
+      }
+    ],
+    "ROM 9:33": [
+      {
+        "sourceRef": "ROM 9:33",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "ROM 10:4": [
+      {
+        "sourceRef": "ROM 10:4",
+        "text": "or, completion, or end"
+      }
+    ],
+    "ROM 11:25": [
+      {
+        "sourceRef": "ROM 11:25",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ROM 13:9": [
+      {
+        "sourceRef": "ROM 13:9",
+        "text": "TR adds “You shall not give false testimony,”"
+      }
+    ],
+    "ROM 16:27": [
+      {
+        "sourceRef": "ROM 14:26",
+        "text": "TR places verses 24-26 after Romans 16:24 as verses 25-27."
+      }
+    ],
+    "ROM 15:7": [
+      {
+        "sourceRef": "ROM 15:7",
+        "text": "TR reads “us” instead of “you”"
+      }
+    ],
+    "ROM 15:14": [
+      {
+        "sourceRef": "ROM 15:14",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ROM 16:1": [
+      {
+        "sourceRef": "ROM 16:1",
+        "text": "or, deacon"
+      }
+    ],
+    "ROM 16:14": [
+      {
+        "sourceRef": "ROM 16:14",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "ROM 16:25": [
+      {
+        "sourceRef": "ROM 16:25",
+        "text": "TR places Romans 14:24-26 at the end of Romans instead of at the end of chapter 14, and numbers these verses 16:25-27."
+      }
+    ],
+    "1CO 1:1": [
+      {
+        "sourceRef": "1CO 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "1CO 1:10": [
+      {
+        "sourceRef": "1CO 1:10",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "1CO 7:3": [
+      {
+        "sourceRef": "1CO 7:3",
+        "text": "NU and TR have “what is owed her” instead of “the affection owed her”."
+      }
+    ],
+    "1CO 9:20": [
+      {
+        "sourceRef": "1CO 9:20",
+        "text": "NU adds: though I myself am not under the law"
+      }
+    ],
+    "1CO 10:9": [
+      {
+        "sourceRef": "1CO 10:9",
+        "text": "NU reads “the Lord” instead of “Christ”."
+      }
+    ],
+    "1CO 11:3": [
+      {
+        "sourceRef": "1CO 11:3",
+        "text": "or, origin"
+      },
+      {
+        "sourceRef": "1CO 11:3",
+        "text": "or, origin"
+      },
+      {
+        "sourceRef": "1CO 11:3",
+        "text": "or, origin"
+      }
+    ],
+    "1CO 12:2": [
+      {
+        "sourceRef": "1CO 12:2",
+        "text": "or Gentiles"
+      }
+    ],
+    "1CO 14:6": [
+      {
+        "sourceRef": "1CO 14:6",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "1CO 15:49": [
+      {
+        "sourceRef": "1CO 15:49",
+        "text": "NU, TR read “we will” instead of “let’s”"
+      }
+    ],
+    "1CO 15:50": [
+      {
+        "sourceRef": "1CO 15:50",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "1CO 15:51": [
+      {
+        "sourceRef": "1CO 15:51",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "1CO 15:55": [
+      {
+        "sourceRef": "1CO 15:55",
+        "text": "or, Hell"
+      }
+    ],
+    "1CO 16:22": [
+      {
+        "sourceRef": "1CO 16:22",
+        "text": "Greek: anathema."
+      },
+      {
+        "sourceRef": "1CO 16:22",
+        "text": "Aramaic: Maranatha!"
+      }
+    ],
+    "2CO 1:1": [
+      {
+        "sourceRef": "2CO 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "2CO 1:8": [
+      {
+        "sourceRef": "2CO 1:8",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "2CO 1:11": [
+      {
+        "sourceRef": "2CO 1:11",
+        "text": "+ MT: your; TR and NU: our"
+      }
+    ],
+    "2CO 4:14": [
+      {
+        "sourceRef": "2CO 4:14",
+        "text": "NU reads with instead of through."
+      }
+    ],
+    "2CO 5:17": [
+      {
+        "sourceRef": "2CO 5:17",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "2CO 11:22": [
+      {
+        "sourceRef": "2CO 11:22",
+        "text": "or, seed"
+      }
+    ],
+    "GAL 1:1": [
+      {
+        "sourceRef": "GAL 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "GAL 1:2": [
+      {
+        "sourceRef": "GAL 1:2",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "GAL 1:20": [
+      {
+        "sourceRef": "GAL 1:20",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "GAL 3:16": [
+      {
+        "sourceRef": "GAL 3:16",
+        "text": "or, seed"
+      },
+      {
+        "sourceRef": "GAL 3:16",
+        "text": "or, seeds"
+      }
+    ],
+    "GAL 4:6": [
+      {
+        "sourceRef": "GAL 4:6",
+        "text": "Abba is a Greek spelling for the Aramaic word for “Father” or “Daddy” used in a familiar, respectful, and loving way."
+      }
+    ],
+    "GAL 5:22": [
+      {
+        "sourceRef": "GAL 5:22",
+        "text": "or, faithfulness"
+      }
+    ],
+    "EPH 1:1": [
+      {
+        "sourceRef": "EPH 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "EPH 1:18": [
+      {
+        "sourceRef": "EPH 1:18",
+        "text": "TR reads “understanding” instead of “hearts”"
+      }
+    ],
+    "EPH 3:9": [
+      {
+        "sourceRef": "EPH 3:9",
+        "text": "TR reads “fellowship” instead of “administration”"
+      }
+    ],
+    "EPH 4:11": [
+      {
+        "sourceRef": "EPH 4:11",
+        "text": "or, pastors"
+      }
+    ],
+    "EPH 4:27": [
+      {
+        "sourceRef": "EPH 4:27",
+        "text": "or, opportunity"
+      }
+    ],
+    "EPH 6:17": [
+      {
+        "sourceRef": "EPH 6:17",
+        "text": "from the Greek “ῥῆμα” (rhema), which means “spoken word”"
+      }
+    ],
+    "PHI 1:1": [
+      {
+        "sourceRef": "PHI 1:1",
+        "text": "“Christ” means “Anointed One”."
+      },
+      {
+        "sourceRef": "PHI 1:1",
+        "text": "or, superintendents, or bishops"
+      },
+      {
+        "sourceRef": "PHI 1:1",
+        "text": "Or, deacons"
+      }
+    ],
+    "PHI 1:5": [
+      {
+        "sourceRef": "PHI 1:5",
+        "text": "The word translated “partnership” (κοινωνίᾳ) also means “fellowship” and “sharing”."
+      }
+    ],
+    "PHI 1:12": [
+      {
+        "sourceRef": "PHI 1:12",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "PHI 1:13": [
+      {
+        "sourceRef": "PHI 1:13",
+        "text": "or, praetorian"
+      }
+    ],
+    "PHI 1:26": [
+      {
+        "sourceRef": "PHI 1:26",
+        "text": "or, rejoicing"
+      }
+    ],
+    "COL 1:1": [
+      {
+        "sourceRef": "COL 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "COL 1:2": [
+      {
+        "sourceRef": "COL 1:2",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "COL 1:7": [
+      {
+        "sourceRef": "COL 1:7",
+        "text": "NU reads our"
+      }
+    ],
+    "COL 1:14": [
+      {
+        "sourceRef": "COL 1:14",
+        "text": "TR adds “through his blood,”"
+      }
+    ],
+    "1TH 1:1": [
+      {
+        "sourceRef": "1TH 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "1TH 1:4": [
+      {
+        "sourceRef": "1TH 1:4",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "1TH 2:19": [
+      {
+        "sourceRef": "1TH 2:19",
+        "text": "TR adds “Christ”"
+      }
+    ],
+    "1TH 4:4": [
+      {
+        "sourceRef": "1TH 4:4",
+        "text": "literally, possess his own vessel"
+      }
+    ],
+    "2TH 1:3": [
+      {
+        "sourceRef": "2TH 1:3",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "2TH 1:12": [
+      {
+        "sourceRef": "2TH 1:12",
+        "text": "TR adds “Christ”"
+      }
+    ],
+    "2TH 2:3": [
+      {
+        "sourceRef": "2TH 2:3",
+        "text": "or, falling away, or, defection"
+      }
+    ],
+    "1TI 1:1": [
+      {
+        "sourceRef": "1TI 1:1",
+        "text": "NU reads Christ Jesus and omits the Lord."
+      }
+    ],
+    "1TI 2:9": [
+      {
+        "sourceRef": "1TI 2:9",
+        "text": "The word for “not” is the negative particle “μη” which denies an expected idea, as opposed to the usual word for “not” (ου) which denies a fact. Thus “μη” in this context is denying an expected idea (that women can be properly dressed without good works)."
+      }
+    ],
+    "1TI 3:1": [
+      {
+        "sourceRef": "1TI 3:1",
+        "text": "or, superintendent, or bishop"
+      }
+    ],
+    "1TI 3:8": [
+      {
+        "sourceRef": "1TI 3:8",
+        "text": "or, Deacons."
+      }
+    ],
+    "1TI 3:10": [
+      {
+        "sourceRef": "1TI 3:10",
+        "text": "or, serve as deacons"
+      }
+    ],
+    "1TI 3:12": [
+      {
+        "sourceRef": "1TI 3:12",
+        "text": "or, deacons"
+      }
+    ],
+    "1TI 3:13": [
+      {
+        "sourceRef": "1TI 3:13",
+        "text": "or, served well as deacons"
+      }
+    ],
+    "1TI 3:16": [
+      {
+        "sourceRef": "1TI 3:16",
+        "text": "NU replaces “God” with “who”"
+      }
+    ],
+    "1TI 5:4": [
+      {
+        "sourceRef": "1TI 5:4",
+        "text": "TR adds “good and”"
+      }
+    ],
+    "1TI 6:5": [
+      {
+        "sourceRef": "1TI 6:5",
+        "text": "NU omits “Withdraw yourself from such.”"
+      }
+    ],
+    "2TI 1:1": [
+      {
+        "sourceRef": "2TI 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "2TI 2:8": [
+      {
+        "sourceRef": "2TI 2:8",
+        "text": "or, seed"
+      }
+    ],
+    "2TI 2:19": [
+      {
+        "sourceRef": "2TI 2:19",
+        "text": "TR reads “Christ” instead of “the Lord”"
+      }
+    ],
+    "2TI 3:16": [
+      {
+        "sourceRef": "2TI 3:16",
+        "text": "or, Every writing inspired by God is"
+      }
+    ],
+    "TIT 1:1": [
+      {
+        "sourceRef": "TIT 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "PHM 1:1": [
+      {
+        "sourceRef": "PHM 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "PHM 1:10": [
+      {
+        "sourceRef": "PHM 1:10",
+        "text": "Onesimus means “useful”."
+      }
+    ],
+    "HEB 2:7": [
+      {
+        "sourceRef": "HEB 2:7",
+        "text": "TR adds “and set him over the works of your hands”"
+      }
+    ],
+    "HEB 2:11": [
+      {
+        "sourceRef": "HEB 2:11",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "HEB 2:16": [
+      {
+        "sourceRef": "HEB 2:16",
+        "text": "or, seed"
+      }
+    ],
+    "HEB 3:6": [
+      {
+        "sourceRef": "HEB 3:6",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "HEB 8:8": [
+      {
+        "sourceRef": "HEB 8:8",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "HEB 8:11": [
+      {
+        "sourceRef": "HEB 8:11",
+        "text": "TR reads “neighbor” instead of “fellow citizen”"
+      }
+    ],
+    "HEB 9:1": [
+      {
+        "sourceRef": "HEB 9:1",
+        "text": "TR adds “tabernacle”"
+      }
+    ],
+    "HEB 11:7": [
+      {
+        "sourceRef": "HEB 11:7",
+        "text": "or, reverence"
+      }
+    ],
+    "HEB 11:13": [
+      {
+        "sourceRef": "HEB 11:13",
+        "text": "TR adds “and being convinced of”"
+      }
+    ],
+    "HEB 11:17": [
+      {
+        "sourceRef": "HEB 11:17",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "HEB 12:20": [
+      {
+        "sourceRef": "HEB 12:20",
+        "text": "TR adds “or shot with an arrow”"
+      }
+    ],
+    "JAM 1:1": [
+      {
+        "sourceRef": "JAM 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "JAM 1:2": [
+      {
+        "sourceRef": "JAM 1:2",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "JAM 1:21": [
+      {
+        "sourceRef": "JAM 1:21",
+        "text": "or, preserve your life."
+      }
+    ],
+    "JAM 2:2": [
+      {
+        "sourceRef": "JAM 2:2",
+        "text": "or, meeting"
+      }
+    ],
+    "JAM 3:4": [
+      {
+        "sourceRef": "JAM 3:4",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JAM 3:6": [
+      {
+        "sourceRef": "JAM 3:6",
+        "text": "or, Hell"
+      }
+    ],
+    "JAM 5:4": [
+      {
+        "sourceRef": "JAM 5:4",
+        "text": "Greek: Sabaoth (or Hebrew: Tze’va’ot)"
+      }
+    ],
+    "JAM 5:12": [
+      {
+        "sourceRef": "JAM 5:12",
+        "text": "TR reads “under judgment” instead of “into hypocrisy”"
+      }
+    ],
+    "1PE 1:1": [
+      {
+        "sourceRef": "1PE 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "1PE 1:13": [
+      {
+        "sourceRef": "1PE 1:13",
+        "text": "literally, “gird up the waist of your mind” or “put on the belt of the waist of your mind”"
+      }
+    ],
+    "1PE 2:6": [
+      {
+        "sourceRef": "1PE 2:6",
+        "text": "“Behold”, from “הִנֵּה” or “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "1PE 2:21": [
+      {
+        "sourceRef": "1PE 2:21",
+        "text": "TR reads “us” instead of “you”"
+      }
+    ],
+    "1PE 2:24": [
+      {
+        "sourceRef": "1PE 2:24",
+        "text": "or, stripes"
+      }
+    ],
+    "1PE 2:25": [
+      {
+        "sourceRef": "1PE 2:25",
+        "text": "“Overseer” is from the Greek ἐπίσκοπον, which can mean overseer, curator, guardian, or superintendent."
+      }
+    ],
+    "2PE 1:1": [
+      {
+        "sourceRef": "2PE 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "2PE 1:10": [
+      {
+        "sourceRef": "2PE 1:10",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "2PE 2:2": [
+      {
+        "sourceRef": "2PE 2:2",
+        "text": "TR reads “destructive” instead of “immoral”"
+      }
+    ],
+    "2PE 2:4": [
+      {
+        "sourceRef": "2PE 2:4",
+        "text": "Tartarus is another name for Hell"
+      }
+    ],
+    "1JO 1:3": [
+      {
+        "sourceRef": "1JO 1:3",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "1JO 2:1": [
+      {
+        "sourceRef": "1JO 2:1",
+        "text": "Greek παρακλητον: Counselor, Helper, Intercessor, Advocate, and Comforter."
+      }
+    ],
+    "1JO 2:2": [
+      {
+        "sourceRef": "1JO 2:2",
+        "text": "“atoning sacrifice” is from the Greek “ιλασμος”, an appeasing, propitiating, or the means of appeasement or propitiation—the sacrifice that turns away God’s wrath because of our sin."
+      }
+    ],
+    "1JO 2:20": [
+      {
+        "sourceRef": "1JO 2:20",
+        "text": "Or, “know what is true”, or, “know all things”"
+      }
+    ],
+    "1JO 2:23": [
+      {
+        "sourceRef": "1JO 2:23",
+        "text": "MT omits: He who confesses the Son has the Father also."
+      }
+    ],
+    "1JO 4:9": [
+      {
+        "sourceRef": "1JO 4:9",
+        "text": "The phrase “only born” is from the Greek word “μονογενη”, which is sometimes translated “only begotten” or “one and only”."
+      }
+    ],
+    "1JO 4:10": [
+      {
+        "sourceRef": "1JO 4:10",
+        "text": "“atoning sacrifice” is from the Greek “ιλασμος”, an appeasing, propitiating, or the means of appeasement or propitiation—the sacrifice that turns away God’s wrath because of our sin."
+      }
+    ],
+    "1JO 4:19": [
+      {
+        "sourceRef": "1JO 4:19",
+        "text": "NU omits “him”."
+      }
+    ],
+    "1JO 5:7": [
+      {
+        "sourceRef": "1JO 5:7",
+        "text": "Only a few recent manuscripts add “in heaven: the Father, the Word, and the Holy Spirit; and these three are one. And there are three that testify on earth:”"
+      }
+    ],
+    "2JO 1:3": [
+      {
+        "sourceRef": "2JO 1:3",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "JUD 1:1": [
+      {
+        "sourceRef": "JUD 1:1",
+        "text": "or, Judah"
+      },
+      {
+        "sourceRef": "JUD 1:1",
+        "text": "“Christ” means “Anointed One”."
+      }
+    ],
+    "JUD 1:14": [
+      {
+        "sourceRef": "JUD 1:14",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "JUD 1:24": [
+      {
+        "sourceRef": "JUD 1:24",
+        "text": "TR and NU read “you”"
+      }
+    ],
+    "REV 1:1": [
+      {
+        "sourceRef": "REV 1:1",
+        "text": "“Christ” means “Anointed One”."
+      },
+      {
+        "sourceRef": "REV 1:1",
+        "text": "or, messenger (here and wherever angel is mentioned)"
+      }
+    ],
+    "REV 1:7": [
+      {
+        "sourceRef": "REV 1:7",
+        "text": "“Behold”, from “ἰδοὺ”, means look at, take notice, observe, see, or gaze at. It is often used as an interjection."
+      }
+    ],
+    "REV 1:8": [
+      {
+        "sourceRef": "REV 1:8",
+        "text": "TR adds “the Beginning and the End”"
+      },
+      {
+        "sourceRef": "REV 1:8",
+        "text": "TR omits “God”"
+      }
+    ],
+    "REV 1:11": [
+      {
+        "sourceRef": "REV 1:11",
+        "text": "TR adds “I am the Alpha and the Omega, the First and the Last.”"
+      },
+      {
+        "sourceRef": "REV 1:11",
+        "text": "TR adds “which are in Asia”"
+      }
+    ],
+    "REV 1:18": [
+      {
+        "sourceRef": "REV 1:18",
+        "text": "or, Hell"
+      }
+    ],
+    "REV 1:20": [
+      {
+        "sourceRef": "REV 1:20",
+        "text": "or, messengers (here and wherever angels are mentioned)"
+      }
+    ],
+    "REV 2:3": [
+      {
+        "sourceRef": "REV 2:3",
+        "text": "TR adds “have labored and”"
+      }
+    ],
+    "REV 2:15": [
+      {
+        "sourceRef": "REV 2:15",
+        "text": "TR reads “which I hate” instead of “likewise”"
+      }
+    ],
+    "REV 2:17": [
+      {
+        "sourceRef": "REV 2:17",
+        "text": "Manna is supernatural food, named after the Hebrew for “What is it?”. See Exodus 11:7-9."
+      }
+    ],
+    "REV 2:20": [
+      {
+        "sourceRef": "REV 2:20",
+        "text": "TR, NU read “that” instead of “your”"
+      }
+    ],
+    "REV 3:2": [
+      {
+        "sourceRef": "REV 3:2",
+        "text": "NU & TR read “which were about to die” instead of “which you were about to throw away”."
+      }
+    ],
+    "REV 3:14": [
+      {
+        "sourceRef": "REV 3:14",
+        "text": "or, Source, or Head"
+      }
+    ],
+    "REV 4:8": [
+      {
+        "sourceRef": "REV 4:8",
+        "text": "Hodges/Farstad MT reads “holy” 9 times instead of 3."
+      }
+    ],
+    "REV 4:11": [
+      {
+        "sourceRef": "REV 4:11",
+        "text": "TR omits “and God, the Holy One,”"
+      }
+    ],
+    "REV 5:13": [
+      {
+        "sourceRef": "REV 5:13",
+        "text": "TR omits “Amen!”"
+      }
+    ],
+    "REV 5:14": [
+      {
+        "sourceRef": "REV 5:14",
+        "text": "TR adds “twenty-four”"
+      },
+      {
+        "sourceRef": "REV 5:14",
+        "text": "TR adds “the one living forever and ever”"
+      }
+    ],
+    "REV 6:6": [
+      {
+        "sourceRef": "REV 6:6",
+        "text": "A choenix is a dry volume measure that is a little more than a liter (a little more than a quart)."
+      }
+    ],
+    "REV 6:8": [
+      {
+        "sourceRef": "REV 6:8",
+        "text": "or, Hell"
+      }
+    ],
+    "REV 6:11": [
+      {
+        "sourceRef": "REV 6:11",
+        "text": "The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”"
+      }
+    ],
+    "REV 7:14": [
+      {
+        "sourceRef": "REV 7:14",
+        "text": "or, oppression"
+      }
+    ],
+    "REV 8:7": [
+      {
+        "sourceRef": "REV 8:7",
+        "text": "TR omits “One third of the earth was burned up”"
+      }
+    ],
+    "REV 8:13": [
+      {
+        "sourceRef": "REV 8:13",
+        "text": "TR reads “angel” instead of “eagle”"
+      }
+    ],
+    "REV 9:2": [
+      {
+        "sourceRef": "REV 9:2",
+        "text": "TR adds “great”"
+      }
+    ],
+    "REV 9:11": [
+      {
+        "sourceRef": "REV 9:11",
+        "text": "“Abaddon” is a Hebrew word that means “ruin”, “destruction”, or “the place of destruction”"
+      },
+      {
+        "sourceRef": "REV 9:11",
+        "text": "“Apollyon” means “Destroyer”."
+      }
+    ],
+    "REV 9:16": [
+      {
+        "sourceRef": "REV 9:16",
+        "text": "literally, “ten thousands of ten thousands”"
+      }
+    ],
+    "REV 9:21": [
+      {
+        "sourceRef": "REV 9:21",
+        "text": "The word for “sorceries” (pharmakeia) also implies the use of potions, poisons, and drugs"
+      }
+    ],
+    "REV 10:11": [
+      {
+        "sourceRef": "REV 10:11",
+        "text": "TR reads “He” instead of “They”"
+      }
+    ],
+    "REV 11:17": [
+      {
+        "sourceRef": "REV 11:17",
+        "text": "TR adds “and who is coming”"
+      }
+    ],
+    "REV 12:17": [
+      {
+        "sourceRef": "REV 12:17",
+        "text": "or, seed"
+      }
+    ],
+    "REV 13:1": [
+      {
+        "sourceRef": "REV 13:1",
+        "text": "NU reads he stood"
+      }
+    ],
+    "REV 13:10": [
+      {
+        "sourceRef": "REV 13:10",
+        "text": "TR reads “If anyone leads into captivity, into captivity he goes. If anyone will kill with the sword, he must be killed with a sword.” instead of “If anyone is to go into captivity, he will go into captivity. If anyone is to be killed with the sword, he must be killed.”"
+      }
+    ],
+    "REV 13:14": [
+      {
+        "sourceRef": "REV 13:14",
+        "text": "NU omits “my own”"
+      }
+    ],
+    "REV 14:5": [
+      {
+        "sourceRef": "REV 14:5",
+        "text": "TR adds “before the throne of God”"
+      }
+    ],
+    "REV 14:20": [
+      {
+        "sourceRef": "REV 14:20",
+        "text": "1600 stadia = 296 kilometers or 184 miles"
+      }
+    ],
+    "REV 15:2": [
+      {
+        "sourceRef": "REV 15:2",
+        "text": "TR adds “his mark,”"
+      }
+    ],
+    "REV 16:12": [
+      {
+        "sourceRef": "REV 16:12",
+        "text": "or, east"
+      }
+    ],
+    "REV 16:21": [
+      {
+        "sourceRef": "REV 16:21",
+        "text": "A talent is about 30 kilograms or 66 pounds."
+      }
+    ],
+    "REV 17:8": [
+      {
+        "sourceRef": "REV 17:8",
+        "text": "TR reads “yet is” instead of “shall be present”"
+      }
+    ],
+    "REV 19:17": [
+      {
+        "sourceRef": "REV 19:17",
+        "text": "TR reads “supper of the great God” instead of “great supper of God”"
+      }
+    ],
+    "REV 20:2": [
+      {
+        "sourceRef": "REV 20:2",
+        "text": "TR and NU omit “who deceives the whole inhabited earth”."
+      }
+    ],
+    "REV 20:13": [
+      {
+        "sourceRef": "REV 20:13",
+        "text": "or, Hell"
+      }
+    ],
+    "REV 20:14": [
+      {
+        "sourceRef": "REV 20:14",
+        "text": "or, Hell"
+      }
+    ],
+    "REV 21:8": [
+      {
+        "sourceRef": "REV 21:8",
+        "text": "TR and NU omit “sinners”"
+      },
+      {
+        "sourceRef": "REV 21:8",
+        "text": "The word for “sorcerers” here also includes users of potions and drugs."
+      }
+    ],
+    "REV 21:16": [
+      {
+        "sourceRef": "REV 21:16",
+        "text": "12,012 stadia = 2,221 kilometers or 1,380 miles. TR reads 12,000 stadia instead of 12,012 stadia."
+      }
+    ],
+    "REV 21:17": [
+      {
+        "sourceRef": "REV 21:17",
+        "text": "144 cubits is about 65.8 meters or 216 feet"
+      }
+    ],
+    "REV 21:19": [
+      {
+        "sourceRef": "REV 21:19",
+        "text": "or, lapis lazuli"
+      }
+    ],
+    "REV 22:1": [
+      {
+        "sourceRef": "REV 22:1",
+        "text": "TR adds “pure”"
+      }
+    ],
+    "REV 22:14": [
+      {
+        "sourceRef": "REV 22:14",
+        "text": "NU reads “wash their robes” instead of “do his commandments”."
+      }
+    ],
+    "REV 22:19": [
+      {
+        "sourceRef": "REV 22:19",
+        "text": "TR reads “Book” instead of “tree”"
+      }
+    ]
+  }
+}

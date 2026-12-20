@@ -54,6 +54,12 @@ function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
  $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.web)||'No main-text verse at this number.'
  if($('translation').value==='web'&&v.webRef)$('reveal').append(el('small',' · WEB '+label(v.webRef),'muted'))
+ const webNoteReveal=$('webNoteReveal')
+ webNoteReveal.replaceChildren()
+ if($('translation').value!=='asv'){
+  const footnotes=webFootnoteList(v)
+  if(footnotes)webNoteReveal.append(footnotes)
+ }
  const button=$('bookmark')
  paintBookmark(button,v.ref,true)
  button.onclick=()=>{toggleBookmark(v.ref);$('verseActions').close()}
