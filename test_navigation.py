@@ -1,4 +1,4 @@
-"""Test universal navigation, placement, and non-destructive deployments."""
+"""Verify direct site navigation, history, and non-destructive deployment."""
 import hashlib
 import json
 import os
@@ -11,157 +11,145 @@ import tempfile
 import zlib
 from pathlib import Path
 from datetime import datetime
-from deploy_about import (with_reader, validate_ribbon, NAV_HTML, NAV_CSS, NAV_JS,
-                          SITE_CSS, SITE_JS, TOOL_BOOT, RIBBON_NAME, GITHUB_URL)
+from deploy_about import (with_reader, same_footer, validate_ribbon, SITE_CSS, SITE_JS,
+                          SIMPLE_CSS, SIMPLE_JS, TOOL_POSITION, CLEAR_HISTORY, RIBBON_NAME, GITHUB_URL,
+                          sitebar, toolbar)
 
 ROOT = Path(__file__).resolve().parent
 template = (ROOT / "reader.html").read_text()
 about = (ROOT / "about.html").read_text()
 assert with_reader(template) == template
-for html in (template, about):
-    assert SITE_CSS in html and SITE_JS in html and TOOL_BOOT in html
-    assert html.index(TOOL_BOOT) < html.index("<style>")
-    assert html.count('id="biblio-sitebar"') == html.count('id="biblio-reader-tools"') == 1
-    assert f'href="{GITHUB_URL}"><img src="{RIBBON_NAME}"' in html
-    assert 'id="biblio-about-nav"' not in html
+assert same_footer(about,template) == about
+for s in (template,about):
+    assert SIMPLE_CSS in s and SIMPLE_JS in s
+    assert s.count('id="biblio-sitebar"') == 1
+    assert s.count('id="biblio-saved-links"') == 1
+    assert 'id="biblio-menu-toggle"' not in s
+    assert 'id="biblio-about-nav"' not in s
+assert 'class="page about-page"' in about
+assert 'id="biblio-reader-tools"' not in about
+assert 'id="biblio-github-ribbon"' not in template
+assert f'href="{GITHUB_URL}"><img src="{RIBBON_NAME}"' in about
 assert 'href="index.html?biblio-panel=search"' in about
-assert 'href="index.html?biblio-panel=saved"' in about
+for dest in ("verses","words","history"):
+    assert f'href="index.html?biblio-panel={dest}"' in about
 
-# Generate a transparent valid PNG fixture with the original ribbon's dimensions.
-def chunk(tag, data):
-    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag+data))
-png = (b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',149,149,8,6,0,0,0))+
-       chunk(b'IDAT',zlib.compress((b'\0'+b'\0'*149*4)*149))+chunk(b'IEND',b''))
-assert validate_ribbon(png) == png
+def chunk(tag,data):
+    return struct.pack(">I",len(data))+tag+data+struct.pack(">I",zlib.crc32(tag+data))
+png=(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',149,149,8,6,0,0,0))+
+     chunk(b'IDAT',zlib.compress((b'\0'+b'\0'*149*4)*149))+chunk(b'IEND',b''))
+assert validate_ribbon(png)==png
 
-# Enough synthetic text to run the existing reader on the fixed date.
-names = {"GEN": "Genesis", "LUK": "Luke"}
-verses = [dict(ref=f"{book} 1:{n}", text="Testo", web="Test", asv="Test", g=[0])
-          for book, total in [("GEN", 5), ("LUK", 80)] for n in range(1,total+1)]
-data = json.dumps(dict(names=names, verses=verses, entries=[["test", "noun"]]))
-html = template.replace("__DATA__", data)
-# Restore the former single dock, then exercise the actual deployment migration.
-old = re.sub(r'<nav id="biblio-sitebar".*?</nav>\s*<a id="biblio-github-ribbon".*?</a>\s*<nav id="biblio-reader-tools".*?</nav>',
-             '<nav class="dock" aria-label="Reader"><strong lang="eo"><a href="#" id="brand">La Sankta Biblio</a></strong>'
-             '<button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button>'
-             '<button id="focus">Focus</button><button id="settingsButton" aria-expanded="false">Aa</button>'+NAV_HTML+'</nav>',
-             html,count=1,flags=re.S)
-old = old.replace(TOOL_BOOT,"").replace("\n"+SITE_CSS,"\n"+NAV_CSS).replace(SITE_JS,NAV_JS)
-assert 'id="biblio-about-nav"' in old
+# Enough synthetic Scripture for the real reader and its daily reading.
+names={"GEN":"Genesis","LUK":"Luke"}
+verses=[dict(ref=f"{b} 1:{i}",text="Testo",web="Test",asv="Test",g=[0])
+        for b,n in [("GEN",5),("LUK",80)] for i in range(1,n+1)]
+verses[0].update(text="Komenco",web="Beginning",asv="Beginning")
+data=json.dumps(dict(names=names,verses=verses,entries=[["test","noun"]]))
+html=template.replace("__DATA__", data)
+# Recreate the immediately preceding universal Menu design, with its ribbon and search toolbar.
+old=re.sub(r'<nav id="biblio-sitebar"[^>]*>.*?</nav>\s*<nav id="biblio-reader-tools"[^>]*>.*?</nav>',
+           lambda _:sitebar()+toolbar('<button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton">Aa</button>'),html,count=1,flags=re.S)
+old=old.replace(SIMPLE_CSS,SITE_CSS).replace(SIMPLE_JS,SITE_JS).replace(TOOL_POSITION,"").replace(CLEAR_HISTORY,"")
+# This old HTML still contains modern shelf code; restore its previous handler and markup.
+old=re.sub(r'function openSaved\(id=\'marks\'\)\{.*?\$\(\'find\'\)\.onclick=', 
+           "for(let id of ['marks','words','historyTab'])$(id).onclick=()=>shelf(id)\n$('library').onclick=()=>{openPanel(false);shelf('marks')}\n$('find').onclick=",old,count=1,flags=re.S)
+assert 'id="biblio-menu-toggle"' in old and 'id="biblio-github-ribbon"' in old
 
 with tempfile.TemporaryDirectory() as tmp:
-    root=Path(tmp);site=root/"site";site.mkdir(); deploy_dir=root/"deploy";deploy_dir.mkdir()
+    root=Path(tmp);site=root/"site";site.mkdir();deploy_dir=root/"deploy";deploy_dir.mkdir()
     for name in ("deploy_about.py","about.html"):
         shutil.copyfile(ROOT/name,deploy_dir/name)
-    (deploy_dir/RIBBON_NAME).write_bytes(png)
+    # Test reuse of the already-installed ribbon instead of a new download.
+    (site/RIBBON_NAME).write_bytes(png)
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("'"+RIBBON_NAME+"',",""))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v24-direct-navigation","v23-universal-navigation"))
     (site/"audio-index.json").write_text('{"fixture":true}')
     (site/"recording.mp3").write_bytes(b"untouched")
     (site/"word-audio-index.json").write_text('{"fixture":true}')
-    def snapshots():
-        return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in site.iterdir()}
-    def deploy(*args):
-        return subprocess.check_output([sys.executable,str(deploy_dir/"deploy_about.py"),str(site),*args],text=True)
+    def snapshots():return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in site.iterdir()}
+    def deploy(*args):return subprocess.check_output([sys.executable,str(deploy_dir/"deploy_about.py"),str(site),*args],text=True)
     before=snapshots()
     deploy("--check")
     assert snapshots()==before
     deploy()
     installed=snapshots()
-    for name in ("recording.mp3","audio-index.json","word-audio-index.json"):
+    for name in ("recording.mp3","audio-index.json","word-audio-index.json",RIBBON_NAME):
         assert before[name]==installed[name]
-    assert data in (site/"index.html").read_text()
-    assert 'word-audio-index.json' in (site/"index.html").read_text() if 'word-audio-index.json' in html else True
-    assert (site/"index.html").read_text()==(site/"Interactive.html").read_text()
-    assert RIBBON_NAME in (site/"sw.js").read_text()
-    assert (site/RIBBON_NAME).read_bytes()==png
+    reader=(site/"index.html").read_text()
+    assert data in reader and 'id="biblio-github-ribbon"' not in reader
+    assert 'id="clearHistory"' in reader and "function openSaved(" in reader
+    assert same_footer((site/"about.html").read_text(),reader)==(site/"about.html").read_text()
+    assert (site/"Interactive.html").read_text()==reader
     assert (site/"index.html").stat().st_mode & 0o777==0o644
     deploy()
     assert snapshots()==installed
-    print("PASS: previous reader migration, ribbon, cache, idempotence, corpus and audio preservation")
+    print("PASS deployment migration, exact footer, ribbon reuse, idempotence, Scripture and audio preservation")
     if "--patch-only" in sys.argv:
         sys.exit(0)
 
-    # Full navigation/layout checks when Chromium is installed.
     from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
     from functools import partial
     from threading import Thread
-    from playwright.sync_api import sync_playwright, expect
+    from playwright.sync_api import sync_playwright,expect
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=site))
     Thread(target=server.serve_forever,daemon=True).start()
     url=f"http://127.0.0.1:{server.server_port}/index.html"
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None,args=["--no-sandbox"])
-            for width in (320,375,800,801,1024,1400):
-                mobile=width<=800
-                context=browser.new_context(viewport={"width":width,"height":850},has_touch=mobile,is_mobile=mobile,service_workers="block")
-                page=context.new_page()
-                errors=[]
+            for width in (320,375,720,801,1024,1400):
+                touch=width<=720
+                context=browser.new_context(viewport={"width":width,"height":850},has_touch=touch,is_mobile=touch,service_workers="block")
+                page=context.new_page();errors=[]
                 page.on("pageerror",lambda err:errors.append(str(err)))
                 page.clock.install(time=datetime(2026,12,19,12))
                 page.goto(url)
-                menu=page.locator("#biblio-menu-toggle")
-                links=page.locator("#biblio-menu-links")
-                tools=page.locator("#biblio-reader-tools")
-                def open_menu():
-                    if mobile:menu.tap()
-                    else:menu.hover()
-                    expect(links).to_be_visible()
-                def pick_position(pos):
-                    open_menu()
-                    page.locator("#biblio-toolbar-position").select_option(pos)
-                    expect(page.locator("html")).to_have_attribute("data-tools",pos)
-                    page.locator("#biblio-menu-toggle").press("Escape")
-                    expect(links).to_be_hidden()
-                def check_bottom():
-                    b=tools.bounding_box()
-                    assert b["y"]+b["height"]>=848,(width,b)
-                expect(menu).to_be_visible()
-                expect(page.locator("#find")).to_be_visible()
-                expect(page.locator("#library")).to_be_visible()
-                expect(page.locator("#listen")).to_be_hidden()
-                check_bottom()
-                pick_position("left")
-                b=tools.bounding_box()
-                if mobile:check_bottom()
-                else:assert b["x"]<20 and b["y"]>50,(width,b)
+                page.evaluate("""localStorage.setItem('learn10',JSON.stringify({marks:['GEN 1:1'],words:[{word:'Komenco',en:'beginning',ref:'GEN 1:1'}],recent:['GEN 1']}))""")
                 page.reload()
-                expect(page.locator("html")).to_have_attribute("data-tools","left")
-                open_menu()
-                links.get_by_text("About",exact=True).click()
-                expect(page.locator("h1")).to_have_text("About")
-                expect(menu).to_be_visible()
-                expect(page.locator("#find")).to_be_visible()
-                expect(page.locator("#library")).to_be_visible()
+                saved=page.locator("#library");links=page.locator("#biblio-saved-links")
+                def open_saved():
+                    if touch:saved.tap()
+                    else:saved.hover()
+                    expect(links).to_be_visible()
+                def close_panel():page.locator("#panel form button").click()
+                expect(page.locator("#biblio-sitebar")).to_be_visible()
+                expect(page.locator("#biblio-reader-tools")).to_be_hidden()
+                expect(page.locator("#biblio-github-ribbon")).to_have_count(0)
+                page.locator("#biblio-sitebar").get_by_text("About",exact=True).click()
+                expect(page.locator(".about-page")).to_be_visible()
+                expect(page.locator("#biblio-github-ribbon")).to_be_visible()
                 page.locator("#find").click()
-                expect(page.locator("#panel")).to_be_visible()
-                expect(page.locator("#ptitle")).to_have_text("Search")
-                page.locator("#panel form button").click()
-                open_menu();links.get_by_text("About",exact=True).click()
-                page.locator("#library").click()
-                expect(page.locator("#ptitle")).to_have_text("Saved")
-                page.locator("#panel form button").click()
+                expect(page.locator("#query")).to_be_visible()
+                for query in ("Genesis 1:1","komenco","beginning"):
+                    page.locator("#query").fill(query)
+                    expect(page.locator("#matches")).to_have_text("1 match")
+                    expect(page.locator("#results button")).to_contain_text("Genesis 1:1")
+                close_panel()
+                page.locator("#biblio-sitebar").get_by_text("About",exact=True).click()
+                open_saved();links.get_by_text("Words",exact=True).click()
+                expect(page.locator("#words")).to_have_attribute("aria-pressed","true")
+                expect(page.locator("#results")).to_contain_text("Komenco")
+                close_panel()
+                open_saved();links.get_by_text("History",exact=True).click()
+                expect(page.locator("#clearHistory")).to_be_visible()
+                page.once("dialog",lambda d:d.accept())
+                page.locator("#clearHistory").click()
+                expect(page.locator("#results")).to_have_text("No reading history.")
+                assert page.evaluate("JSON.parse(localStorage.getItem('learn10')).marks.length")==1
+                assert page.evaluate("JSON.parse(localStorage.getItem('learn10')).words.length")==1
+                close_panel()
                 page.locator("#oldBooks button").first.click()
-                expect(menu).to_be_visible()
-                for key in ("find","library","listen","focus","settingsButton"):expect(page.locator("#"+key)).to_be_visible()
-                pick_position("right")
-                if mobile:check_bottom()
-                else:
-                    b=tools.bounding_box()
-                    assert b["x"]+b["width"]>width-20,(width,b)
-                page.locator("#focus").click()
-                expect(menu).to_be_visible()
-                expect(page.locator("#find")).to_be_hidden()
-                page.locator("#focus").click()
-                pick_position("bottom")
-                check_bottom()
+                expect(page.locator("#biblio-reader-tools")).to_be_visible()
+                page.locator("#settingsButton").click()
+                page.locator("#biblio-toolbar-position").select_option("right")
+                expect(page.locator("html")).to_have_attribute("data-tools","right")
+                expect(page.locator("#biblio-sitebar")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
                 assert not errors,errors
                 context.close()
-                print("PASS Chromium",width,"universal Menu, search/saved, saved placement, focus")
+                print("PASS Chromium",width,"About, real search, Saved/clear history and reading tools")
             browser.close()
-    finally:
-        server.shutdown()
+    finally:server.shutdown()

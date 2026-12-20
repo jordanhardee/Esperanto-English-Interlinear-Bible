@@ -63,19 +63,28 @@ $('dict').addEventListener('close',()=>{wordMenuSerial++;wordPlayer.pause();word
 $('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
 for(const id of ['showASV','showGloss'])$(id).oninput=()=>{applySettings();afterRender();save()}
 $('focus').onclick=()=>{closeSettings();$('focus').textContent=document.body.classList.toggle('quiet')?'Exit focus':'Focus'}
-function openPanel(find){closeSettings();$('searchBox').hidden=!find;$('tabs').hidden=find;$('ptitle').textContent=find?'Search':'Saved';list.replaceChildren();panel.showModal()}
+function openPanel(find){closeSettings();$('searchBox').hidden=!find;$('tabs').hidden=find;$('clearHistory').hidden=true;$('ptitle').textContent=find?'Search':'Saved';list.replaceChildren();panel.showModal()}
 function result(r,heading,text){
  let btn=el('button');btn.append(el('b',heading),document.createTextNode(text));btn.onclick=()=>{panel.close();go(r)};list.append(btn)
 }
 function shelf(id){
  list.replaceChildren()
  for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
- if(id==='words')for(let t of db.words)result(t.ref,t.word+' · '+t.en,label(t.ref))
- else for(let ref of id==='marks'?db.marks:db.recent.map(k=>k+':1'))result(ref,label(ref),groups.get(ref.split(':')[0])[+ref.split(':')[1]-1].text)
- if(!list.children.length)list.textContent=id==='marks'?'Tap a verse number to bookmark it.':'Tap a word to save it here.'
+ const clear=$('clearHistory');clear.hidden=id!=='historyTab';clear.disabled=!db.recent.length
+ if(id==='words')for(let t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
+ else for(let ref of id==='marks'?db.marks:db.recent.map(k=>k+':1')){
+  const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+  if(verse)result(ref,label(ref),verse.text)
+ }
+ if(!list.children.length)list.textContent=id==='marks'?'Tap a verse number to bookmark it.':id==='words'?'Tap a word to save it here.':'No reading history.'
 }
+function openSaved(id='marks'){openPanel(false);shelf(id)}
 for(let id of ['marks','words','historyTab'])$(id).onclick=()=>shelf(id)
-$('library').onclick=()=>{openPanel(false);shelf('marks')}
+$('clearHistory').onclick=()=>{
+ if(db.recent.length&&confirm('Clear your reading history? Saved verses and words will be kept.')){
+  db.recent=[];store();shelf('historyTab')
+ }
+}
 $('find').onclick=()=>{openPanel(true);$('query').focus();search()}
 const fold=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 let searchIndex
