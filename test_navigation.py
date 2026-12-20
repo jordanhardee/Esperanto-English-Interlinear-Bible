@@ -13,7 +13,8 @@ from pathlib import Path
 from datetime import datetime
 from deploy_about import (with_reader, same_footer, validate_ribbon, SITE_CSS, SITE_JS,
                           SIMPLE_CSS, SIMPLE_JS, TOOL_POSITION, CLEAR_HISTORY, RIBBON_NAME, GITHUB_URL,
-                          sitebar, toolbar)
+                          sitebar, toolbar, BOOKMARK_CSS, BOOKMARK_JS, BOOKMARK_INIT, BOOKMARK_MENU,
+                          BOOKMARK_MENU_OLD, BOOKMARK_BUTTON, BOOKMARK_RENDER, BOOKMARK_SHELF)
 
 ROOT = Path(__file__).resolve().parent
 template = (ROOT / "reader.html").read_text()
@@ -47,9 +48,28 @@ verses=[dict(ref=f"{b} 1:{i}",text="Testo",web="Test",asv="Test",g=[0])
 verses[0].update(text="Komenco",web="Beginning",asv="Beginning")
 data=json.dumps(dict(names=names,verses=verses,entries=[["test","noun"]]))
 html=template.replace("__DATA__", data)
+# Simulate a VPS that has not installed the new bookmarks or the last navigation update.
+pre_bookmarks=(html.replace("\n"+BOOKMARK_CSS,"").replace(BOOKMARK_JS,"")
+               .replace(BOOKMARK_INIT,"").replace("marks:[],afterMarks:[],words:[]","marks:[],words:[]")
+               .replace(BOOKMARK_MENU,BOOKMARK_MENU_OLD).replace(" "+BOOKMARK_BUTTON,"")
+               .replace(BOOKMARK_RENDER,"unit.append(line,english);target.append(unit)")
+               .replace(BOOKMARK_SHELF,'''function shelf(id){
+ list.replaceChildren()
+ for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
+ const clear=$('clearHistory');clear.hidden=id!=='historyTab';clear.disabled=!db.recent.length
+ if(id==='words')for(let t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
+ else for(let ref of id==='marks'?db.marks:db.recent.map(k=>k+':1')){
+  const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+  if(verse)result(ref,label(ref),verse.text)
+ }
+ if(!list.children.length)list.textContent=id==='marks'?'Tap a verse number to bookmark it.':id==='words'?'Tap a word to save it here.':'No reading history.'
+}
+'''))
+assert 'function bookmarkActions(' not in pre_bookmarks
+assert with_reader(pre_bookmarks)==html
 # Recreate the immediately preceding universal Menu design, with its ribbon and search toolbar.
 old=re.sub(r'<nav id="biblio-sitebar"[^>]*>.*?</nav>\s*<nav id="biblio-reader-tools"[^>]*>.*?</nav>',
-           lambda _:sitebar()+toolbar('<button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton">Aa</button>'),html,count=1,flags=re.S)
+           lambda _:sitebar()+toolbar('<button id="find">Search</button><button id="library">Saved</button><button id="listen">Listen</button><button id="focus">Focus</button><button id="settingsButton">Aa</button>'),pre_bookmarks,count=1,flags=re.S)
 old=old.replace(SIMPLE_CSS,SITE_CSS).replace(SIMPLE_JS,SITE_JS).replace(TOOL_POSITION,"").replace(CLEAR_HISTORY,"")
 # This old HTML still contains modern shelf code; restore its previous handler and markup.
 old=re.sub(r'function openSaved\(id=\'marks\'\)\{.*?\$\(\'find\'\)\.onclick=', 
@@ -65,7 +85,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v24-direct-navigation","v23-universal-navigation"))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v25-bookmarks","v23-universal-navigation"))
     (site/"audio-index.json").write_text('{"fixture":true}')
     (site/"recording.mp3").write_bytes(b"untouched")
     (site/"word-audio-index.json").write_text('{"fixture":true}')
@@ -81,6 +101,7 @@ with tempfile.TemporaryDirectory() as tmp:
     reader=(site/"index.html").read_text()
     assert data in reader and 'id="biblio-github-ribbon"' not in reader
     assert 'id="clearHistory"' in reader and "function openSaved(" in reader
+    assert 'id="bookmarkAfter"' in reader and BOOKMARK_RENDER in reader and BOOKMARK_JS in reader
     assert same_footer((site/"about.html").read_text(),reader)==(site/"about.html").read_text()
     assert (site/"Interactive.html").read_text()==reader
     assert (site/"index.html").stat().st_mode & 0o777==0o644
@@ -143,6 +164,29 @@ with tempfile.TemporaryDirectory() as tmp:
                 close_panel()
                 page.locator("#oldBooks button").first.click()
                 expect(page.locator("#biblio-reader-tools")).to_be_visible()
+                verse=page.locator('#interlinear .unit').first
+                on=verse.locator('.bookmark-verse');after=verse.locator('.bookmark-between')
+                expect(on).to_have_attribute('aria-pressed','true') # pre-existing bookmark
+                expect(after).to_have_attribute('aria-pressed','false')
+                after.click()
+                expect(after).to_have_attribute('aria-pressed','true')
+                page.reload()
+                # The reader may start at home, so use Saved to resume the exact place.
+                open_saved();links.get_by_text("Verses",exact=True).click()
+                expect(page.locator('#results .bookmark-open')).to_have_count(2)
+                page.locator('#results .bookmark-open').filter(has_text="After Genesis 1:1").click()
+                expect(after).to_have_attribute('aria-pressed','true')
+                expect(on).to_have_attribute('aria-pressed','true')
+                # Removing the place does not remove the verse bookmark.
+                open_saved();links.get_by_text("Verses",exact=True).click()
+                page.get_by_role('button',name="Remove bookmark after Genesis 1:1",exact=True).click()
+                expect(page.locator('#results .bookmark-open')).to_have_count(1)
+                close_panel()
+                expect(after).to_have_attribute('aria-pressed','false')
+                expect(on).to_have_attribute('aria-pressed','true')
+                verse.locator('.num').click()
+                page.locator('#bookmarkAfter').click()
+                expect(after).to_have_attribute('aria-pressed','true')
                 page.locator("#settingsButton").click()
                 page.locator("#biblio-toolbar-position").select_option("right")
                 expect(page.locator("html")).to_have_attribute("data-tools","right")

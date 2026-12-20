@@ -67,6 +67,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
  assert b'id="biblio-saved-menu"' in z.read('about.html') and b'id="biblio-reader-tools"' not in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html')
  assert b'id="biblio-github-ribbon"' not in z.read('index.html') and b'id="clearHistory"' in z.read('index.html')
+ assert b'id="bookmarkAfter"' in z.read('index.html') and b'function goBookmark(' in z.read('index.html')
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)

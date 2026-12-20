@@ -659,12 +659,146 @@ def same_footer(about,reader):
         raise ValueError("About acknowledgement footer not found; no files changed.")
     return result
 
+# The two bookmark types share the existing local storage record. Older verse
+# bookmarks remain strings in marks; afterMarks is an independent list.
+BOOKMARK_CSS = """/* Biblio bookmarks */
+.bookmark-actions{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+ gap:2px 12px;margin-top:5px
+}
+.bookmark-actions button{
+ display:inline-flex;align-items:center;gap:5px;padding:3px 6px;
+ min-height:34px;max-width:100%;border:1px solid transparent;
+ border-radius:4px;background:transparent;color:var(--muted);
+ font:12px/1.3 system-ui;text-align:start;scroll-margin-block:90px 70px
+}
+.bookmark-actions button::before{
+ content:"";display:inline-block;flex:none;width:10px;height:14px;
+ background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%,0 0,18% 13%,18% 73%,50% 55%,82% 73%,82% 13%,18% 13%)
+}
+.bookmark-actions button[aria-pressed="true"]{color:var(--accent);background:var(--wash);border-color:var(--line);font-weight:600}
+.bookmark-actions button[aria-pressed="true"]::before{clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.bookmark-actions button:hover,.bookmark-actions button:focus-visible{color:var(--accent);border-color:var(--accent)}
+.bookmark-entry{display:flex;align-items:stretch;gap:6px}
+#results .bookmark-entry .bookmark-open{flex:1;min-width:0;overflow-wrap:anywhere}
+#results .bookmark-entry .bookmark-remove{width:auto;flex:none;align-self:center;text-align:center;font-size:12px;min-height:36px}
+@media print{.bookmark-actions{display:none!important}}
+"""
+
+BOOKMARK_JS = """function hasBookmark(ref,after){return db[after?'afterMarks':'marks'].includes(ref)}
+function paintBookmark(button,ref,after,menu=false){
+ const on=hasBookmark(ref,after)
+ button.setAttribute('aria-pressed',String(on))
+ button.setAttribute('aria-label',(on?'Remove':'Save')+' bookmark '+(after?'after ':'on ')+label(ref))
+ button.textContent=menu?(on?'Remove':'Save')+(after?' bookmark after verse':' verse bookmark'):(on?(after?'Place saved':'Verse saved'):(after?'Bookmark after':'Bookmark verse'))
+}
+function toggleBookmark(ref,after){
+ const field=after?'afterMarks':'marks'
+ db[field]=hasBookmark(ref,after)?db[field].filter(r=>r!==ref):[ref,...db[field]]
+ store()
+ for(const button of $('interlinear').querySelectorAll('[data-bookmark-ref]')){
+  if(button.dataset.bookmarkRef===ref)paintBookmark(button,ref,button.dataset.bookmarkKind==='after')
+ }
+}
+function bookmarkActions(v){
+ const row=el('div',undefined,'bookmark-actions')
+ for(const after of [false,true]){
+  const button=el('button',undefined,after?'bookmark-between':'bookmark-verse')
+  button.type='button';button.dataset.bookmarkRef=v.ref;button.dataset.bookmarkKind=after?'after':'verse'
+  paintBookmark(button,v.ref,after)
+  button.onclick=()=>toggleBookmark(v.ref,after)
+  row.append(button)
+ }
+ return row
+}
+function goBookmark(ref,after){
+ go(ref)
+ if(after){
+  const unit=$('interlinear').children[+ref.split(':')[1]-1]
+  unit?.querySelector('.bookmark-between')?.scrollIntoView({block:'center'})
+ }
+}
+function bookmarkResult(verse,after){
+ const ref=verse.ref,row=el('div',undefined,'bookmark-entry'),open=el('button',undefined,'bookmark-open'),remove=el('button','Remove','bookmark-remove')
+ open.type=remove.type='button'
+ open.append(el('b',(after?'After ':'')+label(ref)),document.createTextNode(verse.text))
+ open.onclick=()=>{panel.close();goBookmark(ref,after)}
+ remove.setAttribute('aria-label','Remove bookmark '+(after?'after ':'on ')+label(ref))
+ remove.onclick=()=>{toggleBookmark(ref,after);shelf('marks')}
+ row.append(open,remove);list.append(row)
+}
+"""
+
+BOOKMARK_MENU_OLD = """ let on=db.marks.includes(v.ref)
+ $('bookmark').textContent=on?'Remove bookmark':'Bookmark'
+ $('bookmark').onclick=()=>{db.marks=on?db.marks.filter(r=>r!==v.ref):[v.ref,...db.marks];store();$('verseActions').close()}
+"""
+BOOKMARK_MENU = """ for(const after of [false,true]){
+  const button=$(after?'bookmarkAfter':'bookmark')
+  paintBookmark(button,v.ref,after,true)
+  button.onclick=()=>{toggleBookmark(v.ref,after);$('verseActions').close()}
+ }
+"""
+BOOKMARK_SHELF = """function shelf(id){
+ list.replaceChildren()
+ for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
+ const clear=$('clearHistory');clear.hidden=id!=='historyTab';clear.disabled=!db.recent.length
+ if(id==='words'){
+  for(const t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
+ }else if(id==='marks'){
+  for(const [refs,after] of [[db.marks,false],[db.afterMarks,true]]){
+   for(const ref of refs){
+    const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+    if(verse)bookmarkResult(verse,after)
+   }
+  }
+ }else{
+  for(const ref of db.recent.map(k=>k+':1')){
+   const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+   if(verse)result(ref,label(ref),verse.text)
+  }
+ }
+ if(!list.children.length)list.textContent=id==='marks'?'Bookmark a verse, or save your place just after it.':id==='words'?'Tap a word to save it here.':'No reading history.'
+}
+"""
+BOOKMARK_INIT = "if(!Array.isArray(db.afterMarks))db.afterMarks=[]\n"
+BOOKMARK_BUTTON = '<button id="bookmarkAfter" type="button"></button>'
+BOOKMARK_RENDER = "unit.append(line,english);if(target.id==='interlinear')unit.append(bookmarkActions(v));target.append(unit)"
+
+def replace_bookmark_part(source, old, new, description):
+    if source.count(old) != 1:
+        raise ValueError(f"Unrecognized {description}; no files changed.")
+    return source.replace(old, new, 1)
+
+def with_bookmark_logic(source):
+    if 'function bookmarkActions(v)' in source:
+        return source
+    source = replace_bookmark_part(source, 'let db={marks:[],words:[],recent:[]}', 'let db={marks:[],afterMarks:[],words:[],recent:[]}', 'bookmark storage')
+    source = replace_bookmark_part(source, "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n", "try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}\n"+BOOKMARK_INIT, 'bookmark storage loading')
+    source = replace_bookmark_part(source, BOOKMARK_MENU_OLD, BOOKMARK_MENU, 'verse bookmark dialog')
+    source = replace_bookmark_part(source, 'function verseMenu(v){', BOOKMARK_JS+'function verseMenu(v){', 'verse menu')
+    source, n = re.subn(r'function shelf\(id\)\{.*?(?=function openSaved\()', lambda _: BOOKMARK_SHELF, source, count=1, flags=re.S)
+    if n != 1:
+        raise ValueError("Unrecognized Saved bookmark list; no files changed.")
+    return source
+
+def with_bookmarks(html):
+    html = with_bookmark_logic(html)
+    if 'id="bookmarkAfter"' not in html:
+        html = replace_bookmark_part(html, '<button id="bookmark"></button>', '<button id="bookmark"></button> '+BOOKMARK_BUTTON, 'bookmark dialog markup')
+    if BOOKMARK_RENDER not in html:
+        html = replace_bookmark_part(html, 'unit.append(line,english);target.append(unit)', BOOKMARK_RENDER, 'interlinear verse rendering')
+    if '/* Biblio bookmarks */' not in html:
+        html = html.replace('</style>', '\n'+BOOKMARK_CSS+'</style>', 1)
+    return html
+
 def with_reader(html):
-    if 'id="biblio-direct-script"' in html:
-        return html
-    if 'id="biblio-sitebar"' in html:
-        return direct_reader(with_polish(html))
-    return direct_reader(with_polish(with_link(html)))
+    if 'id="biblio-direct-script"' not in html:
+        if 'id="biblio-sitebar"' in html:
+            html = direct_reader(with_polish(html))
+        else:
+            html = direct_reader(with_polish(with_link(html)))
+    return with_bookmarks(html)
 
 CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
 
@@ -750,7 +884,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Direct navigation, Saved history and About styling deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Verse and reading-place bookmarks, direct navigation, Saved history and About styling deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()

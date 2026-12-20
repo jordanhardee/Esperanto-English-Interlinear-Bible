@@ -3,8 +3,9 @@ function closeSettings(){
  $('settingsButton').setAttribute('aria-expanded','false')
 }
 const list=$('results'),panel=$('panel'),audio=$('sound'),player=$('player'),books=Object.keys(names),tracks=new Map(),speech=window.speechSynthesis;
-let db={marks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart=null;
+let db={marks:[],afterMarks:[],words:[],recent:[]},active=null,serial=0,blobURL=null,readStart=null;
 try{Object.assign(db,JSON.parse(localStorage.getItem('learn10')||'{}'))}catch{}
+if(!Array.isArray(db.afterMarks))db.afterMarks=[]
 function store(){try{localStorage.setItem('learn10',JSON.stringify(db))}catch{alert('Changes are only available until reload. Browser storage is unavailable.')}}
 const label=r=>names[r.split(' ')[0]]+' '+r.split(' ')[1], current=()=>groups.get(key)[+$('verse').value||0]
 function beforeRender(){leaveHome();halt();closeSettings()}
@@ -13,13 +14,57 @@ function afterRender(){
  $('mode').value=$('showGloss').checked?'Beginner':$('showASV').checked?'Intermediate':'Advanced'
 }
 function go(r){key=r.split(':')[0];render();$('verse').value=String(+r.split(':')[1]-1);$('verse').onchange()}
+function hasBookmark(ref,after){return db[after?'afterMarks':'marks'].includes(ref)}
+function paintBookmark(button,ref,after,menu=false){
+ const on=hasBookmark(ref,after)
+ button.setAttribute('aria-pressed',String(on))
+ button.setAttribute('aria-label',(on?'Remove':'Save')+' bookmark '+(after?'after ':'on ')+label(ref))
+ button.textContent=menu?(on?'Remove':'Save')+(after?' bookmark after verse':' verse bookmark'):(on?(after?'Place saved':'Verse saved'):(after?'Bookmark after':'Bookmark verse'))
+}
+function toggleBookmark(ref,after){
+ const field=after?'afterMarks':'marks'
+ db[field]=hasBookmark(ref,after)?db[field].filter(r=>r!==ref):[ref,...db[field]]
+ store()
+ for(const button of $('interlinear').querySelectorAll('[data-bookmark-ref]')){
+  if(button.dataset.bookmarkRef===ref)paintBookmark(button,ref,button.dataset.bookmarkKind==='after')
+ }
+}
+function bookmarkActions(v){
+ const row=el('div',undefined,'bookmark-actions')
+ for(const after of [false,true]){
+  const button=el('button',undefined,after?'bookmark-between':'bookmark-verse')
+  button.type='button';button.dataset.bookmarkRef=v.ref;button.dataset.bookmarkKind=after?'after':'verse'
+  paintBookmark(button,v.ref,after)
+  button.onclick=()=>toggleBookmark(v.ref,after)
+  row.append(button)
+ }
+ return row
+}
+function goBookmark(ref,after){
+ go(ref)
+ if(after){
+  const unit=$('interlinear').children[+ref.split(':')[1]-1]
+  unit?.querySelector('.bookmark-between')?.scrollIntoView({block:'center'})
+ }
+}
+function bookmarkResult(verse,after){
+ const ref=verse.ref,row=el('div',undefined,'bookmark-entry'),open=el('button',undefined,'bookmark-open'),remove=el('button','Remove','bookmark-remove')
+ open.type=remove.type='button'
+ open.append(el('b',(after?'After ':'')+label(ref)),document.createTextNode(verse.text))
+ open.onclick=()=>{panel.close();goBookmark(ref,after)}
+ remove.setAttribute('aria-label','Remove bookmark '+(after?'after ':'on ')+label(ref))
+ remove.onclick=()=>{toggleBookmark(ref,after);shelf('marks')}
+ row.append(open,remove);list.append(row)
+}
 function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
  $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.web)||'No main-text verse at this number.'
  if($('translation').value==='web'&&v.webRef)$('reveal').append(el('small',' · WEB '+label(v.webRef),'muted'))
- let on=db.marks.includes(v.ref)
- $('bookmark').textContent=on?'Remove bookmark':'Bookmark'
- $('bookmark').onclick=()=>{db.marks=on?db.marks.filter(r=>r!==v.ref):[v.ref,...db.marks];store();$('verseActions').close()}
+ for(const after of [false,true]){
+  const button=$(after?'bookmarkAfter':'bookmark')
+  paintBookmark(button,v.ref,after,true)
+  button.onclick=()=>{toggleBookmark(v.ref,after);$('verseActions').close()}
+ }
  $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];playAt(v)}
  $('verseActions').showModal()
 }
@@ -71,12 +116,22 @@ function shelf(id){
  list.replaceChildren()
  for(const tab of ['marks','words','historyTab'])$(tab).setAttribute('aria-pressed',String(id===tab))
  const clear=$('clearHistory');clear.hidden=id!=='historyTab';clear.disabled=!db.recent.length
- if(id==='words')for(let t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
- else for(let ref of id==='marks'?db.marks:db.recent.map(k=>k+':1')){
-  const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
-  if(verse)result(ref,label(ref),verse.text)
+ if(id==='words'){
+  for(const t of db.words){if(groups.get(t.ref.split(':')[0])?.[+t.ref.split(':')[1]-1])result(t.ref,t.word+' · '+t.en,label(t.ref))}
+ }else if(id==='marks'){
+  for(const [refs,after] of [[db.marks,false],[db.afterMarks,true]]){
+   for(const ref of refs){
+    const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+    if(verse)bookmarkResult(verse,after)
+   }
+  }
+ }else{
+  for(const ref of db.recent.map(k=>k+':1')){
+   const verse=groups.get(ref.split(':')[0])?.[+ref.split(':')[1]-1]
+   if(verse)result(ref,label(ref),verse.text)
+  }
  }
- if(!list.children.length)list.textContent=id==='marks'?'Tap a verse number to bookmark it.':id==='words'?'Tap a word to save it here.':'No reading history.'
+ if(!list.children.length)list.textContent=id==='marks'?'Bookmark a verse, or save your place just after it.':id==='words'?'Tap a word to save it here.':'No reading history.'
 }
 function openSaved(id='marks'){openPanel(false);shelf(id)}
 for(let id of ['marks','words','historyTab'])$(id).onclick=()=>shelf(id)

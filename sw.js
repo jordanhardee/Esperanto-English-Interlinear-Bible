@@ -1,4 +1,4 @@
-const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v24-direct-navigation';
+const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v25-bookmarks';
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(['Interactive.html','about.html','forkme_right_red_aa0000.png','Chapters.html','reader.webmanifest','icon192.png','icon512.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
