@@ -17,7 +17,54 @@ function refreshDaily(){
  $('today').textContent=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
  $('dailyRef').textContent=ref
  $('dailyRef').onclick=$('readDaily').onclick=()=>go(rows[0].ref)
+ $('listenDaily').onclick=()=>playDaily(rows)
+ $('dailyMsg').textContent=''
  renderVerses(rows,$('daily'))
+}
+// The day's verses grouped into runs of consecutive verses, with the
+// recordings that cover each run (the same choice the chapter player makes).
+function dailyClips(rows){
+ const runs=[]
+ for(const v of rows){
+  const k=v.ref.split(':')[0],n=+v.ref.split(':')[1],last=runs[runs.length-1]
+  if(last&&last.k===k&&last.end===n-1)last.end=n
+  else runs.push({k,start:n,end:n})
+ }
+ const queue=[];let missing=false
+ for(const run of runs){
+  const clips=[...tracks.values()].filter(t=>t.k===run.k&&t.src)
+  const plan=audioPlan(clips,run.start,run.end)
+  for(let n=run.start;n<=run.end;n++)if(!plan.some(t=>t.start<=n&&n<=t.end))missing=true
+  queue.push(...plan)
+ }
+ return {queue,missing}
+}
+function playDaily(rows){
+ const button=$('listenDaily'),msg=$('dailyMsg')
+ if(button.dataset.playing){halt();return}
+ halt()
+ if(hostedLoading){msg.textContent='Loading recordings. Please try again in a moment.';return}
+ const {queue,missing}=dailyClips(rows)
+ if(!queue.length){msg.textContent=hosted?'No recording of this reading yet.':'Recordings play on the website.';return}
+ const token=serial,finish=text=>{if(token!==serial)return;halt();msg.textContent=text}
+ button.dataset.playing='true';button.textContent='■ Stop'
+ msg.textContent=missing?'Some verses of this reading have no recording yet.':''
+ let i=0
+ const next=()=>{
+  if(token!==serial)return
+  const t=queue[i++]
+  if(!t){finish('');return}
+  clearLight()
+  for(const unit of $('daily').children){
+   const [k,n]=(unit.dataset.ref||'').split(':')
+   if(k===t.k&&+n>=t.start&&+n<=t.end)unit.classList.add('playing')
+  }
+  audio.src=t.src;audio.playbackRate=+$('speed').value
+  audio.play().catch(e=>finish(e?.name==='NotAllowedError'?'Tap Listen again to play.':'Unable to play this recording. Please try again.'))
+ }
+ audio.onended=next
+ audio.onerror=()=>finish('Recording unavailable. Check your connection and try again.')
+ next()
 }
 let midnight
 // Use the existing verse selection, or a saved reading position from a previous visit.
@@ -65,6 +112,7 @@ function showHome(){
 function leaveHome(){
  if(!document.body||$('home').hidden)return
  clearTimeout(midnight)
+ if($('listenDaily').dataset.playing)halt()
  $('home').hidden=true
  $('daily').replaceChildren()
  document.body.classList.remove('home')

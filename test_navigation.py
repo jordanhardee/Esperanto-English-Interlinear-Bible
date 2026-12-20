@@ -134,7 +134,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v29-web-footnotes","v23-universal-navigation").replace("\x27faq.html\x27,","\x27faq.html\x27,\x27esperanto-101.html\x27,\x27bible-101.html\x27,"))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v30-word-and-daily-audio","v23-universal-navigation").replace("\x27faq.html\x27,","\x27faq.html\x27,\x27esperanto-101.html\x27,\x27bible-101.html\x27,"))
     for page in RETIRED_PAGES: (site/page).write_text("<h1>Retired</h1>")
     static=site/'chapters';static.mkdir()
     chapter=static/'HEB-2.html'

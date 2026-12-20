@@ -87,20 +87,29 @@ function wordMenu(v,eo,en){
  $('keepWord').textContent=on?'Remove word':'Save word'
  $('keepWord').onclick=()=>{db.words=on?db.words.filter(t=>!test(t)):[{word,en,ref:v.ref},...db.words];store();$('dict').close()}
  const speak=$('speakWord'),menuToken=++wordMenuSerial
- speak.hidden=!word||!speech?.getVoices().some(x=>/^eo(-|$)/i.test(x.lang))
- speak.onclick=()=>say(word,null,false)
- if(word)wordRecordings().then(index=>{
-  if(menuToken!==wordMenuSerial||!$('dict').open)return
-  const key=word.toLowerCase(),src=Object.hasOwn(index,key)?index[key]:null
-  if(typeof src!=='string'||!/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src))return
-  speak.hidden=false
-  speak.onclick=()=>{
-   halt()
+ const deviceVoice=()=>speech?.getVoices().some(x=>/^eo(-|$)/i.test(x.lang))
+ const stillOpen=()=>menuToken===wordMenuSerial&&$('dict').open
+ const tell=text=>{if(stillOpen())$('voiceMsg').textContent=text}
+ // Recorded pronunciations come first; the device voice is only a fallback.
+ speak.hidden=!word||!(hosted||deviceVoice())
+ if(word&&hosted)wordRecordings()
+ speak.onclick=async()=>{
+  halt()
+  const src=word&&hosted?wordSource(await wordRecordings(),word):null
+  if(!stillOpen())return
+  if(src){
    wordPlayer.src=src
-   wordPlayer.play().catch(()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Unable to play this recording. Please try again.'})
-   wordPlayer.onerror=()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Recording unavailable. Please try again later.'}
+   wordPlayer.onerror=()=>tell('Recording unavailable. Please try again later.')
+   wordPlayer.play().catch(e=>tell(e?.name==='NotAllowedError'?'Tap Hear word again to play.':'Unable to play this recording. Please try again.'))
+   return
   }
- })
+  if(deviceVoice()){say(word,null,false);return}
+  tell(hosted?'No recording of this word yet.':'Word recordings play on the website. No Esperanto voice is installed on this device.')
+ }
+}
+function wordSource(index,word){
+ const key=word.toLowerCase(),src=Object.hasOwn(index,key)?index[key]:null
+ return typeof src==='string'&&/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src)?src:null
 }
 $('dict').addEventListener('close',()=>{wordMenuSerial++;wordPlayer.pause();wordPlayer.onerror=null;wordPlayer.removeAttribute('src')})
 $('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
@@ -216,6 +225,7 @@ function halt(){
  serial++;speech?.cancel();audio.pause();audio.onended=null;audio.onerror=null;audio.removeAttribute('src');audio.load()
  if(blobURL)URL.revokeObjectURL(blobURL)
  blobURL=null;active=null;$('listen').textContent='Listen';clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
+ const daily=$('listenDaily');if(daily?.dataset.playing){delete daily.dataset.playing;daily.textContent='▶ Listen'}
 }
 $('hidePlayer').onclick=()=>{halt();player.hidden=true}
 $('stop').onclick=halt
@@ -289,7 +299,12 @@ async function playAt(v,continuing=false){
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this recording. Please try again.'}
 }
 $('playHere').onclick=()=>playAt(current())
-if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(location.protocol!=='file:'&&'serviceWorker' in navigator){
+ // After an update, reload once so a copy cached by an older service worker is replaced.
+ const hadController=!!navigator.serviceWorker.controller;let reloading=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload()}})
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})
+}
 
 // Light dismissal for modal backdrops, plus non-modal panels.
 if(document.querySelectorAll){

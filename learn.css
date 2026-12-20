@@ -210,6 +210,10 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
 #home h2{color:var(--accent);font:small-caps 27px Georgia,serif;margin:0}
 #home :is(#dailyRef,#readDaily,#resume,#catalog button){background:none;border:none;color:var(--accent);padding:4px 0;font:18px Georgia,serif}
 #home #dailyRef{font-style:italic;font-size:22px}
+#dailyBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#home #listenDaily{background:var(--menu);color:var(--menu-title);border:0;border-radius:999px;padding:8px 16px;font:small-caps 17px Georgia,serif;min-height:40px}
+#dailyMsg{color:var(--muted);font:14px system-ui;margin:4px 0}
+#dailyMsg:empty{display:none}
 #home button:hover{text-decoration:underline}
 #catalog{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
 #catalog h2{border-bottom:3px double var(--line);padding-bottom:10px;margin-bottom:10px}

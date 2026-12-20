@@ -231,6 +231,10 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
 #home h2{color:var(--accent);font:small-caps 27px Georgia,serif;margin:0}
 #home :is(#dailyRef,#readDaily,#resume,#catalog button){background:none;border:none;color:var(--accent);padding:4px 0;font:18px Georgia,serif}
 #home #dailyRef{font-style:italic;font-size:22px}
+#dailyBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#home #listenDaily{background:var(--menu);color:var(--menu-title);border:0;border-radius:999px;padding:8px 16px;font:small-caps 17px Georgia,serif;min-height:40px}
+#dailyMsg{color:var(--muted);font:14px system-ui;margin:4px 0}
+#dailyMsg:empty{display:none}
 #home button:hover{text-decoration:underline}
 #catalog{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
 #catalog h2{border-bottom:3px double var(--line);padding-bottom:10px;margin-bottom:10px}
@@ -479,7 +483,8 @@ html[data-theme=burgundy] #biblio-sitebar{
  <button id="resume" hidden></button>
  <article class="page">
   <div class="heading"><h2>Verse of the Day</h2><time id="today"></time></div>
-  <button id="dailyRef"></button>
+  <div id="dailyBar"><button id="dailyRef"></button><button id="listenDaily" aria-label="Listen to the verse of the day">▶ Listen</button></div>
+  <p id="dailyMsg" role="status"></p>
   <section id="daily" lang="eo"></section>
   <button id="readDaily">Read full chapter →</button>
  </article>
@@ -673,20 +678,29 @@ function wordMenu(v,eo,en){
  $('keepWord').textContent=on?'Remove word':'Save word'
  $('keepWord').onclick=()=>{db.words=on?db.words.filter(t=>!test(t)):[{word,en,ref:v.ref},...db.words];store();$('dict').close()}
  const speak=$('speakWord'),menuToken=++wordMenuSerial
- speak.hidden=!word||!speech?.getVoices().some(x=>/^eo(-|$)/i.test(x.lang))
- speak.onclick=()=>say(word,null,false)
- if(word)wordRecordings().then(index=>{
-  if(menuToken!==wordMenuSerial||!$('dict').open)return
-  const key=word.toLowerCase(),src=Object.hasOwn(index,key)?index[key]:null
-  if(typeof src!=='string'||!/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src))return
-  speak.hidden=false
-  speak.onclick=()=>{
-   halt()
+ const deviceVoice=()=>speech?.getVoices().some(x=>/^eo(-|$)/i.test(x.lang))
+ const stillOpen=()=>menuToken===wordMenuSerial&&$('dict').open
+ const tell=text=>{if(stillOpen())$('voiceMsg').textContent=text}
+ // Recorded pronunciations come first; the device voice is only a fallback.
+ speak.hidden=!word||!(hosted||deviceVoice())
+ if(word&&hosted)wordRecordings()
+ speak.onclick=async()=>{
+  halt()
+  const src=word&&hosted?wordSource(await wordRecordings(),word):null
+  if(!stillOpen())return
+  if(src){
    wordPlayer.src=src
-   wordPlayer.play().catch(()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Unable to play this recording. Please try again.'})
-   wordPlayer.onerror=()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Recording unavailable. Please try again later.'}
+   wordPlayer.onerror=()=>tell('Recording unavailable. Please try again later.')
+   wordPlayer.play().catch(e=>tell(e?.name==='NotAllowedError'?'Tap Hear word again to play.':'Unable to play this recording. Please try again.'))
+   return
   }
- })
+  if(deviceVoice()){say(word,null,false);return}
+  tell(hosted?'No recording of this word yet.':'Word recordings play on the website. No Esperanto voice is installed on this device.')
+ }
+}
+function wordSource(index,word){
+ const key=word.toLowerCase(),src=Object.hasOwn(index,key)?index[key]:null
+ return typeof src==='string'&&/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src)?src:null
 }
 $('dict').addEventListener('close',()=>{wordMenuSerial++;wordPlayer.pause();wordPlayer.onerror=null;wordPlayer.removeAttribute('src')})
 $('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
@@ -802,6 +816,7 @@ function halt(){
  serial++;speech?.cancel();audio.pause();audio.onended=null;audio.onerror=null;audio.removeAttribute('src');audio.load()
  if(blobURL)URL.revokeObjectURL(blobURL)
  blobURL=null;active=null;$('listen').textContent='Listen';clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
+ const daily=$('listenDaily');if(daily?.dataset.playing){delete daily.dataset.playing;daily.textContent='▶ Listen'}
 }
 $('hidePlayer').onclick=()=>{halt();player.hidden=true}
 $('stop').onclick=halt
@@ -875,7 +890,12 @@ async function playAt(v,continuing=false){
  }catch(e){if(token===serial)$('feedback').textContent=e.name==='NotAllowedError'?'Press play in the audio controls.':'Cannot play this recording. Please try again.'}
 }
 $('playHere').onclick=()=>playAt(current())
-if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(location.protocol!=='file:'&&'serviceWorker' in navigator){
+ // After an update, reload once so a copy cached by an older service worker is replaced.
+ const hadController=!!navigator.serviceWorker.controller;let reloading=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload()}})
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})
+}
 
 // Light dismissal for modal backdrops, plus non-modal panels.
 if(document.querySelectorAll){
@@ -1005,7 +1025,54 @@ function refreshDaily(){
  $('today').textContent=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
  $('dailyRef').textContent=ref
  $('dailyRef').onclick=$('readDaily').onclick=()=>go(rows[0].ref)
+ $('listenDaily').onclick=()=>playDaily(rows)
+ $('dailyMsg').textContent=''
  renderVerses(rows,$('daily'))
+}
+// The day's verses grouped into runs of consecutive verses, with the
+// recordings that cover each run (the same choice the chapter player makes).
+function dailyClips(rows){
+ const runs=[]
+ for(const v of rows){
+  const k=v.ref.split(':')[0],n=+v.ref.split(':')[1],last=runs[runs.length-1]
+  if(last&&last.k===k&&last.end===n-1)last.end=n
+  else runs.push({k,start:n,end:n})
+ }
+ const queue=[];let missing=false
+ for(const run of runs){
+  const clips=[...tracks.values()].filter(t=>t.k===run.k&&t.src)
+  const plan=audioPlan(clips,run.start,run.end)
+  for(let n=run.start;n<=run.end;n++)if(!plan.some(t=>t.start<=n&&n<=t.end))missing=true
+  queue.push(...plan)
+ }
+ return {queue,missing}
+}
+function playDaily(rows){
+ const button=$('listenDaily'),msg=$('dailyMsg')
+ if(button.dataset.playing){halt();return}
+ halt()
+ if(hostedLoading){msg.textContent='Loading recordings. Please try again in a moment.';return}
+ const {queue,missing}=dailyClips(rows)
+ if(!queue.length){msg.textContent=hosted?'No recording of this reading yet.':'Recordings play on the website.';return}
+ const token=serial,finish=text=>{if(token!==serial)return;halt();msg.textContent=text}
+ button.dataset.playing='true';button.textContent='■ Stop'
+ msg.textContent=missing?'Some verses of this reading have no recording yet.':''
+ let i=0
+ const next=()=>{
+  if(token!==serial)return
+  const t=queue[i++]
+  if(!t){finish('');return}
+  clearLight()
+  for(const unit of $('daily').children){
+   const [k,n]=(unit.dataset.ref||'').split(':')
+   if(k===t.k&&+n>=t.start&&+n<=t.end)unit.classList.add('playing')
+  }
+  audio.src=t.src;audio.playbackRate=+$('speed').value
+  audio.play().catch(e=>finish(e?.name==='NotAllowedError'?'Tap Listen again to play.':'Unable to play this recording. Please try again.'))
+ }
+ audio.onended=next
+ audio.onerror=()=>finish('Recording unavailable. Check your connection and try again.')
+ next()
 }
 let midnight
 // Use the existing verse selection, or a saved reading position from a previous visit.
@@ -1053,6 +1120,7 @@ function showHome(){
 function leaveHome(){
  if(!document.body||$('home').hidden)return
  clearTimeout(midnight)
+ if($('listenDaily').dataset.playing)halt()
  $('home').hidden=true
  $('daily').replaceChildren()
  document.body.classList.remove('home')
