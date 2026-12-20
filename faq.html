@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to get started with Esperanto and the Bible using Biblio’s interlinear reader.">
 <title>FAQ · Biblio</title>
 <meta id="themeColor" name="theme-color" content="#501625">
 <script id="biblio-theme-init">
@@ -153,7 +154,7 @@ footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-se
 #biblio-footer .notice{font-size:13px;color:var(--muted)}
 #biblio-footer h3{font:normal 1.17em Georgia,serif}
 
-/* Biblio shared header */
+/* Biblio centered shared header */
 :root{--biblio-bar-height:56px;scrollbar-gutter:stable}
 #biblio-sitebar{
  box-sizing:border-box;height:var(--biblio-bar-height);min-height:var(--biblio-bar-height);
@@ -166,12 +167,12 @@ html[data-theme=burgundy] #biblio-sitebar{
  --menu-ink:#fff1d2;--star:#efc478;--menu-line:#d6a65b
 }
 #biblio-sitebar .biblio-sitebar-inner{
- display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;width:100%;max-width:none
+ display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.5vw,28px);width:max-content;max-width:100%
 }
 #biblio-sitebar #brand{
  width:auto;text-align:left;flex:none;white-space:nowrap;letter-spacing:.35px;font:small-caps 22px/1.2 Georgia,serif;text-decoration:none
 }
-#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:3px;min-width:0}
+#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:3px;min-width:0}
 #biblio-sitebar .biblio-nav-control{
  box-sizing:border-box;min-height:44px;height:44px;width:auto;padding:0 12px;margin:0;
  font:small-caps 17px/1.2 Georgia,serif;letter-spacing:.2px;white-space:nowrap;text-decoration:none;overflow-wrap:normal
@@ -190,9 +191,9 @@ html[data-theme=burgundy] #biblio-sitebar{
 @media(max-width:650px){
  :root{--biblio-bar-height:86px}
  #biblio-sitebar{padding:2px 10px}
- #biblio-sitebar .biblio-sitebar-inner{flex-direction:column;gap:0}
+ #biblio-sitebar .biblio-sitebar-inner{flex-direction:column;gap:0;width:100%}
  #biblio-sitebar #brand{width:100%;text-align:center;font:small-caps 20px/1.3 Georgia,serif}
- #biblio-sitebar .biblio-nav-items{width:100%;justify-content:space-between;gap:1px}
+ #biblio-sitebar .biblio-nav-items{width:auto;max-width:100%;justify-content:center;gap:1px}
  #biblio-sitebar .biblio-nav-control{padding-inline:8px;font:small-caps 16px/1.2 Georgia,serif;letter-spacing:0}
  #biblio-github-ribbon{width:80px;height:80px}
 }
@@ -207,9 +208,9 @@ html[data-theme=burgundy] #biblio-sitebar{
  <div class="biblio-sitebar-inner">
   <a id="brand" href="index.html" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
   <div class="biblio-nav-items">
+   <a id="biblio-read" class="biblio-nav-control" href="index.html#read">Read</a>
    <a class="biblio-nav-control" href="about.html">About</a>
    <a class="biblio-nav-control" href="faq.html" aria-current="page">FAQ</a>
-   <a id="biblio-read" class="biblio-nav-control" href="index.html#read">Read</a>
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
     <div id="biblio-saved-links" hidden>
@@ -225,6 +226,26 @@ html[data-theme=burgundy] #biblio-sitebar{
 
 <main><article class="page about-page">
 <h1>FAQ</h1>
+<h2>What is Esperanto?</h2>
+<p>Esperanto is a language created to help people with different native languages communicate. It was introduced by L. L. Zamenhof in 1887. Its spelling is regular, and its words are often built from reusable roots and endings. This makes it especially well suited to learning by reading.</p>
+<h2>What is the Bible?</h2>
+<p>The Bible is a collection of sacred writings central to Christianity. Biblio contains the 66 books of the Protestant Bible: the Old Testament, which includes accounts of ancient Israel, poetry and prophecy, and the New Testament, which includes the life and teachings of Jesus and the writings of the early Church. A reference such as John 3:16 means the book of John, chapter 3, verse 16.</p>
+<h2>Where should I start?</h2>
+<p>Select <a href="index.html#read">Read</a>. On your first visit, Biblio opens the Gospel of John, chapter 1. John is a good introduction to Jesus and to the New Testament. You can also choose any book and chapter from the homepage, or use the search icon to look up a reference in either language.</p>
+<h2>How do I read the interlinear Bible?</h2>
+<p>The large words are Esperanto. The small English words immediately beneath them explain the meaning of each Esperanto word or word part. A complete English translation follows each verse. Tap an Esperanto word to see its dictionary meaning and, when available, hear its pronunciation. The small English glosses are learning aids; they are not intended to form a natural English sentence.</p>
+<h2>How can I learn Esperanto and the Bible at the same time?</h2>
+<p>Start with a few verses a day. Read the English verse to understand its meaning, then read the Esperanto and use the glosses to work out unfamiliar words. For example, <span lang="eo">amiko</span> means friend, and <span lang="eo">amikoj</span> means friends: <span lang="eo">-j</span> marks the plural. Read the verse aloud, listen to it if a recording is available, and reread it without relying on the English. Save unfamiliar words for later review.</p>
+<h2>How do I listen to the Bible?</h2>
+<p>In the reader, select Listen to play a chapter or selected passage. Tap a verse number and select Listen to hear that individual verse. You can adjust playback speed and repeat a clip in the player.</p>
+<h2>Can I change the reading difficulty?</h2>
+<p>Yes. Select Aa in the reader to change the text size and learning mode. Beginner shows Esperanto, vocabulary glosses and English. Intermediate hides the glosses, and Advanced hides the glosses and English translation. You can also choose a single-language reading view.</p>
+<h2>How do I save a word or my place?</h2>
+<p>Tap an Esperanto word and select Save word, or use Bookmark verse beneath a verse. Open Saved to revisit your verses, words or reading history. Read resumes the last saved reading position. These details are stored in your browser, not an account, so they do not automatically sync to another device.</p>
+<h2>Which Bible translations are used?</h2>
+<p>The Esperanto text is the Londona Biblio. The default English text is the World English Bible (US), with the American Standard Version (1901) available in the reading settings. Both are public-domain translations. The <a href="about.html">About</a> page lists the project's sources and narration credits.</p>
+<h2>What if I find an incorrect word meaning or audio cut?</h2>
+<p>Dictionary glosses and audio processing are AI-assisted and may contain errors. If you find one, please <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/issues">report it on GitHub</a> with the book, chapter and verse.</p>
 </article></main>
 <footer id="biblio-footer"><div class="credits"><h3>Acknowledgements</h3><p><a href="https://ebible.org/engwebp/copyright.htm">World English Bible</a> · American English, 66-book edition (WEBP), public domain, eBible.org. ASV (1901) · public domain.</p></div><p class="notice">Sources: <a href="https://ebible.org/details.php?id=epo">Londona Biblio</a> · <a href="https://ebible.org/eng-asv/">American Standard Version</a>. Dictionary glosses adapted from Paul Denisowski’s ESPDIC (CSV via Zach Low, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Inflected forms may show a base meaning. Glosses are draft vocabulary aids, not a second translation.  Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><div class="biblio-footer-links">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a></div></footer>
 <script id="biblio-direct-script">
@@ -275,6 +296,8 @@ html[data-theme=burgundy] #biblio-sitebar{
    if(location.hash){const url=new URL(location.href);url.hash='';history.pushState(null,'',url)}
    showHome();window.scrollTo(0,0)
   });
+ }else if(location.protocol!=='file:'&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})
  }
  // From About, enter the actual reader's full-corpus search or selected saved shelf.
  const params=new URLSearchParams(location.search), destination=params.get('biblio-panel');

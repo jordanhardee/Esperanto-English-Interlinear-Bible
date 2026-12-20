@@ -11,7 +11,7 @@ button{cursor:pointer}.pair{background:none;border:0;padding:0;min-height:0;bord
  <div id="bannerText">
   <h1 id="bookTitle"></h1>
   <div class="ornament" aria-hidden="true">✦</div>
-  <div class="editions"><span id="londona">Londona Biblio</span><span id="edition"></span></div>
+  <div class="editions"><span id="biblio-tagline" hidden>Learn Esperanto as you learn the Bible</span><span id="londona" hidden>Londona Biblio</span><span id="edition" hidden></span></div>
  </div>
 </header>
 <main><div class="toolbar"><label>Book <select id="book"></select></label><label>Chapter <select id="chapter"></select></label><label>Verse<select id="verse"></select></label><div class="views" role="group" aria-label="Reading mode">
@@ -52,9 +52,11 @@ $('edition').textContent=web?'World English Bible (US)':'American Standard Versi
 const view=$('reading').value||'parallel';
 const english=view==='en', esperanto=view==='eo';
 document.documentElement.dataset.reading=view;
-$('bookTitle').textContent=names[key.split(' ')[0]];
-$('londona').hidden=english;
-$('edition').hidden=esperanto;
+const isHome=document.body.classList.contains('home');
+$('bookTitle').textContent=isHome?'La Sankta Biblio':names[key.split(' ')[0]];
+$('biblio-tagline').hidden=!isHome;
+$('londona').hidden=isHome||english;
+$('edition').hidden=isHome||esperanto;
 for(const id of ['parallel','eo','en'])$(id).setAttribute('aria-pressed',String(view===id));
 $('interlinear').className=[
  esperanto||(!english&&!$('showASV').checked)?'noEnglish':'',

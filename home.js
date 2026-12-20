@@ -45,7 +45,8 @@ function showHome(){
  applySettings()
  document.documentElement.dataset.reading='parallel'
  $('bookTitle').textContent='La Sankta Biblio'
- $('londona').hidden=$('edition').hidden=false
+ $('biblio-tagline').hidden=false
+ $('londona').hidden=$('edition').hidden=true
  const last=lastReadingVerse()
  $('resume').hidden=false
  $('resume').classList.toggle('is-start',!last)

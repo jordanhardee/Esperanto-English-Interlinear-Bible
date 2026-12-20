@@ -93,6 +93,8 @@ function shortcut(previous,verseValue=''){
     halt(){},closeSettings(){},applySettings(){},refreshDaily(){},clearTimeout(){},setTimeout(){},
     label:r=>r,go:r=>{ctx.destination=r},openChapter:k=>{ctx.destination=k}});
   vm.runInContext('let midnight;'+showHome+';showHome()',ctx);
+  assert.equal($('biblio-tagline').hidden,false);
+  assert.equal($('londona').hidden,true);assert.equal($('edition').hidden,true);
   const button=$('resume');button.onclick();
   const initial=ctx.destination;ctx.destination=null;ctx.resumeReading();assert.equal(ctx.destination,initial);
   return {text:button.textContent,hidden:button.hidden,start:classes.has('is-start'),dest:ctx.destination};

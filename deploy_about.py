@@ -597,8 +597,8 @@ def direct_sitebar(about=False, current_page=None):
  <div class="biblio-sitebar-inner">
   <a id="brand" href="index.html" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
   <div class="biblio-nav-items">
-   {content_links}
    <a id="biblio-read" class="biblio-nav-control" href="index.html#read">Read</a>
+   {content_links}
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
     <div id="biblio-saved-links" hidden>
@@ -958,6 +958,55 @@ html[data-theme=burgundy] #biblio-sitebar{
 }
 """
 
+CENTERED_HEADER_CSS = """/* Biblio centered shared header */
+:root{--biblio-bar-height:56px;scrollbar-gutter:stable}
+#biblio-sitebar{
+ box-sizing:border-box;height:var(--biblio-bar-height);min-height:var(--biblio-bar-height);
+ padding:3px clamp(10px,2.5vw,26px);background:linear-gradient(100deg,#053723,#096641 50%,#053b27);color:#fffefa;
+ --menu-ink:#fffefa;--star:#fffefa;--menu-line:#c6ac70;
+ font:16px/1.2 Georgia,serif
+}
+html[data-theme=burgundy] #biblio-sitebar{
+ background:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);color:#ffe6af;
+ --menu-ink:#fff1d2;--star:#efc478;--menu-line:#d6a65b
+}
+#biblio-sitebar .biblio-sitebar-inner{
+ display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(14px,2.5vw,28px);width:max-content;max-width:100%
+}
+#biblio-sitebar #brand{
+ width:auto;text-align:left;flex:none;white-space:nowrap;letter-spacing:.35px;font:small-caps 22px/1.2 Georgia,serif;text-decoration:none
+}
+#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:3px;min-width:0}
+#biblio-sitebar .biblio-nav-control{
+ box-sizing:border-box;min-height:44px;height:44px;width:auto;padding:0 12px;margin:0;
+ font:small-caps 17px/1.2 Georgia,serif;letter-spacing:.2px;white-space:nowrap;text-decoration:none;overflow-wrap:normal
+}
+#biblio-sitebar .biblio-nav-control[aria-current=page]:not(:hover):not(:focus-visible){background:transparent}
+#biblio-sitebar #find{width:44px;flex:none;padding:0}
+.biblio-search-icon{
+ position:relative;display:block;flex:none;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;margin:0 3px 3px 0
+}
+.biblio-search-icon::after{
+ content:"";position:absolute;width:8px;height:2px;right:-6px;bottom:-3px;transform:rotate(45deg);background:currentColor;border-radius:1px
+}
+#biblio-saved-links :is(a,button){font:17px/1.25 Georgia,serif;box-sizing:border-box}
+#biblio-github-ribbon{top:var(--biblio-bar-height);z-index:14}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:650px){
+ :root{--biblio-bar-height:86px}
+ #biblio-sitebar{padding:2px 10px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-direction:column;gap:0;width:100%}
+ #biblio-sitebar #brand{width:100%;text-align:center;font:small-caps 20px/1.3 Georgia,serif}
+ #biblio-sitebar .biblio-nav-items{width:auto;max-width:100%;justify-content:center;gap:1px}
+ #biblio-sitebar .biblio-nav-control{padding-inline:8px;font:small-caps 16px/1.2 Georgia,serif;letter-spacing:0}
+ #biblio-github-ribbon{width:80px;height:80px}
+}
+@media(max-width:360px){
+ #biblio-sitebar .biblio-nav-control{padding-inline:5px;font-size:15px}
+ #biblio-github-ribbon{width:65px;height:65px}
+}
+"""
+
 SEARCH_HANDLER_OLD = "$('find').onclick=()=>{openPanel(true);$('query').focus();search()}"
 SEARCH_HANDLER_NEW = "$('find').onclick=e=>{e?.preventDefault();openPanel(true);$('query').focus();search()}"
 SHARED_HEADER_JS = (SIMPLE_JS
@@ -973,6 +1022,8 @@ SHARED_HEADER_JS = (SIMPLE_JS
    if(location.hash){const url=new URL(location.href);url.hash='';history.pushState(null,'',url)}
    showHome();window.scrollTo(0,0)
   });
+ }else if(location.protocol!=='file:'&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})
  }""")
  .replace("if(finder&&finder.tagName==='BUTTON'&&(destination==='search'||shelfName))",
           "if(finder&&typeof openSaved==='function'&&(destination==='search'||shelfName))"))
@@ -1037,13 +1088,44 @@ def with_content_nav(html, page=None):
         raise ValueError("Missing site navigation; no files changed.")
     html=html[:nav.start()]+direct_sitebar(about=page is not None,current_page=page).rstrip()+html[nav.end():]
     html=html.replace('\n'+CONTENT_NAV_CSS,'',1)
-    if '/* Biblio shared header */' not in html:
-        html=html.replace('</style>', '\n'+SHARED_HEADER_CSS+'</style>',1)
+    html=html.replace('\n'+SHARED_HEADER_CSS,'',1)
+    if '/* Biblio centered shared header */' not in html:
+        html=html.replace('</style>', '\n'+CENTERED_HEADER_CSS+'</style>',1)
     script=re.search(r'<script id="biblio-direct-script">.*?</script>',html,re.S)
     if not script:
         raise ValueError("Missing shared navigation script; no files changed.")
     html=html[:script.start()]+SHARED_HEADER_JS+html[script.end():]
     return html
+
+TAGLINE = "Learn Esperanto as you learn the Bible"
+TAGLINE_MARKUP_OLD = '<div class="editions"><span id="londona">Londona Biblio</span><span id="edition"></span></div>'
+TAGLINE_MARKUP = '<div class="editions"><span id="biblio-tagline" hidden>'+TAGLINE+'</span><span id="londona" hidden>Londona Biblio</span><span id="edition" hidden></span></div>'
+TAGLINE_SETTINGS_OLD = """$('bookTitle').textContent=names[key.split(' ')[0]];
+$('londona').hidden=english;
+$('edition').hidden=esperanto;"""
+TAGLINE_SETTINGS = """const isHome=document.body.classList.contains('home');
+$('bookTitle').textContent=isHome?'La Sankta Biblio':names[key.split(' ')[0]];
+$('biblio-tagline').hidden=!isHome;
+$('londona').hidden=isHome||english;
+$('edition').hidden=isHome||esperanto;"""
+TAGLINE_HOME_OLD = """ $('bookTitle').textContent='La Sankta Biblio'
+ $('londona').hidden=$('edition').hidden=false
+"""
+TAGLINE_HOME = """ $('bookTitle').textContent='La Sankta Biblio'
+ $('biblio-tagline').hidden=false
+ $('londona').hidden=$('edition').hidden=true
+"""
+def with_home_tagline(source):
+    if TAGLINE_HOME not in source:
+        source=replace_bookmark_part(source,TAGLINE_HOME_OLD,TAGLINE_HOME,'homepage subtitle')
+    return source
+
+def with_tagline(html):
+    if 'id="biblio-tagline"' not in html:
+        html=replace_bookmark_part(html,TAGLINE_MARKUP_OLD,TAGLINE_MARKUP,'subtitle markup')
+    if TAGLINE_SETTINGS not in html:
+        html=replace_bookmark_part(html,TAGLINE_SETTINGS_OLD,TAGLINE_SETTINGS,'chapter subtitle logic')
+    return with_home_tagline(html)
 
 def with_reader(html):
     if 'id="biblio-direct-script"' not in html:
@@ -1055,11 +1137,37 @@ def with_reader(html):
     html = with_start_reading(html)
     html = with_read_route(html)
     html = with_search_link(html)
+    html = with_tagline(html)
     if '/* Biblio first-visit reading button */' not in html:
         html=html.replace('</style>', '\n'+START_CSS+'</style>',1)
     return with_content_nav(html)
 
 CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
+
+FRESH_HTML_FETCH = """ // Biblio online-first HTML: do not let old About/FAQ pages outlive the reader.
+ if(['Interactive.html','about.html','faq.html','Chapters.html'].includes(name)){
+  e.respondWith(caches.open(cacheName).then(async c=>{
+   try{
+    const response=await fetch(e.request,{cache:'no-cache'});
+    if(response.ok)e.waitUntil(c.put(name,response.clone()).catch(()=>{}));
+    return response
+   }catch{return (await c.match(name))||Response.error()}
+  }));return
+ }
+"""
+PRECACHE = r"c\.addAll\((\[[^\]]*\])\)"
+def fresh_precache(match):
+    # A missing optional icon/old chapter index must not block a new service
+    # worker forever. Core reader/About/FAQ are required for offline use.
+    return """/* Biblio fresh precache */Promise.all("""+match[1]+""".map(async name=>{
+ const core=['Interactive.html','about.html','faq.html'].includes(name);
+ try{
+  const url=new URL(name==='Interactive.html'?'index.html':name,self.registration.scope);
+  const response=await fetch(url,{cache:'reload'});
+  if(!response.ok)throw Error('Unable to cache '+name);
+  await c.put(name,response)
+ }catch(error){if(core)throw error}
+}))"""
 
 def with_cache(sw, digest):
     if not CACHE.search(sw):
@@ -1080,6 +1188,15 @@ def with_cache(sw, digest):
             sw=sw.replace("'about.html',", "'about.html','"+filename+"',")
     for filename in RETIRED_PAGES:
         sw=sw.replace("\x27"+filename+"\x27,","")
+    if '/* Biblio fresh precache */' not in sw:
+        sw,n=re.subn(PRECACHE,fresh_precache,sw,count=1)
+        if n!=1:
+            raise ValueError("Unrecognized Biblio precache; no files changed.")
+    if 'Biblio online-first HTML' not in sw:
+        match=re.search(r"(?m)^\s*if\(\['Interactive\.html'[^\n]*\.includes\(name\)\)e\.respondWith",sw)
+        if not match:
+            raise ValueError("Unrecognized Biblio static fetch handler; no files changed.")
+        sw=sw[:match.start()]+FRESH_HTML_FETCH+sw[match.start():]
     return sw
 
 def main():
@@ -1169,7 +1286,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Shared header, Read shortcut, About and FAQ deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Centered header, homepage subtitle, About, FAQ and fresh offline-capable cache deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()
