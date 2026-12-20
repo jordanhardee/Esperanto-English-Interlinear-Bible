@@ -190,8 +190,210 @@ def with_polish(html):
         html = html.replace('</style>', '\n' + FOOTER_CSS + '</style>', 1)
     return html
 
+# Universal top navigation and independent, movable reader controls.
+RIBBON_NAME = 'forkme_right_red_aa0000.png'
+RIBBON_URL = 'https://blog.github.com/wp-content/uploads/2008/12/' + RIBBON_NAME
+TOOL_BOOT = '''<script id="biblio-toolbar-init">
+(()=>{
+ let position='bottom';
+ try{const saved=localStorage.getItem('biblio-toolbar-position');if(['left','right','bottom'].includes(saved))position=saved}catch{}
+ document.documentElement.dataset.tools=position;
+})();
+</script>'''
+SITE_CSS = '''/* Biblio universal navigation and movable tools */
+:root{--biblio-bar-height:54px;--biblio-side-width:96px;--biblio-bottom-space:calc(58px + env(safe-area-inset-bottom,0px))}
+#biblio-sitebar{
+ position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:center;
+ min-height:var(--biblio-bar-height);padding:3px clamp(8px,2.5vw,24px);
+ background:var(--menu,var(--banner));color:var(--menu-title,var(--banner-ink));
+ border-block:3px double var(--menu-line);box-sizing:border-box;
+}
+#biblio-sitebar .biblio-sitebar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,950px);padding-inline-end:100px}
+#biblio-sitebar #brand{
+ color:inherit;text-decoration:none;font:small-caps 23px Georgia,serif;letter-spacing:1px;white-space:nowrap
+}
+#biblio-sitebar #brand span{color:var(--star);margin-right:5px}
+#biblio-sitebar #brand:hover{text-decoration:underline}
+#biblio-sitebar #biblio-site-menu{position:relative;flex:none}
+#biblio-sitebar #biblio-menu-toggle{
+ min-height:44px;padding:6px 13px;font:small-caps 17px Georgia,serif;letter-spacing:.6px;
+ background:transparent;color:var(--menu-ink);border:0;border-radius:7px;cursor:pointer;white-space:nowrap
+}
+#biblio-sitebar #biblio-menu-toggle:hover,#biblio-sitebar #biblio-menu-toggle[aria-expanded=true]{background:#ffffff1c}
+#biblio-sitebar #biblio-menu-toggle:focus-visible,#biblio-sitebar #brand:focus-visible{outline:3px solid #ffda90;outline-offset:0}
+#biblio-sitebar #biblio-menu-toggle span{font-size:.72em}
+#biblio-menu-links{
+ position:absolute;z-index:20;inset-block-start:100%;inset-inline-end:0;width:12rem;
+ padding:5px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+ border-top:3px solid var(--menu-line);border-radius:0 0 7px 7px;box-shadow:0 6px 20px #0003;
+}
+#biblio-menu-links a{
+ display:flex;align-items:center;min-height:44px;padding:6px 12px;color:var(--accent);
+ font:17px Georgia,serif;text-decoration:none;border-radius:4px
+}
+#biblio-menu-links a:hover,#biblio-menu-links a:focus-visible{background:var(--wash)}
+#biblio-menu-links label{display:grid;gap:5px;margin:4px 0 0;padding:9px 9px 5px;border-top:1px solid var(--line);font:13px system-ui;color:var(--muted)}
+#biblio-menu-links .biblio-toolbar-hint{display:none;font:12px/1.35 system-ui;color:var(--muted)}
+#biblio-menu-links select{width:100%;min-height:40px;padding:6px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);font:15px system-ui}
+#biblio-github-ribbon{
+ position:absolute;z-index:16;top:0;right:0;width:149px;height:149px;display:block;
+ clip-path:polygon(0 0,44% 0,100% 56%,100% 100%);
+}
+#biblio-github-ribbon img{display:block;width:100%;height:100%;border:0}
+#biblio-github-ribbon:focus-visible{filter:brightness(1.35);outline:2px solid var(--accent);outline-offset:-3px}
+#biblio-reader-tools{
+ position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);
+ width:min(100%,610px);display:flex;gap:2px;align-items:center;
+ padding:4px 5px calc(5px + env(safe-area-inset-bottom,0px));background:var(--paper);
+ color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;
+ box-shadow:0 -4px 16px #0002;box-sizing:border-box
+}
+#biblio-reader-tools :is(button,a){
+ flex:1;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;
+ text-decoration:none;white-space:nowrap;font:15px Georgia,serif;color:var(--accent);
+ padding:5px 2px;border:0;border-radius:5px;background:transparent;cursor:pointer
+}
+#biblio-reader-tools :is(button,a):hover,#biblio-reader-tools button[aria-expanded=true]{background:var(--wash)}
+#biblio-reader-tools :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body{padding-bottom:var(--biblio-bottom-space)}
+body.home #biblio-reader-tools,body.biblio-about #biblio-reader-tools{width:min(100%,350px)}
+body.home #biblio-reader-tools :is(#listen,#focus,#settingsButton){display:none}
+body.quiet #biblio-reader-tools button:not(#focus){display:none}
+body.quiet #biblio-reader-tools{width:min(100%,125px)}
+body.quiet #biblio-github-ribbon{display:none}
+body.quiet .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 8px)}
+#player{z-index:10;bottom:var(--biblio-bottom-space);max-height:min(60dvh,calc(100dvh - 120px))}
+#settings{z-index:10;top:auto;bottom:calc(var(--biblio-bottom-space) + 8px);left:50%;right:auto;transform:translateX(-50%);max-height:calc(100dvh - 132px)}
+@media(min-width:801px){
+ html:is([data-tools=left],[data-tools=right]){--biblio-bottom-space:0px}
+ html[data-tools=left] body{padding-left:var(--biblio-side-width)}
+ html[data-tools=right] body{padding-right:var(--biblio-side-width)}
+ html[data-tools=left] #biblio-sitebar{margin-left:calc(-1 * var(--biblio-side-width));width:calc(100% + var(--biblio-side-width))}
+ html[data-tools=right] #biblio-sitebar{margin-right:calc(-1 * var(--biblio-side-width));width:calc(100% + var(--biblio-side-width))}
+ html:is([data-tools=left],[data-tools=right]) #biblio-reader-tools{
+  top:calc(var(--biblio-bar-height) + 12px);bottom:auto;left:auto;right:auto;transform:none;
+  flex-direction:column;width:calc(var(--biblio-side-width) - 16px);max-height:calc(100dvh - 76px);
+  padding:4px;overflow:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 14px #0002
+ }
+ html[data-tools=left] #biblio-reader-tools{left:8px}
+ html[data-tools=right] #biblio-reader-tools{right:8px}
+ html:is([data-tools=left],[data-tools=right]) #biblio-reader-tools :is(button,a){width:100%;flex:none}
+ html:is([data-tools=left],[data-tools=right]) #settings{top:calc(var(--biblio-bar-height) + 12px);bottom:auto;transform:none;max-height:calc(100dvh - 80px)}
+ html[data-tools=left] #settings{left:calc(var(--biblio-side-width) + 8px);right:auto}
+ html[data-tools=right] #settings{right:calc(var(--biblio-side-width) + 8px);left:auto}
+}
+@media(max-width:800px){
+ #biblio-menu-links .biblio-toolbar-hint{display:block}
+ #biblio-sitebar .biblio-sitebar-inner{padding-inline-end:80px;gap:5px}
+ #biblio-sitebar #brand{font-size:19px;letter-spacing:.4px}
+ #biblio-github-ribbon{width:105px;height:105px}
+}
+@media(max-width:420px){
+ #biblio-sitebar .biblio-sitebar-inner{padding-inline-end:60px;gap:3px}
+ #biblio-sitebar #brand{font-size:16px;letter-spacing:0}
+ #biblio-sitebar #brand span{margin-right:2px}
+ #biblio-sitebar #biblio-menu-toggle{padding-inline:7px;font-size:15px}
+ #biblio-github-ribbon{width:84px;height:84px}
+ #biblio-reader-tools :is(button,a){font-size:14px}
+}
+@media print{#biblio-sitebar,#biblio-reader-tools,#biblio-github-ribbon{display:none!important}body{padding:0!important}}
+'''
+SITE_JS = '''<script id="biblio-universal-script">
+(()=>{
+ const menu=document.getElementById('biblio-site-menu'), toggle=document.getElementById('biblio-menu-toggle');
+ const links=document.getElementById('biblio-menu-links'), position=document.getElementById('biblio-toolbar-position');
+ let pinned=false;
+ function show(open){
+  links.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+  if(!open)pinned=false;
+ }
+ menu.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(true)});
+ menu.addEventListener('pointerleave',e=>{
+  if(e.pointerType==='mouse'&&!pinned&&!links.contains(document.activeElement))show(false);
+ });
+ toggle.addEventListener('click',()=>{if(pinned&&!links.hidden){show(false);return}pinned=true;show(true)});
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))show(false)});
+ menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))show(false)});
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!links.hidden){e.preventDefault();show(false);toggle.focus()}
+ });
+ links.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
+ window.addEventListener('hashchange',()=>show(false));
+ function apply(value){
+  if(!['left','right','bottom'].includes(value))value='bottom';
+  document.documentElement.dataset.tools=value;position.value=value;
+ }
+ apply(document.documentElement.dataset.tools);
+ position.addEventListener('change',()=>{
+  apply(position.value);
+  try{localStorage.setItem('biblio-toolbar-position',position.value)}catch{}
+ });
+ window.addEventListener('storage',e=>{if(e.key==='biblio-toolbar-position')apply(e.newValue)});
+ // About links go to the real Search/Saved interfaces instead of a duplicate Bible app.
+ const params=new URLSearchParams(location.search), panel=params.get('biblio-panel');
+ const control=panel==='search'?'find':panel==='saved'?'library':null;
+ if(control){
+  const button=document.getElementById(control);
+  if(button&&button.tagName==='BUTTON'){
+   button.click();params.delete('biblio-panel');
+   try{const url=new URL(location.href);url.search=params.toString();history.replaceState(null,'',url)}catch{}
+  }
+ }
+})();
+</script>'''
+
+def sitebar(about=False):
+    home = 'index.html' if about else '#'
+    active = ' aria-current="page"' if about else ''
+    return f'''<nav id="biblio-sitebar" aria-label="Site navigation">
+ <div class="biblio-sitebar-inner">
+  <a id="brand" href="{home}" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
+  <div id="biblio-site-menu">
+   <button id="biblio-menu-toggle" type="button" aria-expanded="false" aria-controls="biblio-menu-links">Menu <span aria-hidden="true">▾</span></button>
+   <div id="biblio-menu-links" hidden>
+    <a href="{home}">Home</a>
+    <a href="about.html"{active}>About</a>
+    <label for="biblio-toolbar-position">Toolbar position
+     <select id="biblio-toolbar-position"><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select>
+     <small class="biblio-toolbar-hint">Side positions apply on wider screens.</small>
+    </label>
+   </div>
+  </div>
+ </div>
+</nav>
+<a id="biblio-github-ribbon" href="{GITHUB_URL}"><img src="{RIBBON_NAME}" width="149" height="149" alt="Fork me on GitHub"></a>
+'''
+
+def toolbar(controls):
+    return '<nav id="biblio-reader-tools" aria-label="Reading tools">\n ' + controls + '\n</nav>'
+
+def universal_reader(html):
+    if 'id="biblio-universal-script"' in html:
+        return html
+    nav = NAV.search(html)
+    if nav is None:
+        raise ValueError("Unrecognized existing Biblio toolbar; no files changed.")
+    buttons = [m[0] for m in re.finditer(r'<button\b[^>]*>.*?</button>', nav[0], re.I | re.S)
+               if 'id="biblio-menu-toggle"' not in m[0]]
+    if not all(any(f'id="{key}"' in b for b in buttons) for key in ('find','library','listen','focus','settingsButton')):
+        raise ValueError("Incomplete existing Biblio toolbar; no files changed.")
+    html = html[:nav.start()] + sitebar() + toolbar(''.join(buttons)) + html[nav.end():]
+    html = html.replace('\n'+NAV_CSS, '', 1)
+    html = re.sub(r'<script id="biblio-nav-script">.*?</script>', '', html, count=1, flags=re.S)
+    html = html.replace('<style>', TOOL_BOOT+'<style>', 1)
+    html = html.replace('</style>', '\n'+SITE_CSS+'</style>', 1)
+    return html.replace('</body>', SITE_JS+'</body>', 1)
+
+def validate_ribbon(data):
+    # PNG signature and IHDR dimensions from GitHub's original published 149x149 image.
+    if not 33<=len(data)<=1000000 or data[:8]!=b'\x89PNG\r\n\x1a\n' or data[12:16]!=b'IHDR' or data[16:24]!=b'\x00\x00\x00\x95\x00\x00\x00\x95':
+        raise ValueError("Expected GitHub's 149x149 PNG ribbon; no files changed.")
+    return data
+
 def with_reader(html):
-    return with_polish(with_link(html))
+    if 'id="biblio-universal-script"' in html:
+        return html
+    return universal_reader(with_polish(with_link(html)))
 
 CACHE = re.compile(r"(\bcacheName\s*=\s*prefix\s*\+\s*)(['\"])([^'\"]+)\2")
 
@@ -206,6 +408,8 @@ def with_cache(sw, digest):
     # and in the cache-first fetch handler. Preserve all existing entries.
     if "'about.html'" not in sw and "'Interactive.html'," in sw:
         sw = sw.replace("'Interactive.html',", "'Interactive.html','about.html',")
+    if "'" + RIBBON_NAME + "'" not in sw:
+        sw = sw.replace("'about.html',", "'about.html','" + RIBBON_NAME + "',")
     return sw
 
 def main():
@@ -216,7 +420,9 @@ def main():
     site = args.site.resolve(strict=True)
     page = Path(__file__).resolve().with_name("about.html").read_bytes()
     assert b'30,839 verses' in page and b'263 verses' in page
-    digest = hashlib.sha256(page + Path(__file__).read_bytes()).hexdigest()[:12]
+    ribbon_path = Path(__file__).resolve().with_name(RIBBON_NAME)
+    ribbon = validate_ribbon(ribbon_path.read_bytes())
+    digest = hashlib.sha256(page + ribbon + Path(__file__).read_bytes()).hexdigest()[:12]
     if not (site / "index.html").is_file():
         raise SystemExit("Missing existing index.html; refusing to deploy.")
     edits = {}
@@ -238,7 +444,10 @@ def main():
     if about.is_symlink():
         raise SystemExit(f"Unexpected symlink: {about}")
     # Install page before its links, service worker last.
-    edits = {about: page, **edits}
+    ribbon_target = site / RIBBON_NAME
+    if ribbon_target.is_symlink():
+        raise SystemExit(f"Unexpected symlink: {ribbon_target}")
+    edits = {ribbon_target: ribbon, about: page, **edits}
     if sw in edits:
         edits[sw] = edits.pop(sw)
     for path in edits:
@@ -267,7 +476,7 @@ def main():
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Theme, navigation and credits deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Universal navigation, reading toolbar and GitHub ribbon deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()

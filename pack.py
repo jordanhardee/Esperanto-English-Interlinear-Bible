@@ -40,7 +40,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  write_html(z,'Start.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>La Sankta Biblio</title><a href="index.html">La Sankta Biblio</a>')
  write_html(z,'index.html',src)
  write_html(z,'about.html',Path('about.html').read_text(encoding='utf-8'))
- for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png'):z.write(file)
+ for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png','forkme_right_red_aa0000.png'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Chapters.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
   page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · World English Bible (US)</label>'
@@ -61,11 +61,11 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1198
- assert b'id="biblio-about-nav"' in z.read('index.html') and b'id="biblio-site-menu"' in z.read('index.html')
+ assert z.testzip() is None and len(z.namelist())==1199
+ assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
  assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
- assert b'id="biblio-menu-toggle"' in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html')
+ assert b'id="biblio-menu-toggle"' in z.read('about.html') and b'id="biblio-reader-tools"' in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html')
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)

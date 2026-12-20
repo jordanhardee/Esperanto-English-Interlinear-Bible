@@ -23,14 +23,43 @@ function verseMenu(v){
  $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];playAt(v)}
  $('verseActions').showModal()
 }
+const wordPlayer=new Audio();wordPlayer.preload='none'
+let pronunciationIndex=null,wordMenuSerial=0
+function wordRecordings(){
+ if(!pronunciationIndex)pronunciationIndex=(async()=>{
+  if(!['http:','https:'].includes(location.protocol))return {}
+  try{
+   const response=await fetch('word-audio-index.json',{cache:'no-store'})
+   if(!response.ok||!response.headers.get('content-type')?.includes('json'))return {}
+   const data=await response.json()
+   return data.version===1&&data.words&&typeof data.words==='object'?data.words:{}
+  }catch{return {}}
+ })()
+ return pronunciationIndex
+}
 function wordMenu(v,eo,en){
- let word=eo.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')
+ let word=eo.normalize('NFC').replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'')
  const test=t=>t.word===word&&t.ref===v.ref,on=db.words.some(test)
  $('voiceMsg').textContent=''
  $('keepWord').textContent=on?'Remove word':'Save word'
  $('keepWord').onclick=()=>{db.words=on?db.words.filter(t=>!test(t)):[{word,en,ref:v.ref},...db.words];store();$('dict').close()}
- $('speakWord').onclick=()=>say(word,null,false)
+ const speak=$('speakWord'),menuToken=++wordMenuSerial
+ speak.hidden=!word||!speech?.getVoices().some(x=>/^eo(-|$)/i.test(x.lang))
+ speak.onclick=()=>say(word,null,false)
+ if(word)wordRecordings().then(index=>{
+  if(menuToken!==wordMenuSerial||!$('dict').open)return
+  const key=word.toLowerCase(),src=Object.hasOwn(index,key)?index[key]:null
+  if(typeof src!=='string'||!/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src))return
+  speak.hidden=false
+  speak.onclick=()=>{
+   halt()
+   wordPlayer.src=src
+   wordPlayer.play().catch(()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Unable to play this recording. Please try again.'})
+   wordPlayer.onerror=()=>{if(menuToken===wordMenuSerial&&$('dict').open)$('voiceMsg').textContent='Recording unavailable. Please try again later.'}
+  }
+ })
 }
+$('dict').addEventListener('close',()=>{wordMenuSerial++;wordPlayer.pause();wordPlayer.onerror=null;wordPlayer.removeAttribute('src')})
 $('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
 for(const id of ['showASV','showGloss'])$(id).oninput=()=>{applySettings();afterRender();save()}
 $('focus').onclick=()=>{closeSettings();$('focus').textContent=document.body.classList.toggle('quiet')?'Exit focus':'Focus'}
@@ -123,6 +152,7 @@ function openPlayer(){player.hidden=false;closeSettings();$('importer').open=!tr
 $('listen').onclick=()=>{if(!player.hidden)player.hidden=true;else openPlayer()}
 function clearLight(){document.querySelectorAll('.playing,.sounding').forEach(e=>e.classList.remove('playing','sounding'))}
 function halt(){
+ wordPlayer.pause();wordPlayer.onerror=null;wordPlayer.removeAttribute('src');
  serial++;speech?.cancel();audio.pause();audio.onended=null;audio.onerror=null;audio.removeAttribute('src');audio.load()
  if(blobURL)URL.revokeObjectURL(blobURL)
  blobURL=null;active=null;$('listen').textContent='Listen';clearLight();$('now').textContent='Esperanto audio';$('feedback').textContent=''
@@ -140,7 +170,7 @@ function highlight(s,e){
 function say(text,v,continuous){
  halt();let token=serial,voice=speech?.getVoices().find(x=>/^eo(-|$)/i.test(x.lang))
  let msg=v?$('feedback'):$('voiceMsg')
- if(!voice){msg.textContent=v?'No recording for this verse or Esperanto voice installed. Add a ZIP or MP3 above.':'No Esperanto voice installed on this device.';return}
+ if(!voice){if(v)msg.textContent='No recording for this verse or Esperanto voice installed. Add a ZIP or MP3 above.';else $('speakWord').hidden=true;return}
  let u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=+$('speed').value
  msg.textContent='Device voice · '+voice.name
  if(v){
