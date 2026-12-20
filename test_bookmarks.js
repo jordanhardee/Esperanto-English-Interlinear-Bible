@@ -81,7 +81,7 @@ console.log('PASS legacy bookmark conversion, single verse bookmark, persistence
 
 // Exercise the actual first-visit/returning-reader shortcut logic separately.
 const home=fs.readFileSync(__dirname+'/home.js','utf8');
-const showHome=home.slice(home.indexOf('function showHome(){'),home.indexOf('function leaveHome(){'));
+const showHome=home.slice(home.indexOf('function lastReadingVerse(){'),home.indexOf('function leaveHome(){'));
 function shortcut(previous,verseValue=''){
   const nodes=new Map(), classes=new Set();
   const $=id=>{if(!nodes.has(id))nodes.set(id,new Element('div'));return nodes.get(id)};
@@ -94,9 +94,11 @@ function shortcut(previous,verseValue=''){
     label:r=>r,go:r=>{ctx.destination=r},openChapter:k=>{ctx.destination=k}});
   vm.runInContext('let midnight;'+showHome+';showHome()',ctx);
   const button=$('resume');button.onclick();
+  const initial=ctx.destination;ctx.destination=null;ctx.resumeReading();assert.equal(ctx.destination,initial);
   return {text:button.textContent,hidden:button.hidden,start:classes.has('is-start'),dest:ctx.destination};
 }
+assert.deepEqual(shortcut({key:'GEN 1',verse:''}),{text:'Start reading',hidden:false,start:true,dest:'JOH 1'});
 assert.deepEqual(shortcut({}),{text:'Start reading',hidden:false,start:true,dest:'JOH 1'});
 assert.deepEqual(shortcut({key:'GEN 1',verse:'1'}),{text:'Continue reading · GEN 1:2 →',hidden:false,start:false,dest:'GEN 1:2'});
 assert.deepEqual(shortcut({},'2'),{text:'Continue reading · GEN 1:3 →',hidden:false,start:false,dest:'GEN 1:3'});
-console.log('PASS Start reading opens John 1; returning readers resume their verse');
+console.log('PASS Read and home shortcut open John 1 for first visits and resume the saved verse');

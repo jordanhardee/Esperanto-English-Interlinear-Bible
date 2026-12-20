@@ -39,7 +39,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  # Old bookmarks and existing deployments should open the current reader.
  write_html(z,'Start.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>La Sankta Biblio</title><a href="index.html">La Sankta Biblio</a>')
  write_html(z,'index.html',src)
- for page in ('about.html','faq.html','esperanto-101.html','bible-101.html'):
+ for page in ('about.html','faq.html'):
   write_html(z,page,Path(page).read_text(encoding='utf-8'))
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png','forkme_right_red_aa0000.png'):z.write(file)
  for i,k in enumerate(keys):
@@ -62,15 +62,17 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   write_html(z,'chapters/'+filename(k),page+nav+foot)
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1202
+ assert z.testzip() is None and len(z.namelist())==1200
  assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
  assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
  assert b'id="biblio-saved-menu"' in z.read('about.html') and b'id="biblio-reader-tools"' not in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html')
  assert b'id="biblio-github-ribbon"' not in z.read('index.html') and b'id="clearHistory"' in z.read('index.html')
  assert b'id="bookmarkAfter"' not in z.read('index.html') and b'function hasBookmark(ref)' in z.read('index.html')
- for page in ('faq.html','esperanto-101.html','bible-101.html'):
+ for page in ('faq.html',):
   assert ('href="'+page+'"').encode() in z.read('index.html') and b'id="biblio-sitebar"' in z.read(page)
+ assert b'id="biblio-read"' in z.read('index.html') and b'class="biblio-search-icon"' in z.read('index.html')
+ assert 'esperanto-101.html' not in z.namelist() and 'bible-101.html' not in z.namelist()
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)

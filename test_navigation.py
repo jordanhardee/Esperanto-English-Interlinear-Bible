@@ -16,7 +16,10 @@ from deploy_about import (with_reader, same_footer, validate_ribbon, SITE_CSS, S
                           sitebar, toolbar, BOOKMARK_CSS, BOOKMARK_JS, BOOKMARK_INIT, BOOKMARK_MENU,
                           BOOKMARK_MENU_OLD, BOOKMARK_BUTTON, BOOKMARK_RENDER, BOOKMARK_SHELF,
                           VERSE_BOOKMARK_JS, VERSE_BOOKMARK_INIT, VERSE_BOOKMARK_MENU, VERSE_BOOKMARK_SHELF,
-                          START_NEW, START_OLD, START_CSS, CONTENT_NAV_CSS, CONTENT_PAGES, with_content_nav)
+                          START_NEW, START_OLD, START_CSS, CONTENT_NAV_CSS, CONTENT_PAGES, with_content_nav,
+                          SHARED_HEADER_CSS, SHARED_HEADER_JS, SEARCH_HANDLER_NEW, SEARCH_HANDLER_OLD,
+                          READ_HELPERS, READ_LAST_NEW, READ_LAST_OLD, READ_HASH_NEW, READ_HASH_OLD,
+                          READ_INITIAL_NEW, READ_INITIAL_OLD, RETIRED_PAGES)
 
 ROOT = Path(__file__).resolve().parent
 template = (ROOT / "reader.html").read_text()
@@ -24,12 +27,19 @@ about = (ROOT / "about.html").read_text()
 assert with_reader(template) == template
 assert same_footer(about,template) == about
 for s in (template,*( (ROOT / page).read_text() for page in CONTENT_PAGES)):
-    assert SIMPLE_CSS in s and SIMPLE_JS in s
+    assert SIMPLE_CSS in s and SHARED_HEADER_CSS in s and SHARED_HEADER_JS in s
     assert s.count('id="biblio-sitebar"') == 1
     assert s.count('id="biblio-saved-links"') == 1
     assert 'id="biblio-menu-toggle"' not in s
     assert 'id="biblio-about-nav"' not in s
     for page in CONTENT_PAGES: assert f'href="{page}"' in s
+    for page in RETIRED_PAGES: assert f'href="{page}"' not in s
+    assert 'id="biblio-read"' in s and 'class="biblio-search-icon"' in s
+    header=re.search(r'<nav id="biblio-sitebar"[^>]*>.*?</nav>',s,re.S)[0]
+    assert header.index('id="biblio-read"')<header.index('id="library"')<header.index('id="find"')
+    # The markup is literally identical except for the semantic active-page attribute.
+    assert header.replace(' aria-current="page"','')==re.search(r'<nav id="biblio-sitebar"[^>]*>.*?</nav>',template,re.S)[0]
+
 assert 'class="page about-page"' in about
 assert '<figcaption id="audio-chart-title">Narration</figcaption>' in about
 assert 'Provisional alignment estimate' in about
@@ -61,7 +71,12 @@ verses[0].update(text="Komenco",web="Beginning",asv="Beginning")
 data=json.dumps(dict(names=names,verses=verses,entries=[["test","noun"]]))
 html=template.replace("__DATA__", data)
 # Simulate both the immediate prior version and a VPS that skipped it.
-prior=(html.replace("\n"+CONTENT_NAV_CSS,"").replace("\n"+START_CSS,"").replace(START_NEW,START_OLD)
+previous_header=(html.replace("\n"+SHARED_HEADER_CSS,"\n"+CONTENT_NAV_CSS)
+                 .replace(SHARED_HEADER_JS,SIMPLE_JS).replace(SEARCH_HANDLER_NEW,SEARCH_HANDLER_OLD)
+                 .replace(READ_HELPERS,"").replace(READ_LAST_NEW,READ_LAST_OLD)
+                 .replace(READ_HASH_NEW,READ_HASH_OLD).replace(READ_INITIAL_NEW,READ_INITIAL_OLD))
+assert with_reader(previous_header)==html
+prior=(previous_header.replace("\n"+CONTENT_NAV_CSS,"").replace("\n"+START_CSS,"").replace(START_NEW,START_OLD)
        .replace(VERSE_BOOKMARK_JS,BOOKMARK_JS).replace(VERSE_BOOKMARK_INIT,BOOKMARK_INIT)
        .replace("marks:[],words:[]","marks:[],afterMarks:[],words:[]")
        .replace(VERSE_BOOKMARK_MENU,BOOKMARK_MENU).replace(VERSE_BOOKMARK_SHELF,BOOKMARK_SHELF)
@@ -105,7 +120,8 @@ with tempfile.TemporaryDirectory() as tmp:
     for name in ("index.html","Interactive.html"):
         (site/name).write_text(old)
         (site/name).chmod(0o644)
-    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v26-content-pages","v23-universal-navigation"))
+    (site/"sw.js").write_text((ROOT/"sw.js").read_text().replace("v27-shared-header","v23-universal-navigation").replace("\x27faq.html\x27,","\x27faq.html\x27,\x27esperanto-101.html\x27,\x27bible-101.html\x27,"))
+    for page in RETIRED_PAGES: (site/page).write_text("<h1>Retired</h1>")
     (site/"audio-index.json").write_text('{"fixture":true}')
     (site/"recording.mp3").write_bytes(b"untouched")
     (site/"word-audio-index.json").write_text('{"fixture":true}')
@@ -122,7 +138,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert data in reader and 'id="biblio-github-ribbon"' not in reader
     assert 'id="clearHistory"' in reader and "function openSaved(" in reader
     assert 'id="bookmarkAfter"' not in reader and BOOKMARK_RENDER in reader and VERSE_BOOKMARK_JS in reader
-    assert START_NEW in reader
+    assert START_NEW in reader and READ_HELPERS in reader
+    for page in RETIRED_PAGES:
+        assert not (site/page).exists() and page not in (site/"sw.js").read_text()
     for page in CONTENT_PAGES:
         assert (site/page).is_file()
         assert same_footer((site/page).read_text(),reader)==(site/page).read_text()
@@ -154,7 +172,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.clock.install(time=datetime(2026,12,19,12))
                 page.goto(url)
                 expect(page.locator("#resume")).to_have_text("Start reading")
-                page.locator("#resume").click()
+                page.locator("#biblio-read").click()
                 expect(page.locator("#heading")).to_have_text("John 1")
                 page.locator("#brand").click()
                 expect(page.locator("#resume")).to_contain_text("Continue reading · John 1:1")
@@ -169,14 +187,27 @@ with tempfile.TemporaryDirectory() as tmp:
                 expect(page.locator("#biblio-sitebar")).to_be_visible()
                 expect(page.locator("#biblio-reader-tools")).to_be_hidden()
                 expect(page.locator("#biblio-github-ribbon")).to_have_count(0)
+                def header_layout():
+                    return page.locator("#biblio-sitebar").evaluate("""nav=>Array.from(nav.querySelectorAll('#brand,.biblio-nav-items>.biblio-nav-control,#library')).map(e=>[e.id,e.textContent.trim(),...[e.getBoundingClientRect().x,e.getBoundingClientRect().width,e.getBoundingClientRect().height].map(Math.round),getComputedStyle(e).fontFamily,getComputedStyle(e).fontSize])""")
+                initial_layout=header_layout()
                 page.locator("#biblio-sitebar").get_by_text("About",exact=True).click()
+                assert header_layout()==initial_layout
                 expect(page.locator(".about-page")).to_be_visible()
                 expect(page.locator("#biblio-github-ribbon")).to_be_visible()
-                for title in ("FAQ","Esperanto 101","Bible 101"):
+                for title in ("FAQ",):
                     page.locator("#biblio-sitebar").get_by_text(title,exact=True).click()
                     expect(page.locator("main h1")).to_have_text(title)
+                    assert header_layout()==initial_layout
                     expect(page.locator("#biblio-github-ribbon")).to_have_count(0)
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
+                page.locator("#biblio-read").click()
+                expect(page.locator("#heading")).to_have_text("John 1")
+                page.locator("#verse").select_option("6")
+                page.locator("#biblio-sitebar").get_by_text("About",exact=True).click()
+                page.locator("#biblio-read").click()
+                expect(page.locator("#verse")).to_have_value("6")
+                page.locator("#brand").click()
+                page.locator("#biblio-sitebar").get_by_text("FAQ",exact=True).click()
                 page.locator("#find").click()
                 expect(page.locator("#query")).to_be_visible()
                 for query in ("Genesis 1:1","komenco","beginning"):

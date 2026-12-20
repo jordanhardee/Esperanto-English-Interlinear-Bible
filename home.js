@@ -20,6 +20,21 @@ function refreshDaily(){
  renderVerses(rows,$('daily'))
 }
 let midnight
+// Use the existing verse selection, or a saved reading position from a previous visit.
+function lastReadingVerse(){
+ const selected=$('verse').value
+ if(selected!==''&&selected!=null){
+  const verse=groups.get(key)?.[Number(selected)]
+  if(verse)return verse
+ }
+ if(keys.includes(saved.key)&&saved.verse!==''&&saved.verse!=null)return groups.get(saved.key)?.[Number(saved.verse)]||null
+ return null
+}
+function resumeReading(){
+ const last=lastReadingVerse()
+ if(last)go(last.ref)
+ else openChapter('JOH 1')
+}
 function showHome(){
  halt();closeSettings();player.hidden=true
  document.body.classList.remove('quiet')
@@ -31,7 +46,7 @@ function showHome(){
  document.documentElement.dataset.reading='parallel'
  $('bookTitle').textContent='La Sankta Biblio'
  $('londona').hidden=$('edition').hidden=false
- const last=$('verse').value!==''&&$('verse').value!=null?current():keys.includes(saved.key)?groups.get(key)[Number(saved.verse)||0]:null
+ const last=lastReadingVerse()
  $('resume').hidden=false
  $('resume').classList.toggle('is-start',!last)
  if(last){
@@ -90,16 +105,10 @@ function setupHome(){
   $('find').onclick()
  }
  window.addEventListener('hashchange',()=>{
-  if(location.hash==='#read'){
-   const v=current()
-   if(v)go(v.ref)
-   else openChapter(key)
-  }else showHome()
+  if(location.hash==='#read')resumeReading()
+  else showHome()
  })
 }
 if(document.body)setupHome()
 if(document.body&&location.hash!=='#read')showHome()
-else {
- render()
- if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}
-}
+else resumeReading()

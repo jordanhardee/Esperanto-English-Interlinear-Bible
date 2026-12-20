@@ -130,7 +130,7 @@ $('clearHistory').onclick=()=>{
   db.recent=[];store();shelf('historyTab')
  }
 }
-$('find').onclick=()=>{openPanel(true);$('query').focus();search()}
+$('find').onclick=e=>{e?.preventDefault();openPanel(true);$('query').focus();search()}
 const fold=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 let searchIndex
 function search(){

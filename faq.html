@@ -153,23 +153,52 @@ footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-se
 #biblio-footer .notice{font-size:13px;color:var(--muted)}
 #biblio-footer h3{font:normal 1.17em Georgia,serif}
 
-/* Biblio content page navigation */
-#biblio-sitebar .biblio-sitebar-inner{gap:clamp(12px,2vw,30px);width:min(100%,1100px)}
-#biblio-sitebar .biblio-nav-items{gap:2px;min-width:0}
-#biblio-sitebar .biblio-nav-control{padding-inline:9px;letter-spacing:.25px}
-#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
-@media(max-width:1100px){
- :root{--biblio-bar-height:84px}
- #biblio-sitebar .biblio-sitebar-inner{flex-wrap:wrap;gap:0}
- #biblio-sitebar #brand{width:100%;text-align:center;font-size:20px}
- #biblio-sitebar .biblio-nav-items{justify-content:center;flex-wrap:wrap}
+/* Biblio shared header */
+:root{--biblio-bar-height:56px;scrollbar-gutter:stable}
+#biblio-sitebar{
+ box-sizing:border-box;height:var(--biblio-bar-height);min-height:var(--biblio-bar-height);
+ padding:3px clamp(10px,2.5vw,26px);background:linear-gradient(100deg,#053723,#096641 50%,#053b27);color:#fffefa;
+ --menu-ink:#fffefa;--star:#fffefa;--menu-line:#c6ac70;
+ font:16px/1.2 Georgia,serif
 }
-@media(max-width:560px){
- :root{--biblio-bar-height:112px}
- #biblio-sitebar #brand{font-size:18px;line-height:1.5}
- #biblio-sitebar .biblio-nav-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:1px}
- #biblio-sitebar .biblio-nav-control{min-height:36px;width:100%;padding:3px 4px;font-size:15px;letter-spacing:0}
- #biblio-github-ribbon{width:54px;height:54px}
+html[data-theme=burgundy] #biblio-sitebar{
+ background:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);color:#ffe6af;
+ --menu-ink:#fff1d2;--star:#efc478;--menu-line:#d6a65b
+}
+#biblio-sitebar .biblio-sitebar-inner{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;width:100%;max-width:none
+}
+#biblio-sitebar #brand{
+ width:auto;text-align:left;flex:none;white-space:nowrap;letter-spacing:.35px;font:small-caps 22px/1.2 Georgia,serif;text-decoration:none
+}
+#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:3px;min-width:0}
+#biblio-sitebar .biblio-nav-control{
+ box-sizing:border-box;min-height:44px;height:44px;width:auto;padding:0 12px;margin:0;
+ font:small-caps 17px/1.2 Georgia,serif;letter-spacing:.2px;white-space:nowrap;text-decoration:none;overflow-wrap:normal
+}
+#biblio-sitebar .biblio-nav-control[aria-current=page]:not(:hover):not(:focus-visible){background:transparent}
+#biblio-sitebar #find{width:44px;flex:none;padding:0}
+.biblio-search-icon{
+ position:relative;display:block;flex:none;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;margin:0 3px 3px 0
+}
+.biblio-search-icon::after{
+ content:"";position:absolute;width:8px;height:2px;right:-6px;bottom:-3px;transform:rotate(45deg);background:currentColor;border-radius:1px
+}
+#biblio-saved-links :is(a,button){font:17px/1.25 Georgia,serif;box-sizing:border-box}
+#biblio-github-ribbon{top:var(--biblio-bar-height);z-index:14}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:650px){
+ :root{--biblio-bar-height:86px}
+ #biblio-sitebar{padding:2px 10px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-direction:column;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font:small-caps 20px/1.3 Georgia,serif}
+ #biblio-sitebar .biblio-nav-items{width:100%;justify-content:space-between;gap:1px}
+ #biblio-sitebar .biblio-nav-control{padding-inline:8px;font:small-caps 16px/1.2 Georgia,serif;letter-spacing:0}
+ #biblio-github-ribbon{width:80px;height:80px}
+}
+@media(max-width:360px){
+ #biblio-sitebar .biblio-nav-control{padding-inline:5px;font-size:15px}
+ #biblio-github-ribbon{width:65px;height:65px}
 }
 </style>
 </head>
@@ -180,17 +209,16 @@ footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-se
   <div class="biblio-nav-items">
    <a class="biblio-nav-control" href="about.html">About</a>
    <a class="biblio-nav-control" href="faq.html" aria-current="page">FAQ</a>
-   <a class="biblio-nav-control" href="esperanto-101.html">Esperanto 101</a>
-   <a class="biblio-nav-control" href="bible-101.html">Bible 101</a>
-   <a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search">Search</a>
+   <a id="biblio-read" class="biblio-nav-control" href="index.html#read">Read</a>
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
     <div id="biblio-saved-links" hidden>
-    <a href="index.html?biblio-panel=verses">Verses</a>
-    <a href="index.html?biblio-panel=words">Words</a>
-    <a href="index.html?biblio-panel=history">History</a>
+    <a href="index.html?biblio-panel=verses" data-shelf="marks">Verses</a>
+    <a href="index.html?biblio-panel=words" data-shelf="words">Words</a>
+    <a href="index.html?biblio-panel=history" data-shelf="historyTab">History</a>
     </div>
    </div>
+   <a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search" aria-label="Search" title="Search"><span class="biblio-search-icon" aria-hidden="true"></span></a>
   </div>
  </div>
 </nav>
@@ -221,7 +249,7 @@ footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-se
  });
  links.addEventListener('click',e=>{
   const choice=e.target.closest('[data-shelf]');
-  if(choice&&typeof openSaved==='function'){show(false);openSaved(choice.dataset.shelf)}
+  if(choice&&typeof openSaved==='function'){e.preventDefault();show(false);openSaved(choice.dataset.shelf)}
   else if(e.target.closest('a'))show(false);
  });
  window.addEventListener('hashchange',()=>show(false));
@@ -237,12 +265,22 @@ footer#biblio-footer{margin:auto;text-align:left;font:15px/1.5 system-ui,sans-se
   });
   window.addEventListener('storage',e=>{if(e.key==='biblio-toolbar-position')apply(e.newValue)});
  }
- if(tools)tools.hidden=false;
+ if(tools){
+  tools.hidden=false;
+  document.getElementById('biblio-read').addEventListener('click',e=>{
+   e.preventDefault();resumeReading()
+  });
+  document.getElementById('brand').addEventListener('click',e=>{
+   e.preventDefault();
+   if(location.hash){const url=new URL(location.href);url.hash='';history.pushState(null,'',url)}
+   showHome();window.scrollTo(0,0)
+  });
+ }
  // From About, enter the actual reader's full-corpus search or selected saved shelf.
  const params=new URLSearchParams(location.search), destination=params.get('biblio-panel');
  const shelfName={saved:'marks',verses:'marks',words:'words',history:'historyTab'}[destination];
  const finder=document.getElementById('find');
- if(finder&&finder.tagName==='BUTTON'&&(destination==='search'||shelfName)){
+ if(finder&&typeof openSaved==='function'&&(destination==='search'||shelfName)){
   if(destination==='search')finder.click();
   else openSaved(shelfName);
   params.delete('biblio-panel');

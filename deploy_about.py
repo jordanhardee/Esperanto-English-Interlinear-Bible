@@ -580,32 +580,32 @@ def with_shelf_actions(html):
         raise ValueError("Unrecognized Saved and Search implementation; no files changed.")
     return html[:match.start()] + SHELF_JS + html[match.end():]
 
-CONTENT_PAGES = {'about.html':'About', 'faq.html':'FAQ', 'esperanto-101.html':'Esperanto 101', 'bible-101.html':'Bible 101'}
+CONTENT_PAGES = {'about.html':'About', 'faq.html':'FAQ'}
+RETIRED_PAGES = ('esperanto-101.html','bible-101.html')
 
 def direct_sitebar(about=False, current_page=None):
     if about and current_page is None:
         current_page = 'about.html'
-    home = 'index.html' if about else '#'
     content_links = '\n   '.join(
         f'<a class="biblio-nav-control" href="{filename}"'+(' aria-current="page"' if current_page == filename else '')+f'>{title}</a>'
         for filename,title in CONTENT_PAGES.items())
-    find = '<a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search">Search</a>' if about else '<button id="find" class="biblio-nav-control" type="button">Search</button>'
     choices = []
     for title,key,route in [('Verses','marks','verses'),('Words','words','words'),('History','historyTab','history')]:
-        choices.append(f'<a href="index.html?biblio-panel={route}">{title}</a>' if about else f'<button type="button" data-shelf="{key}">{title}</button>')
+        choices.append(f'<a href="index.html?biblio-panel={route}" data-shelf="{key}">{title}</a>')
     options = '\n    '.join(choices)
     return f'''<nav id="biblio-sitebar" aria-label="Site navigation">
  <div class="biblio-sitebar-inner">
-  <a id="brand" href="{home}" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
+  <a id="brand" href="index.html" lang="eo" aria-label="La Sankta Biblio home"><span aria-hidden="true">★</span> La Sankta Biblio</a>
   <div class="biblio-nav-items">
    {content_links}
-   {find}
+   <a id="biblio-read" class="biblio-nav-control" href="index.html#read">Read</a>
    <div id="biblio-saved-menu">
     <button id="library" class="biblio-nav-control" type="button" aria-expanded="false" aria-controls="biblio-saved-links">Saved <span aria-hidden="true">▾</span></button>
     <div id="biblio-saved-links" hidden>
     {options}
     </div>
    </div>
+   <a id="find" class="biblio-nav-control" href="index.html?biblio-panel=search" aria-label="Search" title="Search"><span class="biblio-search-icon" aria-hidden="true"></span></a>
   </div>
  </div>
 </nav>
@@ -909,6 +909,123 @@ CONTENT_NAV_CSS = """/* Biblio content page navigation */
  #biblio-github-ribbon{width:54px;height:54px}
 }
 """
+SHARED_HEADER_CSS = """/* Biblio shared header */
+:root{--biblio-bar-height:56px;scrollbar-gutter:stable}
+#biblio-sitebar{
+ box-sizing:border-box;height:var(--biblio-bar-height);min-height:var(--biblio-bar-height);
+ padding:3px clamp(10px,2.5vw,26px);background:linear-gradient(100deg,#053723,#096641 50%,#053b27);color:#fffefa;
+ --menu-ink:#fffefa;--star:#fffefa;--menu-line:#c6ac70;
+ font:16px/1.2 Georgia,serif
+}
+html[data-theme=burgundy] #biblio-sitebar{
+ background:linear-gradient(100deg,#39101b,#711f2d 50%,#40101b);color:#ffe6af;
+ --menu-ink:#fff1d2;--star:#efc478;--menu-line:#d6a65b
+}
+#biblio-sitebar .biblio-sitebar-inner{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;width:100%;max-width:none
+}
+#biblio-sitebar #brand{
+ width:auto;text-align:left;flex:none;white-space:nowrap;letter-spacing:.35px;font:small-caps 22px/1.2 Georgia,serif;text-decoration:none
+}
+#biblio-sitebar .biblio-nav-items{display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:3px;min-width:0}
+#biblio-sitebar .biblio-nav-control{
+ box-sizing:border-box;min-height:44px;height:44px;width:auto;padding:0 12px;margin:0;
+ font:small-caps 17px/1.2 Georgia,serif;letter-spacing:.2px;white-space:nowrap;text-decoration:none;overflow-wrap:normal
+}
+#biblio-sitebar .biblio-nav-control[aria-current=page]:not(:hover):not(:focus-visible){background:transparent}
+#biblio-sitebar #find{width:44px;flex:none;padding:0}
+.biblio-search-icon{
+ position:relative;display:block;flex:none;width:15px;height:15px;border:2px solid currentColor;border-radius:50%;margin:0 3px 3px 0
+}
+.biblio-search-icon::after{
+ content:"";position:absolute;width:8px;height:2px;right:-6px;bottom:-3px;transform:rotate(45deg);background:currentColor;border-radius:1px
+}
+#biblio-saved-links :is(a,button){font:17px/1.25 Georgia,serif;box-sizing:border-box}
+#biblio-github-ribbon{top:var(--biblio-bar-height);z-index:14}
+#interlinear .unit{scroll-margin-top:calc(var(--biblio-bar-height) + 12px)}
+@media(max-width:650px){
+ :root{--biblio-bar-height:86px}
+ #biblio-sitebar{padding:2px 10px}
+ #biblio-sitebar .biblio-sitebar-inner{flex-direction:column;gap:0}
+ #biblio-sitebar #brand{width:100%;text-align:center;font:small-caps 20px/1.3 Georgia,serif}
+ #biblio-sitebar .biblio-nav-items{width:100%;justify-content:space-between;gap:1px}
+ #biblio-sitebar .biblio-nav-control{padding-inline:8px;font:small-caps 16px/1.2 Georgia,serif;letter-spacing:0}
+ #biblio-github-ribbon{width:80px;height:80px}
+}
+@media(max-width:360px){
+ #biblio-sitebar .biblio-nav-control{padding-inline:5px;font-size:15px}
+ #biblio-github-ribbon{width:65px;height:65px}
+}
+"""
+
+SEARCH_HANDLER_OLD = "$('find').onclick=()=>{openPanel(true);$('query').focus();search()}"
+SEARCH_HANDLER_NEW = "$('find').onclick=e=>{e?.preventDefault();openPanel(true);$('query').focus();search()}"
+SHARED_HEADER_JS = (SIMPLE_JS
+ .replace("if(choice&&typeof openSaved==='function'){show(false);openSaved(choice.dataset.shelf)}",
+          "if(choice&&typeof openSaved==='function'){e.preventDefault();show(false);openSaved(choice.dataset.shelf)}")
+ .replace(" if(tools)tools.hidden=false;", """ if(tools){
+  tools.hidden=false;
+  document.getElementById('biblio-read').addEventListener('click',e=>{
+   e.preventDefault();resumeReading()
+  });
+  document.getElementById('brand').addEventListener('click',e=>{
+   e.preventDefault();
+   if(location.hash){const url=new URL(location.href);url.hash='';history.pushState(null,'',url)}
+   showHome();window.scrollTo(0,0)
+  });
+ }""")
+ .replace("if(finder&&finder.tagName==='BUTTON'&&(destination==='search'||shelfName))",
+          "if(finder&&typeof openSaved==='function'&&(destination==='search'||shelfName))"))
+READ_LAST_OLD = """ const last=$('verse').value!==''&&$('verse').value!=null?current():keys.includes(saved.key)?groups.get(key)[Number(saved.verse)||0]:null
+"""
+READ_LAST_NEW = """ const last=lastReadingVerse()
+"""
+READ_HELPERS = """// Use the existing verse selection, or a saved reading position from a previous visit.
+function lastReadingVerse(){
+ const selected=$('verse').value
+ if(selected!==''&&selected!=null){
+  const verse=groups.get(key)?.[Number(selected)]
+  if(verse)return verse
+ }
+ if(keys.includes(saved.key)&&saved.verse!==''&&saved.verse!=null)return groups.get(saved.key)?.[Number(saved.verse)]||null
+ return null
+}
+function resumeReading(){
+ const last=lastReadingVerse()
+ if(last)go(last.ref)
+ else openChapter('JOH 1')
+}
+"""
+READ_HASH_OLD = """  if(location.hash==='#read'){
+   const v=current()
+   if(v)go(v.ref)
+   else openChapter(key)
+  }else showHome()
+"""
+READ_HASH_NEW = """  if(location.hash==='#read')resumeReading()
+  else showHome()
+"""
+READ_INITIAL_OLD = """else {
+ render()
+ if(Number(saved.verse)>0&&Number(saved.verse)<groups.get(key).length){$('verse').value=saved.verse;$('verse').onchange()}
+}
+"""
+READ_INITIAL_NEW = """else resumeReading()
+"""
+def with_read_route(source):
+    if 'function resumeReading(){' in source:
+        return source
+    source=replace_bookmark_part(source,READ_LAST_OLD,READ_LAST_NEW,'last reading position')
+    source=replace_bookmark_part(source,'function showHome(){',READ_HELPERS+'function showHome(){','home reading helper')
+    source=replace_bookmark_part(source,READ_HASH_OLD,READ_HASH_NEW,'reader hash navigation')
+    source=replace_bookmark_part(source,READ_INITIAL_OLD,READ_INITIAL_NEW,'direct Read navigation')
+    return source
+
+def with_search_link(source):
+    if SEARCH_HANDLER_NEW in source:
+        return source
+    return replace_bookmark_part(source,SEARCH_HANDLER_OLD,SEARCH_HANDLER_NEW,'Search link handler')
+
 def with_start_reading(source):
     if 'classList.toggle(\'is-start\'' not in source:
         source = replace_bookmark_part(source, START_OLD, START_NEW, 'home reading shortcut')
@@ -919,8 +1036,13 @@ def with_content_nav(html, page=None):
     if nav is None:
         raise ValueError("Missing site navigation; no files changed.")
     html=html[:nav.start()]+direct_sitebar(about=page is not None,current_page=page).rstrip()+html[nav.end():]
-    if '/* Biblio content page navigation */' not in html:
-        html=html.replace('</style>', '\n'+CONTENT_NAV_CSS+'</style>',1)
+    html=html.replace('\n'+CONTENT_NAV_CSS,'',1)
+    if '/* Biblio shared header */' not in html:
+        html=html.replace('</style>', '\n'+SHARED_HEADER_CSS+'</style>',1)
+    script=re.search(r'<script id="biblio-direct-script">.*?</script>',html,re.S)
+    if not script:
+        raise ValueError("Missing shared navigation script; no files changed.")
+    html=html[:script.start()]+SHARED_HEADER_JS+html[script.end():]
     return html
 
 def with_reader(html):
@@ -931,6 +1053,8 @@ def with_reader(html):
             html = direct_reader(with_polish(with_link(html)))
     html = with_bookmarks(html)
     html = with_start_reading(html)
+    html = with_read_route(html)
+    html = with_search_link(html)
     if '/* Biblio first-visit reading button */' not in html:
         html=html.replace('</style>', '\n'+START_CSS+'</style>',1)
     return with_content_nav(html)
@@ -954,6 +1078,8 @@ def with_cache(sw, digest):
     for filename in CONTENT_PAGES:
         if "'"+filename+"'" not in sw:
             sw=sw.replace("'about.html',", "'about.html','"+filename+"',")
+    for filename in RETIRED_PAGES:
+        sw=sw.replace("\x27"+filename+"\x27,","")
     return sw
 
 def main():
@@ -1011,8 +1137,16 @@ def main():
             raise SystemExit(f"Not a regular file: {path}")
     changed = {p: data for p, data in edits.items()
                if not p.exists() or p.read_bytes() != data}
+    retired=[]
+    for name in RETIRED_PAGES:
+        path=site/name
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise SystemExit(f"Unexpected retired page type: {path}")
+        if path.is_file():
+            retired.append(path)
     if args.check:
         print("Validated; would update:", ", ".join(p.name for p in changed) or "nothing")
+        print("Would remove:", ", ".join(p.name for p in retired) or "nothing")
         return
     staged = {}
     try:
@@ -1029,10 +1163,13 @@ def main():
         for path, temp in staged.items():
             os.replace(temp, path)
             print(f"Updated {path}")
+        for path in retired:
+            path.unlink()
+            print(f"Removed {path}")
     finally:
         for temp in staged.values():
             temp.unlink(missing_ok=True)
-    print("Verse bookmarks, home reading shortcut and content pages deployed. Audio, manifests, Scripture data and server configuration untouched.")
+    print("Shared header, Read shortcut, About and FAQ deployed. Audio, manifests, Scripture data and server configuration untouched.")
 
 if __name__ == "__main__":
     main()
