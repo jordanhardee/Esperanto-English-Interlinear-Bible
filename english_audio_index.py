@@ -169,14 +169,36 @@ def heard(lp, start, end, names):
     return ' '.join(''.join(out).replace('|', ' ').split())
 
 
-def chapter_times(lp, rows, vocab, duration):
-    """[[start, end] or None per verse] and weak-verse notes.
+def similarity(a, b):
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
-    A verse is weak when what the model hears in its time span shares less
-    than 60% with the verse text. Williams read an earlier WEB edition
-    (Yahweh for LORD, a few wording changes), so 70-80% is normal there.
+
+def check(lp, rows, times, vocab):
+    """Verses whose timing looks wrong: [(verse, match)].
+
+    Compares what the model hears in each verse's span with the text. Williams
+    read an earlier WEB edition (some reworded verses, shall/will), so a
+    match of 60-90% is normal. A verse is listed when the match is under 45%,
+    or when the heard words fit the verse before or after it better, which is
+    what a misplaced boundary looks like.
     """
     names = {v: k for k, v in vocab.items()}
+    text = [letters(r).replace('|', ' ') for r in rows]
+    weak = []
+    for i, t in enumerate(times):
+        if not t:
+            continue
+        got = heard(lp, t[0], t[1], names)
+        own = similarity(got, text[i])
+        near = max([similarity(got, text[j]) for j in (i - 1, i + 1) if 0 <= j < len(rows) and text[j]] or [0])
+        if own < 0.45 or near > own + 0.1:
+            weak.append((i + 1, round(own, 2)))
+    return weak
+
+
+def chapter_times(lp, rows, vocab, duration):
+    """[[start, end] or None per verse], verses to check, and the unmatched
+    seconds before the first verse and after the last."""
     tokens, owner = [], []
     for i, text in enumerate(rows):
         word = letters(text)
@@ -196,17 +218,14 @@ def chapter_times(lp, rows, vocab, duration):
         a, b, p, n = span.get(i, (first[k], last[k], 0.0, 0))
         span[i] = (min(a, first[k]), max(b, last[k]), p + prob[k], n + 1)
     order = sorted(span)
-    times, weak = [None] * len(rows), []
+    times = [None] * len(rows)
     for j, i in enumerate(order):
         a, b, p, n = span[i]
         start = a * FRAME
         start = max(0.0, start - 0.15) if j == 0 else (span[order[j - 1]][1] + 1 + a) * FRAME / 2
         end = min(duration, (b + 1) * FRAME + 0.4) if j == len(order) - 1 else (b + 1 + span[order[j + 1]][0]) * FRAME / 2
         times[i] = [round(start, 2), round(end, 2)]
-        ref = letters(rows[i]).replace('|', ' ')
-        score = difflib.SequenceMatcher(None, heard(lp, start, end, names), ref).ratio()
-        if score < 0.6:
-            weak.append((i + 1, round(score, 2)))
+    weak = check(lp, rows, times, vocab)
     lead = span[order[0]][0] * FRAME if order else 0
     trail = duration - (span[order[-1]][1] + 1) * FRAME if order else 0
     return times, weak, round(lead, 1), round(trail, 1)
@@ -219,6 +238,8 @@ def main():
     ap.add_argument('--report', type=Path, default=HERE / 'english-audio-report.txt')
     ap.add_argument('--only', help='comma-separated book codes, e.g. GEN,JUD')
     ap.add_argument('--model', default='facebook/wav2vec2-base-960h')
+    ap.add_argument('--check', action='store_true',
+                    help='only rewrite the report for an existing index (no new alignment)')
     args = ap.parse_args()
 
     # Threaded weight loading crashes on Windows with Python 3.15; load in one thread.
@@ -249,15 +270,24 @@ def main():
     print(f'{len(keys)} chapters to align on {device}; {len(missing)} without a file', flush=True)
 
     index = {'source': SOURCE, 'chapters': {}}
-    if args.only and args.out.exists():
+    if (args.only or args.check) and args.out.exists():
         index = json.loads(args.out.read_text(encoding='utf-8'))
+    if args.check:
+        keys = [k for k in keys if k in index['chapters']]
     report = io.StringIO()
     for n, key in enumerate(keys, 1):
         path = files[key]
         audio = decode(path, ffmpeg)
         duration = len(audio) / RATE
         lp = emissions(audio, model, device)
-        times, weak, lead, trail = chapter_times(lp, chapters[key], vocab, duration)
+        if args.check:
+            times = index['chapters'][key]['t']
+            weak = check(lp, chapters[key], times, vocab)
+            spans = [t for t in times if t]
+            lead = round(spans[0][0], 1) if spans else 0
+            trail = round(duration - spans[-1][1], 1) if spans else 0
+        else:
+            times, weak, lead, trail = chapter_times(lp, chapters[key], vocab, duration)
         index['chapters'][key] = {'src': 'english-audio/' + path.name, 't': times}
         notes = []
         if lead > 12:
