@@ -63,7 +63,7 @@ function verseMenu(v){
  const button=$('bookmark')
  paintBookmark(button,v.ref,true)
  button.onclick=()=>{toggleBookmark(v.ref);$('verseActions').close()}
- $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];playAt(v)}
+ $('hear').onclick=()=>{$('verseActions').close();openPlayer();playLimit=+v.ref.split(':')[1];listenFrom(v)}
  $('verseActions').showModal()
 }
 const wordPlayer=new Audio();wordPlayer.preload='none'
@@ -408,9 +408,153 @@ if(typeof window.addEventListener==='function')window.addEventListener('load',as
  }catch{}
 })
 let playLimit=Infinity
-$('playHere').onclick=()=>{ $('sectionRange').value='all';applyRange();playLimit=Infinity;playAt(groups.get(key)[0]) }
+$('playHere').onclick=()=>{ $('sectionRange').value='all';applyRange();playLimit=Infinity;listenFrom(groups.get(key)[0]) }
 function playSelection(){
- const [s,e]=range();playLimit=e;openPlayer();playAt(groups.get(key)[s-1])
+ const [s,e]=range();playLimit=e;openPlayer();listenFrom(groups.get(key)[s-1])
 }
 $('playPassage').onclick=playSelection
 $('playSelection').onclick=playSelection
+
+// English recordings: David Williams' public-domain WEB reading, one MP3 per
+// chapter. english-audio-index.json gives each verse's [start, end] seconds.
+const LISTEN_MODES={eo:'Esperanto audio',en:'English audio','eo-en':'Esperanto, then English','en-eo':'English, then Esperanto'}
+let english=null,englishTimer=null,englishSrc=null
+function listenMode(){const m=$('listenLang').value;return english&&LISTEN_MODES[m]?m:'eo'}
+try{const m=localStorage.getItem('listenLang');if(LISTEN_MODES[m])$('listenLang').value=m}catch{}
+$('listenLang').onchange=()=>{halt();try{localStorage.setItem('listenLang',$('listenLang').value)}catch{}}
+function loadEnglish(data){
+ const chapters=data?.chapters,ok={}
+ if(!chapters||typeof chapters!=='object')return
+ for(const [k,c] of Object.entries(chapters)){
+  if(!groups.has(k)&&!DATA.verses.some(v=>v.webRef?.startsWith(k+':')))continue
+  if(typeof c?.src!=='string'||!/^english-audio\/\d{2}_[A-Za-z0-9_]+\.mp3$/.test(c.src)||!Array.isArray(c.t))continue
+  ok[k]={src:c.src,t:c.t.map(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite)&&x[0]>=0&&x[1]>x[0]?x:null)}
+ }
+ if(!Object.keys(ok).length)return
+ english=ok;$('listenInRow').hidden=false
+}
+// Where a reader verse is in the English recording, by its WEB reference.
+function englishAt(v){
+ if(!english||!v?.web)return null
+ const [k,n]=(v.webRef||v.ref).split(':'),c=english[k],t=c?.t[+n-1]
+ return t?{src:c.src,from:t[0],to:t[1]}:null
+}
+// English segments for reader verses a..b of chapter k: consecutive verses
+// that follow each other in one file play as one stretch.
+function englishItems(k,a,b){
+ const rows=groups.get(k),items=[];let missing=false
+ for(let n=a;n<=b;n++){
+  const v=rows[n-1],t=englishAt(v)
+  if(!t){if(v?.web)missing=true;continue}
+  const last=items[items.length-1]
+  if(last&&last.src===t.src&&Math.abs(last.to-t.from)<0.05&&last.end===n-1){last.to=t.to;last.end=n;last.verses.push([n,t.from,t.to])}
+  else items.push({kind:'en',k,start:n,end:n,src:t.src,from:t.from,to:t.to,verses:[[n,t.from,t.to]]})
+ }
+ return {items,missing}
+}
+// The listening order for runs of reader verses [{k,start,end}] in the chosen mode.
+// Alternating modes pair each Esperanto recording with the same verses in English.
+function listenQueue(runs,mode=listenMode()){
+ const queue=[];let missing=false
+ const en=(k,a,b)=>{const r=englishItems(k,a,b);if(r.missing)missing=true;return r.items}
+ for(const {k,start,end} of runs){
+  if(mode==='en'){queue.push(...en(k,start,end));continue}
+  const clips=[...tracks.values()].filter(t=>t.k===k&&(t.src||t.read))
+  let p=start
+  while(p<=end){
+   const plan=audioPlan(clips,p,end)
+   if(!plan.length){
+    const next=Math.min(end+1,...clips.filter(t=>t.start>p&&t.start<=end).map(t=>t.start))
+    queue.push(...en(k,p,next-1));missing=true;p=next;continue
+   }
+   for(const t of plan){
+    const eo={kind:'eo',k,start:t.start,end:t.end,track:t},pair=en(k,Math.max(t.start,p),Math.min(t.end,end))
+    queue.push(...(mode==='en-eo'?[...pair,eo]:[eo,...pair]))
+    p=Math.max(p,t.end+1)
+   }
+  }
+ }
+ return {queue,missing}
+}
+// Plays a queue made by listenQueue. light(item, verse) marks what is playing;
+// done(text) runs once at the end.
+function playQueue(queue,{light,done}){
+ const token=serial
+ let i=0,item=null
+ const finish=text=>{if(token===serial)done(text)}
+ const fail=e=>finish(e?.name==='NotAllowedError'?'Tap Listen again to play.':'Unable to play this recording. Please try again.')
+ const next=()=>{
+  if(token!==serial)return
+  clearTimeout(englishTimer);audio.ontimeupdate=null
+  if(!$('repeat').checked||!item)item=queue[i++]
+  if(!item){finish('');return}
+  if(item.kind==='eo')playEo(item);else playEn(item)
+ }
+ async function playEo(it){
+  let src=it.track.src
+  if(!src){const blob=await it.track.read();if(token!==serial)return;if(blobURL)URL.revokeObjectURL(blobURL);src=blobURL=URL.createObjectURL(blob)}
+  active=it.track;englishSrc=null;light(it,it.start);audio.src=src;audio.playbackRate=+$('speed').value
+  audio.onended=next;audio.play().catch(fail)
+ }
+ function playEn(it){
+  active=it;light(it,it.start)
+  const url=it.src.split('/').map(encodeURIComponent).join('/')
+  let lit=it.start
+  audio.ontimeupdate=()=>{
+   if(token!==serial)return
+   const now=audio.currentTime
+   if(now<it.from-0.5||now>it.to+0.5)return // still seeking
+   const v=it.verses.find(([,a,b])=>now>=a&&now<b)
+   if(v&&v[0]!==lit){lit=v[0];light(it,lit)}
+   // timeupdate fires about every quarter second: stop on a timer near the end.
+   const left=(it.to-now)/(audio.playbackRate||1)
+   if(left<=0.35){audio.ontimeupdate=null;clearTimeout(englishTimer);englishTimer=setTimeout(()=>{if(token===serial){audio.pause();next()}},Math.max(0,left*1000))}
+  }
+  audio.onended=next
+  // Call play() straight away so phones keep the tap's permission to play.
+  if(englishSrc===url&&audio.readyState>=1)audio.currentTime=it.from
+  else{
+   englishSrc=url
+   audio.onloadedmetadata=()=>{audio.onloadedmetadata=null;if(token===serial&&Math.abs(audio.currentTime-it.from)>0.3)audio.currentTime=it.from}
+   audio.src=url+'#t='+it.from
+  }
+  audio.playbackRate=+$('speed').value
+  audio.play().catch(fail)
+ }
+ audio.onerror=()=>finish('Recording unavailable. Check your connection and try again.')
+ next()
+}
+function listenFrom(v){
+ const mode=listenMode()
+ if(mode==='eo')return playAt(v)
+ halt()
+ if(hostedLoading){$('feedback').textContent='Loading recordings. Please try again in a moment.';return}
+ const n=+v.ref.split(':')[1],end=Math.min(playLimit,groups.get(key).length),k=key
+ const {queue,missing}=listenQueue([{k,start:n,end}],mode)
+ if(!queue.length){$('feedback').textContent='No recording available for this passage.';return}
+ $('listen').textContent='Audio'
+ const note=missing?(mode==='en'?' · some verses have no English recording':' · some verses have no Esperanto recording, so they play in English only'):''
+ playQueue(queue,{
+  light(it,verse){
+   if(k!==key)return
+   if(it.kind==='eo')highlight(it.start,it.end);else highlight(verse,verse)
+   $('now').textContent+=it.kind==='eo'?' · Esperanto':' · English'
+   $('feedback').textContent=LISTEN_MODES[mode]+note
+  },
+  done(text){clearLight();$('listen').textContent='Listen';$('feedback').textContent=text||(end<groups.get(k).length?'End of passage.':'End of chapter.')}
+ })
+}
+{
+ const previousHalt=halt
+ halt=function(){
+  clearTimeout(englishTimer);audio.ontimeupdate=null;audio.onloadedmetadata=null;englishSrc=null
+  previousHalt()
+  if(english)$('now').textContent=LISTEN_MODES[listenMode()]
+ }
+}
+if(typeof window.addEventListener==='function'&&hosted)window.addEventListener('load',async()=>{
+ try{
+  const res=await fetch('english-audio-index.json',{cache:'no-store'})
+  if(res.ok&&res.headers.get('content-type')?.includes('json'))loadEnglish(await res.json())
+ }catch{}
+})

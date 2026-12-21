@@ -41,6 +41,12 @@ Select a section using Read, then tap Listen. For Genesis 50, the expected recor
 
 For optional private offline use, Listen → Add recordings also supports original extracted MP3s or ZIPs on the reader’s own device (no upload). Chromium can retain the selected directory handle, subject to browser permission.
 
+### English recordings
+
+On the website, Listen → Listen in offers Esperanto, English, Esperanto then English, or English then Esperanto. The choice is remembered on the device. English is David Williams' public-domain reading of the World English Bible (https://publicdomainaudiobibles.com/WEBD.html), one MP3 per chapter. Williams read an earlier WEB edition, so the audio says "Yahweh" where the WEBP text says "LORD" and differs in a few other words. The alternating modes pair each Esperanto recording with the same verses in English; verses with no Esperanto recording play in English only, and the player says so.
+
+`english_audio_index.py` writes `english-audio-index.json`, the start and end second of each verse in each chapter MP3, by forced alignment of the WEBP text against the audio (facebook/wav2vec2-base-960h). It runs on a computer with a GPU in a few minutes, or on a CPU in a few hours. Its report lists chapters with a long unmatched stretch and verses whose heard words match less than 60% of the text, for listening spot checks. The MP3s go to `english-audio/` on the server beside `english-audio-index.json`; neither is part of the website ZIP. `test_english_audio.py` checks the four modes in Chromium.
+
 ## Audio checks
 
 After building, run `python3 test_audio.py` and `node test_audio.cjs`. These use synthetic fixtures for the index, coverage, URL escaping, selection and clip sequencing; they cannot establish the accuracy of real audio filenames or the recording contents. Verify the generated report on the server and listen to a few actual clips before release.

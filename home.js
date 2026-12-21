@@ -44,6 +44,7 @@ function playDaily(rows){
  if(button.dataset.playing){halt();return}
  halt()
  if(hostedLoading){msg.textContent='Loading recordings. Please try again in a moment.';return}
+ if(listenMode()!=='eo'){playDailyMixed(rows);return}
  const {queue,missing}=dailyClips(rows)
  if(!queue.length){msg.textContent=hosted?'No recording of this reading yet.':'Recordings play on the website.';return}
  const token=serial,finish=text=>{if(token!==serial)return;halt();msg.textContent=text}
@@ -65,6 +66,28 @@ function playDaily(rows){
  audio.onended=next
  audio.onerror=()=>finish('Recording unavailable. Check your connection and try again.')
  next()
+}
+function playDailyMixed(rows){
+ const button=$('listenDaily'),msg=$('dailyMsg'),runs=[]
+ for(const v of rows){
+  const k=v.ref.split(':')[0],n=+v.ref.split(':')[1],last=runs[runs.length-1]
+  if(last&&last.k===k&&last.end===n-1)last.end=n
+  else runs.push({k,start:n,end:n})
+ }
+ const {queue,missing}=listenQueue(runs)
+ if(!queue.length){msg.textContent='No recording of this reading yet.';return}
+ button.dataset.playing='true';button.textContent='■ Stop'
+ msg.textContent=missing?'Some verses of this reading have no recording yet.':''
+ playQueue(queue,{
+  light(it,verse){
+   clearLight()
+   for(const unit of $('daily').children){
+    const [k,n]=(unit.dataset.ref||'').split(':')
+    if(k===it.k&&(it.kind==='eo'?+n>=it.start&&+n<=it.end:+n===verse))unit.classList.add('playing')
+   }
+  },
+  done(text){halt();msg.textContent=text}
+ })
 }
 let midnight
 // Use the existing verse selection, or a saved reading position from a previous visit.

@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Find where each verse starts in the David Williams World English Bible recording.
+
+The recording (public domain, https://publicdomainaudiobibles.com/WEBD.html)
+has one MP3 per chapter: 01_Genesis_01.mp3 ... 19_Psalm_119.mp3 ... 65_Jude.mp3.
+This script lines up the known WEBP verse text with each chapter's audio
+(CTC forced alignment with facebook/wav2vec2-base-960h) and writes
+english-audio-index.json. The MP3s are only read, never changed.
+
+    pip install torch transformers imageio-ffmpeg numpy
+    python english_audio_index.py PATH/TO/WEBD_MP3_FOLDER
+
+Use --only GEN,JUD to try a few books first. The report lists chapters and
+verses whose alignment looks weak, for listening spot checks.
+"""
+import argparse
+import difflib
+import gzip
+import io
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+RATE = 16000
+STRIDE = 320            # wav2vec2 frame = 20 ms
+FRAME = STRIDE / RATE
+NAME = re.compile(r'^(\d{2})_(.+?)(?:_(\d+))?\.mp3$', re.I)
+SOURCE = 'David Williams, World English Bible (public domain), publicdomainaudiobibles.com'
+
+
+def verses():
+    """{'GEN 1': ['In the beginning...', ...]} in WEBP order, plus book order."""
+    parts = sorted((HERE / 'data').glob('engwebp_vpl.txt.gz.part*'))
+    text = gzip.decompress(b''.join(p.read_bytes() for p in parts)).decode('utf-8-sig')
+    chapters, books = {}, []
+    for line in text.splitlines():
+        m = re.match(r'^([A-Z0-9]+) (\d+):(\d+) ?(.*)$', line)
+        if not m:
+            continue
+        book, ch, v, words = m[1], int(m[2]), int(m[3]), m[4].strip()
+        if book not in books:
+            books.append(book)
+        rows = chapters.setdefault(f'{book} {ch}', [])
+        rows.extend([''] * (v - len(rows)))
+        rows[v - 1] = words
+    if len(books) != 66:
+        raise SystemExit('Expected 66 books in the WEBP source')
+    return books, chapters
+
+
+def letters(text):
+    """Upper-case letters and apostrophes, words joined by '|'."""
+    text = text.upper().replace('\u2019', "'").replace('\u2018', "'")
+    words = re.findall(r"[A-Z]+(?:'[A-Z]+)*", text)
+    return '|'.join(words)
+
+
+def decode(path, ffmpeg):
+    import numpy as np
+    raw = subprocess.run([ffmpeg, '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(RATE),
+                          '-f', 's16le', '-'], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+
+
+def emissions(audio, model, device, window=30, context=2):
+    """Log-probabilities per 20 ms frame, computed in overlapping windows."""
+    import numpy as np
+    import torch
+    win, ctx = window * RATE, context * RATE
+    frames = math.ceil(len(audio) / STRIDE)
+    padded = np.pad(audio, (ctx, ctx + win))
+    out = []
+    for start in range(0, len(audio), win):
+        chunk = padded[start:start + win + 2 * ctx]
+        x = torch.from_numpy((chunk - chunk.mean()) / (chunk.std() + 1e-7)).to(device)[None]
+        with torch.inference_mode():
+            logits = model(x).logits[0].float()
+        lp = torch.log_softmax(logits, -1).cpu().numpy()
+        c = ctx // STRIDE
+        out.append(lp[c:c + win // STRIDE])
+    lp = np.concatenate(out)[:frames]
+    if len(lp) < frames:
+        lp = np.pad(lp, ((0, frames - len(lp)), (0, 0)), constant_values=-30)
+    return lp
+
+
+def align(lp, tokens, blank):
+    """CTC Viterbi with a free 'anything' state before and after the text.
+
+    The free states absorb the spoken book and chapter announcement and any
+    closing words. Returns (first frame, last frame, log-prob) per token.
+    """
+    import numpy as np
+    T, L = len(lp), len(tokens)
+    S = 2 * L + 1
+    labels = np.full(S, blank)
+    labels[1::2] = tokens
+    skip = np.zeros(S, bool)
+    skip[3::2] = labels[3::2] != labels[1:-2:2]
+    NEG = -1e30
+    score = np.full(S, NEG)
+    head = 0.0                  # still in the free leading state
+    tail = np.full(T, NEG)      # best score having finished the text at frame t
+    tail_from = np.zeros(T, np.int8)
+    back = np.zeros((T, S), np.int8)  # 0 stay, 1 from s-1, 2 from s-2, 3 from head
+    tail_score = NEG
+    for t in range(T):
+        e = lp[t, labels]
+        prev1 = np.concatenate(([NEG], score[:-1]))
+        prev2 = np.where(skip, np.concatenate(([NEG, NEG], score[:-2])), NEG)
+        stack = np.stack([score, prev1, prev2])
+        choice = stack.argmax(0)
+        best = stack.max(0)
+        start = np.full(S, NEG)
+        start[:2] = head        # leave the free state into blank or first letter
+        use_start = start > best
+        best = np.where(use_start, start, best)
+        choice = np.where(use_start, 3, choice)
+        back[t] = choice
+        new = best + e
+        # finished text: stay in the free trailing state or arrive from the last states
+        arrive = max(score[-1], score[-2])
+        if tail_score >= arrive:
+            tail[t], tail_from[t] = tail_score, 0
+        else:
+            tail[t], tail_from[t] = arrive, 1 if score[-1] >= score[-2] else 2
+        tail_score = tail[t]
+        score = new
+    # pick the end: finishing at the last frame directly or via the trailing state
+    s_end = S - 1 if score[-1] >= score[-2] else S - 2
+    t = T - 1
+    if tail[t] > score[s_end]:
+        while t >= 0 and tail_from[t] == 0:
+            t -= 1
+        s_end = S - 1 if tail_from[t] == 1 else S - 2
+        t -= 1
+    first = [None] * L
+    last = [None] * L
+    prob = [0.0] * L
+    s = s_end
+    while t >= 0:
+        if s % 2:
+            k = s // 2
+            if last[k] is None:
+                last[k] = t
+            first[k] = t
+            prob[k] += lp[t, labels[s]]
+        c = int(back[t, s])
+        if c == 3:
+            break
+        s -= c
+        t -= 1
+    return first, last, prob
+
+
+def heard(lp, start, end, names):
+    """What the model hears between two times, as plain letters."""
+    out, prev = [], -1
+    for x in lp[int(start / FRAME):int(end / FRAME)].argmax(1):
+        token = names.get(int(x), '')
+        if x != prev and len(token) == 1:   # letters, apostrophe, word gap
+            out.append(token)
+        prev = x
+    return ' '.join(''.join(out).replace('|', ' ').split())
+
+
+def chapter_times(lp, rows, vocab, duration):
+    """[[start, end] or None per verse] and weak-verse notes.
+
+    A verse is weak when what the model hears in its time span shares less
+    than 60% with the verse text. Williams read an earlier WEB edition
+    (Yahweh for LORD, a few wording changes), so 70-80% is normal there.
+    """
+    names = {v: k for k, v in vocab.items()}
+    tokens, owner = [], []
+    for i, text in enumerate(rows):
+        word = letters(text)
+        if not word:
+            continue
+        if tokens:
+            tokens.append(vocab['|'])
+            owner.append(None)
+        for ch in word:
+            tokens.append(vocab[ch])
+            owner.append(i)
+    first, last, prob = align(lp, tokens, vocab['<pad>'])
+    span = {}
+    for k, i in enumerate(owner):
+        if i is None or first[k] is None:
+            continue
+        a, b, p, n = span.get(i, (first[k], last[k], 0.0, 0))
+        span[i] = (min(a, first[k]), max(b, last[k]), p + prob[k], n + 1)
+    order = sorted(span)
+    times, weak = [None] * len(rows), []
+    for j, i in enumerate(order):
+        a, b, p, n = span[i]
+        start = a * FRAME
+        start = max(0.0, start - 0.15) if j == 0 else (span[order[j - 1]][1] + 1 + a) * FRAME / 2
+        end = min(duration, (b + 1) * FRAME + 0.4) if j == len(order) - 1 else (b + 1 + span[order[j + 1]][0]) * FRAME / 2
+        times[i] = [round(start, 2), round(end, 2)]
+        ref = letters(rows[i]).replace('|', ' ')
+        score = difflib.SequenceMatcher(None, heard(lp, start, end, names), ref).ratio()
+        if score < 0.6:
+            weak.append((i + 1, round(score, 2)))
+    lead = span[order[0]][0] * FRAME if order else 0
+    trail = duration - (span[order[-1]][1] + 1) * FRAME if order else 0
+    return times, weak, round(lead, 1), round(trail, 1)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('folder', type=Path, help='folder with the extracted WEBD MP3s (searched recursively)')
+    ap.add_argument('--out', type=Path, default=HERE / 'english-audio-index.json')
+    ap.add_argument('--report', type=Path, default=HERE / 'english-audio-report.txt')
+    ap.add_argument('--only', help='comma-separated book codes, e.g. GEN,JUD')
+    ap.add_argument('--model', default='facebook/wav2vec2-base-960h')
+    args = ap.parse_args()
+
+    import torch
+    from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+    try:
+        import imageio_ffmpeg
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        ffmpeg = 'ffmpeg'
+    device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+    model = Wav2Vec2ForCTC.from_pretrained(args.model).to(device).eval()
+    vocab = Wav2Vec2Processor.from_pretrained(args.model).tokenizer.get_vocab()
+    books, chapters = verses()
+    only = set(args.only.upper().split(',')) if args.only else None
+
+    files = {}
+    for path in sorted(args.folder.rglob('*.mp3')):
+        m = NAME.match(path.name)
+        if not m or not 1 <= int(m[1]) <= 66:
+            continue
+        key = f'{books[int(m[1]) - 1]} {int(m[3] or 1)}'
+        if key in chapters and key not in files:
+            files[key] = path
+    keys = [k for k in chapters if k in files and (not only or k.split()[0] in only)]
+    missing = [k for k in chapters if k not in files and (not only or k.split()[0] in only)]
+    print(f'{len(keys)} chapters to align on {device}; {len(missing)} without a file', flush=True)
+
+    index = {'source': SOURCE, 'chapters': {}}
+    if args.only and args.out.exists():
+        index = json.loads(args.out.read_text(encoding='utf-8'))
+    report = io.StringIO()
+    for n, key in enumerate(keys, 1):
+        path = files[key]
+        audio = decode(path, ffmpeg)
+        duration = len(audio) / RATE
+        lp = emissions(audio, model, device)
+        times, weak, lead, trail = chapter_times(lp, chapters[key], vocab, duration)
+        index['chapters'][key] = {'src': 'english-audio/' + path.name, 't': times}
+        notes = []
+        if lead > 12:
+            notes.append(f'{lead}s before verse 1')
+        if trail > 8:
+            notes.append(f'{trail}s after the last verse')
+        if weak:
+            notes.append('check verses ' + ', '.join(f'{v} ({s:.0%} match)' for v, s in weak))
+        if notes:
+            print(f'{key}: ' + '; '.join(notes), file=report)
+        print(f'[{n}/{len(keys)}] {key} {duration:.0f}s' + (' (check)' if notes else ''), flush=True)
+    if missing:
+        print(f'{len(missing)} chapters have no recording file: ' + ', '.join(missing), file=report)
+    args.out.write_text(json.dumps(index, separators=(',', ':')), encoding='utf-8')
+    args.report.write_text(report.getvalue(), encoding='utf-8')
+    print(f'Wrote {args.out} and {args.report}')
+
+
+if __name__ == '__main__':
+    sys.exit(main())

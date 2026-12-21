@@ -9,6 +9,7 @@
 <p>Connect the extracted La Aŭdebla Biblio folder once. Your recordings stay on your device.</p>
 <input id="folderChoice" type="file" webkitdirectory multiple aria-label="Choose extracted audio folder"><button id="localAudio">Connect audio folder</button><small id="folderHelp">Use the extracted recordings with their original filenames.</small><input id="music" type="file" accept=".mp3,.zip" multiple><p id="stats" role="status"></p></details>
 <audio id="sound" controls preload="metadata"></audio>
+<label id="listenInRow" class="row" hidden>Listen in <select id="listenLang"><option value="eo">Esperanto</option><option value="en">English</option><option value="eo-en">Esperanto, then English</option><option value="en-eo">English, then Esperanto</option></select></label>
 <div class="row"><button id="playHere">Play chapter</button><button id="playPassage">Play selection</button><button id="stop">Stop</button><label><input type="checkbox" id="repeat"> Loop clip</label><select aria-label="Speed" id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option></select></div>
 <p id="feedback" role="status"></p>
 </div>
