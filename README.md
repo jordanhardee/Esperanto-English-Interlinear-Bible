@@ -14,6 +14,10 @@ Run `python3 build.py` from this repository. It restores the public-domain text 
 
 The website uses the public-domain World English Bible, American English 66-book edition (WEBP), as the default and includes ASV as an alternative. No NET or BSB text or recorded audio is bundled in the source or generated website. See https://ebible.org/engwebp/copyright.htm. The WEB source is bundled in numbered compressed archive parts and checked by SHA-256; if the publisher updates it, use the reviewed snapshot or explicitly update the pin.
 
+## Visitor counts
+
+The website is counted by self-hosted [GoatCounter](https://www.goatcounter.com/) on the VPS, shared with jordanhardee.com: no cookies, and no IP addresses are stored. `pack.py` adds the GoatCounter script to `index.html`, `about.html` and `faq.html` (the script-free chapter pages stay script-free, and offline `file://` copies are never counted). The About page reads the published totals from `/visitors.json` and colours `world-map.svg` (Natural Earth, public domain) by visitor country. The dashboard is https://biblio-stats.jordanhardee.com. The server setup lives in [jordanhardee.github.io/infrastructure/goatcounter](https://github.com/jordanhardee/jordanhardee.github.io/tree/master/infrastructure/goatcounter).
+
 ## WEB translation footnotes
 
 All 1,231 regular translation footnotes from the publisher's WEBP USFX source are displayed beneath the corresponding English verses, including notes for the four empty main-text verses. The three Psalm-heading notes are attached to verse 1, because the pinned VPL includes those headings in verse 1. The two doxology notes retain their source references. Separately encoded cross-references are not imported. Footnotes are hidden when ASV or Esperanto-only reading is selected, and are available in the WEB verse-number dialog and script-free chapter pages.

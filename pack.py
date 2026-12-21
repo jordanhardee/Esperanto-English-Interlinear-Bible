@@ -15,8 +15,15 @@ def write_html(archive, name, content):
     archive.writestr(entry, content, compress_type=archive.compression)
 
 
-src=Path('index.html').read_text()
-data=json.JSONDecoder().raw_decode(src.split('const DATA=',1)[1])[0]
+# Visitor counting: self-hosted GoatCounter (no cookies, no stored IP addresses).
+# It skips file:// pages, so offline copies are never counted.
+GOATCOUNTER='<script data-goatcounter="https://biblio-stats.jordanhardee.com/count" async src="https://biblio-stats.jordanhardee.com/count.js"></script>'
+def with_goatcounter(html):
+ assert html.count('</body>')==1 and 'data-goatcounter' not in html
+ return html.replace('</body>',GOATCOUNTER+'</body>')
+raw_src=Path('index.html').read_text()
+src=with_goatcounter(raw_src)
+data=json.JSONDecoder().raw_decode(raw_src.split('const DATA=',1)[1])[0]
 chap=defaultdict(list)
 for v in data['verses']:chap[v['ref'].split(':')[0]].append(v)
 keys=list(chap)
@@ -42,8 +49,8 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  write_html(z,'Start.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>La Sankta Biblio</title><a href="index.html">La Sankta Biblio</a>')
  write_html(z,'index.html',src)
  for page in ('about.html','faq.html'):
-  write_html(z,page,Path(page).read_text(encoding='utf-8'))
- for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png','og-image.jpg','forkme_right_red_aa0000.png'):z.write(file)
+  write_html(z,page,with_goatcounter(Path(page).read_text(encoding='utf-8')))
+ for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png','og-image.jpg','forkme_right_red_aa0000.png','world-map.svg'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Chapters.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
   page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · World English Bible (US)</label>'
@@ -64,7 +71,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
   write_html(z,'chapters/'+filename(k),with_static_footnotes(page+nav+foot,k,web_notes))
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1201
+ assert z.testzip() is None and len(z.namelist())==1202
  assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
  assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
@@ -79,6 +86,9 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert 'TR adds “and set him over the works of your hands”' in z.read('chapters/HEB-2.html').decode()
  assert z.read('index.html') == z.read('Interactive.html') == src.encode()
  assert 'Start.html' not in src and b'url=index.html' in z.read('Start.html')
+ for page in ('index.html','about.html','faq.html'):
+  assert z.read(page).count(GOATCOUNTER.encode())==1
+ assert b'data-goatcounter' not in z.read('Chapters.html') and z.read('world-map.svg').startswith(b'<svg')
  assert all(entry.external_attr >> 16 == (S_IFREG | 0o644)
             for entry in z.infolist() if entry.filename.endswith('.html'))
  n=m=0
