@@ -19,6 +19,7 @@ import gzip
 import io
 import json
 import math
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -220,6 +221,8 @@ def main():
     ap.add_argument('--model', default='facebook/wav2vec2-base-960h')
     args = ap.parse_args()
 
+    # Threaded weight loading crashes on Windows with Python 3.15; load in one thread.
+    os.environ.setdefault('HF_DEACTIVATE_ASYNC_LOAD', '1')
     import torch
     from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
     try:
