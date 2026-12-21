@@ -8,3 +8,7 @@ net-source/
 index.html
 Biblio-By-Verse.zip
 *.log
+english-audio-tts/
+kokoro/
+english-audio-index.json
+english-audio-report.txt
