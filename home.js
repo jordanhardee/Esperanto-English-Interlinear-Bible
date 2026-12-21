@@ -168,8 +168,8 @@ function setupHome(){
  }
  books.forEach((b,i)=>{
   const button=el('button',names[b])
-  button.onclick=()=>openChapter(b+' 1')
-  $(i<39?'oldBooks':'newBooks').append(button)
+  button.onclick=()=>openChapter(keys.find(k=>k.startsWith(b+' ')))
+  $(i<39?'oldBooks':i<66?'newBooks':'apocryphaBooks').append(button)
  })
  $('homeSearch').onsubmit=e=>{
   e.preventDefault()

@@ -3,6 +3,7 @@ import json,re,csv
 from pathlib import Path
 p=Path(__file__).parent
 d=json.JSONDecoder().raw_decode((p/'index.html').read_text().split('const DATA=',1)[1])[0]
+d['verses']=[v for v in d['verses'] if not v.get('ap')]  # the Apocrypha is checked by test_apocrypha.py
 audit=json.loads((p/'audit.json').read_text())
 ipa=0
 lookup={}

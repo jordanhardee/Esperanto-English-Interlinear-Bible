@@ -24,6 +24,9 @@ def with_goatcounter(html):
 raw_src=Path('index.html').read_text()
 src=with_goatcounter(raw_src)
 data=json.JSONDecoder().raw_decode(raw_src.split('const DATA=',1)[1])[0]
+# Apocrypha verses have only the KJV; show it where the 66 books show the WEB.
+for v in data['verses']:
+ if v.get('ap'):v['web']=v['kjv']
 chap=defaultdict(list)
 for v in data['verses']:chap[v['ref'].split(':')[0]].append(v)
 keys=list(chap)
@@ -38,11 +41,15 @@ head='''<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport con
 body{max-width:48rem;margin:2em auto;background:var(--paper);color:var(--ink);padding:0 5%;font:1.13rem/1.6 Georgia,serif}
 a,sup{color:var(--accent)}a{display:inline-block;padding:.4em .6em}nav,aside,small,label,summary{font: .88rem/1.6 system-ui;color:var(--sub)}nav{display:flex;justify-content:space-between;flex-wrap:wrap;border-block:1px solid var(--line)}h1,h2{font-weight:400;margin-bottom:.4em}h2{font-size:1.35rem}section{border-bottom:1px solid var(--line);padding:1rem 0}div{display:flex;flex-wrap:wrap;gap:.55em .7em;margin:.9em 0}b{display:flex;flex-direction:column;align-items:center;max-width:100%;font:1.24em/1.3 Georgia,serif;overflow-wrap:anywhere}small{max-width:13em;text-align:center}strong{font:600 .7rem system-ui;color:var(--accent);letter-spacing:.09em;margin-right:.4rem}section{break-inside:avoid;padding:.5rem 0}sup{font: .75rem system-ui}#gl:not(:checked)~section small,#as:not(:checked)~section article{display:none}input{accent-color:var(--accent)}label{margin-right:1rem}summary{cursor:pointer}p{margin:.45em 0}aside{margin:1rem 0}details.word{max-width:100%;min-width:0}details.word summary{list-style:none;cursor:pointer;color:var(--ink)}details.word summary::-webkit-details-marker{display:none}details.word[open]{flex-basis:100%;border:1px solid var(--line);padding:.5em}details.word[open] summary{display:inline-block}details.word p{white-space:pre-line;font:.85rem/1.5 system-ui;overflow-wrap:anywhere}</style>'''
 foot='<aside>Esperanto · Londona Biblio &nbsp; / &nbsp; English · World English Bible (US) (<a href="https://ebible.org/engwebp/copyright.htm">public domain</a>)<br>Small English words are draft vocabulary meanings, not a translation. Tap a word for its meaning. Slashes around sounds show the pronunciation of the word beside them. Adapted from Paul Denisowski’s ESPDIC via Zach Low · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a></aside>'
+old_credit='Esperanto · Londona Biblio &nbsp; / &nbsp; English · World English Bible (US) (<a href="https://ebible.org/engwebp/copyright.htm">public domain</a>)'
+assert foot.count(old_credit)==1
+apfoot=foot.replace(old_credit,'Esperanto · <a href="https://archive.org/details/esperanto-the-apocrypha">The Apocrypha</a> (Free Gospel Tracts, 2023, public domain) &nbsp; / &nbsp; English · King James Version (public domain)')
 idx=head+'<title>La Sankta Biblio</title><h1>La Sankta Biblio</h1><p>Esperanto · English &nbsp; / &nbsp; 66 books</p><aside>Choose a chapter below for the basic reader. For font sliders and dictionary lookups, open the <a href="Interactive.html">interactive reader</a>.</aside>'
 with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  write_html(z,'Interactive.html',src)
  for b,name in data['names'].items():
   if b in ('GEN','MAT'):idx+='<h2>'+('Old' if b=='GEN' else 'New')+' Testament</h2>'
+  if b=='1ES':idx+='<h2>Apocrypha</h2><aside>Esperanto · <a href="https://archive.org/details/esperanto-the-apocrypha">The Apocrypha</a> (Free Gospel Tracts, 2023, public domain) &nbsp; / &nbsp; English · King James Version (public domain)</aside>'
   idx+=f'<details id="{b}"><summary style="font-size:1rem;padding:.6em 0;border-top:1px solid var(--line)">{name}</summary>'+''.join(f'<a href="chapters/{filename(k)}">{k.split()[1]}</a>' for k in keys if k.startswith(b+' '))+'</details>'
  write_html(z,'Chapters.html',idx+foot)
  # Old bookmarks and existing deployments should open the current reader.
@@ -53,7 +60,8 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
  for file in ('sw.js','reader.webmanifest','icon192.png','icon512.png','og-image.jpg','forkme_right_red_aa0000.png','world-map.svg'):z.write(file)
  for i,k in enumerate(keys):
   nav='<nav><a href="../Chapters.html">All books</a>'+''.join(f'<a href="{filename(keys[j])}">{title(keys[j])} {arrow}</a>' for j,arrow in [(i-1,'←'),(i+1,'→')] if 0<=j<len(keys))+'</nav>'
-  page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · World English Bible (US)</label>'
+  english='King James Version (1769)' if chap[k][0].get('ap') else 'World English Bible (US)'
+  page=head+f'<title>{title(k)}</title>'+nav+f'<h1>{title(k)}</h1><input id=gl type=checkbox checked><label for=gl>Vocabulary glosses</label><input id=as type=checkbox checked><label for=as>English · {english}</label>'
   for a in range(0,len(chap[k]),1):
    top=bottom=''
    for v in chap[k][a:a+1]:
@@ -69,9 +77,9 @@ with zipfile.ZipFile('Biblio-By-Verse.zip','w',8) as z:
     top+='</div>'
     bottom+='<p>'+(h(v['web']) or '<em>No main-text verse at this number in the English source. The Esperanto text is retained above.</em>')+('<small> · WEB '+h(title(v['webRef'].split(':')[0])+':'+v['webRef'].split(':')[1])+'</small>' if v.get('webRef') else '')+'</p>'
    page+='<section>'+top+'<article>'+bottom+'</article></section>'
-  write_html(z,'chapters/'+filename(k),with_static_footnotes(page+nav+foot,k,web_notes))
+  write_html(z,'chapters/'+filename(k),with_static_footnotes(page+nav+(apfoot if chap[k][0].get('ap') else foot),k,web_notes))
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
- assert z.testzip() is None and len(z.namelist())==1202
+ assert z.testzip() is None and len(z.namelist())==1202+sum(1 for k in keys if chap[k][0].get('ap'))
  assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
  assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
