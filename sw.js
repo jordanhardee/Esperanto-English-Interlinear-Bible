@@ -1,4 +1,4 @@
-const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v31-english-audio';
+const prefix='biblio-'+self.registration.scope+'-',cacheName=prefix+'v32-english-audio';
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>/* Biblio fresh precache */Promise.all(['Interactive.html','about.html','faq.html','forkme_right_red_aa0000.png','Chapters.html','reader.webmanifest','icon192.png','icon512.png'].map(async name=>{
  const core=['Interactive.html','about.html','faq.html'].includes(name);
  try{

@@ -40,6 +40,9 @@ def site(tmp):
     shutil.copy(ROOT / 'index.html', tmp / 'index.html')
     tone(tmp / 'english-audio' / '65_Jude.mp3', INTRO + 25 * VERSE + 0.5, 330)
     times = [[round(INTRO + VERSE * i, 2), round(INTRO + VERSE * (i + 1), 2)] for i in range(25)]
+    # Jude 1:25 as if read at the start of another chapter's file.
+    tone(tmp / 'english-audio' / '66_Revelation_01.mp3', VERSE + 1, 440)
+    times[24] = [0.2, round(0.2 + VERSE, 2), 'english-audio/66_Revelation_01.mp3']
     (tmp / 'english-audio-index.json').write_text(json.dumps(
         {'source': 'test', 'chapters': {'JUD 1': {'src': 'english-audio/65_Jude.mp3', 't': times}}}))
     clips = []

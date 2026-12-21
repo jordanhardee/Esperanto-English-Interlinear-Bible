@@ -32,6 +32,27 @@ FRAME = STRIDE / RATE
 NAME = re.compile(r'^(\d{2})_(.+?)(?:_(\d+))?\.mp3$', re.I)
 SOURCE = 'David Williams, World English Bible (public domain), publicdomainaudiobibles.com'
 
+# Where the recording differs from the WEBP chapter layout (checked by listening).
+# Verses read in another chapter's file, at its start or end:
+MOVED = {
+    'MAR 9:1': ('MAR 8', 'end'),
+    'JOH 8:1': ('JOH 7', 'end'),
+    'ROM 14:24': ('ROM 16', 'end'), 'ROM 14:25': ('ROM 16', 'end'), 'ROM 14:26': ('ROM 16', 'end'),
+    '2CO 1:21': ('2CO 2', 'start'), '2CO 1:22': ('2CO 2', 'start'),
+    '2CO 1:23': ('2CO 2', 'start'), '2CO 1:24': ('2CO 2', 'start'),
+}
+# Verses the narrator skipped: no English for these.
+NOT_READ = {'EXO 18:27', 'EZE 22:22', 'ACT 3:9'}
+
+
+def reading(key, chapters):
+    """[(chapter key, verse index)] in the order they are read in key's file."""
+    own = [(key, i) for i in range(len(chapters[key]))
+           if f'{key}:{i + 1}' not in MOVED and f'{key}:{i + 1}' not in NOT_READ]
+    moved = lambda where: [(r.split(':')[0], int(r.split(':')[1]) - 1)
+                           for r, (k, w) in MOVED.items() if k == key and w == where]
+    return moved('start') + own + moved('end')
+
 
 def verses():
     """{'GEN 1': ['In the beginning...', ...]} in WEBP order, plus book order."""
@@ -237,6 +258,7 @@ def main():
     ap.add_argument('--out', type=Path, default=HERE / 'english-audio-index.json')
     ap.add_argument('--report', type=Path, default=HERE / 'english-audio-report.txt')
     ap.add_argument('--only', help='comma-separated book codes, e.g. GEN,JUD')
+    ap.add_argument('--chapters', help='comma-separated chapters to redo in an existing index, e.g. "ROM 14,ROM 16"')
     ap.add_argument('--model', default='facebook/wav2vec2-base-960h')
     ap.add_argument('--check', action='store_true',
                     help='only rewrite the report for an existing index (no new alignment)')
@@ -267,35 +289,57 @@ def main():
             files[key] = path
     keys = [k for k in chapters if k in files and (not only or k.split()[0] in only)]
     missing = [k for k in chapters if k not in files and (not only or k.split()[0] in only)]
+    if args.chapters:
+        missing = []
     print(f'{len(keys)} chapters to align on {device}; {len(missing)} without a file', flush=True)
 
     index = {'source': SOURCE, 'chapters': {}}
-    if (args.only or args.check) and args.out.exists():
+    if (args.only or args.check or args.chapters) and args.out.exists():
         index = json.loads(args.out.read_text(encoding='utf-8'))
+    if args.chapters:
+        wanted = [k.strip().upper() for k in args.chapters.split(',')]
+        keys = [k for k in wanted if k in files]
     if args.check:
         keys = [k for k in keys if k in index['chapters']]
+    for key in chapters:
+        entry = index['chapters'].setdefault(key, {'src': 'english-audio/' + files[key].name if key in files else None,
+                                                   't': [None] * len(chapters[key])})
+        if key in files:
+            entry['src'] = 'english-audio/' + files[key].name
     report = io.StringIO()
     for n, key in enumerate(keys, 1):
         path = files[key]
+        src = 'english-audio/' + path.name
+        order = reading(key, chapters)
+        rows = [chapters[c][i] for c, i in order]
         audio = decode(path, ffmpeg)
         duration = len(audio) / RATE
         lp = emissions(audio, model, device)
         if args.check:
-            times = index['chapters'][key]['t']
-            weak = check(lp, chapters[key], times, vocab)
+            times = []
+            for c, i in order:
+                t = index['chapters'][c]['t'][i]
+                times.append(t[:2] if t else None)
+            weak = check(lp, rows, times, vocab)
             spans = [t for t in times if t]
             lead = round(spans[0][0], 1) if spans else 0
             trail = round(duration - spans[-1][1], 1) if spans else 0
         else:
-            times, weak, lead, trail = chapter_times(lp, chapters[key], vocab, duration)
-        index['chapters'][key] = {'src': 'english-audio/' + path.name, 't': times}
+            times, weak, lead, trail = chapter_times(lp, rows, vocab, duration)
+            for (c, i), t in zip(order, times):
+                index['chapters'][c]['t'][i] = t if not t or c == key else [*t, src]
+            for ref in NOT_READ:
+                c, v = ref.split(':')
+                if c == key:
+                    index['chapters'][c]['t'][int(v) - 1] = None
         notes = []
         if lead > 12:
             notes.append(f'{lead}s before verse 1')
         if trail > 8:
             notes.append(f'{trail}s after the last verse')
         if weak:
-            notes.append('check verses ' + ', '.join(f'{v} ({s:.0%} match)' for v, s in weak))
+            name = lambda j: (f'{order[j][0]}:' if order[j][0] != key else '') + str(order[j][1] + 1)
+            notes.append('check verses ' + ', '.join(f'{name(v - 1)} ({s:.0%} match)' for v, s in weak))
         if notes:
             print(f'{key}: ' + '; '.join(notes), file=report)
         print(f'[{n}/{len(keys)}] {key} {duration:.0f}s' + (' (check)' if notes else ''), flush=True)

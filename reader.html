@@ -1014,13 +1014,15 @@ let english=null,englishTimer=null,englishSrc=null
 function listenMode(){const m=$('listenLang').value;return english&&LISTEN_MODES[m]?m:'eo'}
 try{const m=localStorage.getItem('listenLang');if(LISTEN_MODES[m])$('listenLang').value=m}catch{}
 $('listenLang').onchange=()=>{halt();try{localStorage.setItem('listenLang',$('listenLang').value)}catch{}}
+const englishFile=src=>typeof src==='string'&&/^english-audio\/\d{2}_[A-Za-z0-9_]+\.mp3$/.test(src)
 function loadEnglish(data){
  const chapters=data?.chapters,ok={}
  if(!chapters||typeof chapters!=='object')return
  for(const [k,c] of Object.entries(chapters)){
   if(!groups.has(k)&&!DATA.verses.some(v=>v.webRef?.startsWith(k+':')))continue
-  if(typeof c?.src!=='string'||!/^english-audio\/\d{2}_[A-Za-z0-9_]+\.mp3$/.test(c.src)||!Array.isArray(c.t))continue
-  ok[k]={src:c.src,t:c.t.map(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite)&&x[0]>=0&&x[1]>x[0]?x:null)}
+  if(!englishFile(c?.src)||!Array.isArray(c.t))continue
+  // A verse can be read in a neighbouring chapter's file: [start, end, src].
+  ok[k]={src:c.src,t:c.t.map(x=>Array.isArray(x)&&(x.length===2||x.length===3&&englishFile(x[2]))&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[0]>=0&&x[1]>x[0]?x:null)}
  }
  if(!Object.keys(ok).length)return
  english=ok;$('listenInRow').hidden=false
@@ -1029,7 +1031,7 @@ function loadEnglish(data){
 function englishAt(v){
  if(!english||!v?.web)return null
  const [k,n]=(v.webRef||v.ref).split(':'),c=english[k],t=c?.t[+n-1]
- return t?{src:c.src,from:t[0],to:t[1]}:null
+ return t?{src:t[2]||c.src,from:t[0],to:t[1]}:null
 }
 // English segments for reader verses a..b of chapter k: consecutive verses
 // that follow each other in one file play as one stretch.
