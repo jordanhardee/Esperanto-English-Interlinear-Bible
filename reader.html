@@ -246,8 +246,6 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
 #catalog{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
 #catalog h2{border-bottom:3px double var(--line);padding-bottom:10px;margin-bottom:10px}
 #catalog section>div{columns:2;column-gap:10px}
-#catalog #apocrypha{grid-column:1/-1}#catalog #apocrypha>div{columns:4}#catalog #apocrypha p{margin:0 0 10px;font-size:15px}
-@media(max-width:900px){#catalog #apocrypha>div{columns:2}}
 #catalog button{display:block;text-align:left;width:100%;break-inside:avoid}
 @media(max-width:720px){
  #catalog{grid-template-columns:1fr}
@@ -500,7 +498,6 @@ html[data-theme=burgundy] #biblio-sitebar{
  <div id="catalog">
   <section><h2>Old Testament</h2><div id="oldBooks"></div></section>
   <section><h2>New Testament</h2><div id="newBooks"></div></section>
-  <section id="apocrypha"><h2>Apocrypha</h2><p class="muted">The books printed between the Testaments in the 1611 King James Bible. Esperanto translation from 2023; English from the King James Version.</p><div id="apocryphaBooks"></div></section>
  </div>
 </section>
 <div class="toolbar"><label>Book <select id="book"></select></label><label>Chapter <select id="chapter"></select></label><label>Verse<select id="verse"></select></label><div class="views" role="group" aria-label="Reading mode">
@@ -521,7 +518,7 @@ html[data-theme=burgundy] #biblio-sitebar{
 <p id="feedback" role="status"></p>
 </div>
 <dialog id="dict"><h2 id="term"></h2><p id="meaning"></p><button id="keepWord">Save word</button> <button id="speakWord" hidden>Hear word</button><p id="voiceMsg" role="status"></p><form method="dialog"><button>Close</button></form></dialog><footer id="biblio-footer"><div class="credits"><h3>Acknowledgements</h3><p><a href="https://ebible.org/engwebp/copyright.htm">World English Bible</a> · American English, 66-book edition (WEBP), public domain, eBible.org. ASV (1901) · public domain. <a href="https://ebible.org/details.php?id=eng-kjv2006">King James Version</a> (1769 text) · public domain outside the UK, eBible.org.</p></div><p class="notice">Sources: <a href="https://ebible.org/details.php?id=epo">Londona Biblio</a> · <a href="https://ebible.org/eng-asv/">American Standard Version</a>. Dictionary glosses adapted from Paul Denisowski’s ESPDIC (CSV via Zach Low, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Inflected forms may show a base meaning. Glosses are draft vocabulary aids, not a second translation.  Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><div class="biblio-footer-links">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a></div></footer><script>
-const DATA=__DATA__;for(const v of DATA.verses)if(v.ap)v.web=v.asv=v.kjv; const $=id=>document.getElementById(id); const names=DATA.names;const groups=new Map();for(const v of DATA.verses){let k=v.ref.split(':')[0];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}const keys=[...groups.keys()];let saved={};try{saved=JSON.parse(localStorage.getItem('eo-verse-reader')||'{}')||{}}catch{}let key=keys.includes(saved.key)?saved.key:keys[0],page=0;const controls=['reading','size','glossSize','englishSize','showGloss','showASV','theme','glossMode','translation'];for(const id of controls){let e=$(id);if(id==='theme'){e.value=document.documentElement.dataset.theme;continue;}if(saved[id]!==undefined){if(e.type==='checkbox')e.checked=!!saved[id];else e.value=saved[id]}}if(!['web','asv','kjv'].includes($('translation').value))$('translation').value='web';function save(){let s={key,verse:$('verse').value};for(const id of controls)s[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;try{localStorage.setItem('eo-verse-reader',JSON.stringify(s))}catch{}}function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function options(e,values){e.replaceChildren(...values.map(([v,t])=>{let o=el('option',t);o.value=v;return o}))}options($('book'),[...new Set(keys.map(k=>k.split(' ')[0]))].map(b=>[b,names[b]||b]));function sync(){let [b,c]=key.split(' ');$('book').value=b;options($('chapter'),keys.filter(k=>k.startsWith(b+' ')).map(k=>[k,k.split(' ')[1]]));$('chapter').value=key}function render(){beforeRender();let verses=groups.get(key);sync();$('heading').textContent=(names[key.split(' ')[0]]||key.split(' ')[0])+' '+key.split(' ')[1];$('range').textContent=verses.length+' verses';$('scope').textContent='66 books · 1,189 chapters';
+const DATA=__DATA__; const $=id=>document.getElementById(id); const names=DATA.names;const groups=new Map();for(const v of DATA.verses){let k=v.ref.split(':')[0];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}const keys=[...groups.keys()];let saved={};try{saved=JSON.parse(localStorage.getItem('eo-verse-reader')||'{}')||{}}catch{}let key=keys.includes(saved.key)?saved.key:keys[0],page=0;const controls=['reading','size','glossSize','englishSize','showGloss','showASV','theme','glossMode','translation'];for(const id of controls){let e=$(id);if(id==='theme'){e.value=document.documentElement.dataset.theme;continue;}if(saved[id]!==undefined){if(e.type==='checkbox')e.checked=!!saved[id];else e.value=saved[id]}}if(!['web','asv','kjv'].includes($('translation').value))$('translation').value='web';function save(){let s={key,verse:$('verse').value};for(const id of controls)s[id]=$(id).type==='checkbox'?$(id).checked:$(id).value;try{localStorage.setItem('eo-verse-reader',JSON.stringify(s))}catch{}}function el(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function options(e,values){e.replaceChildren(...values.map(([v,t])=>{let o=el('option',t);o.value=v;return o}))}options($('book'),[...new Set(keys.map(k=>k.split(' ')[0]))].map(b=>[b,names[b]||b]));function sync(){let [b,c]=key.split(' ');$('book').value=b;options($('chapter'),keys.filter(k=>k.startsWith(b+' ')).map(k=>[k,k.split(' ')[1]]));$('chapter').value=key}function render(){beforeRender();let verses=groups.get(key);sync();$('heading').textContent=(names[key.split(' ')[0]]||key.split(' ')[0])+' '+key.split(' ')[1];$('range').textContent=verses.length+' verses';$('scope').textContent='66 books · 1,189 chapters';
 $('notice').textContent='Tap a word for alternatives and grammar. The smaller words are learning aids. The English verse follows each line group.';
 options($('verse'),verses.map((v,i)=>[i,v.ref.split(':')[1]]));$('verse').value='0';
 $('verse').onchange=()=>{
@@ -570,7 +567,7 @@ if(useWeb){
 }
 function applySettings(){
 const edition=$('translation').value;
-$('edition').textContent=edition==='asv'?'American Standard Version (1901)':edition==='kjv'?'King James Version (1769)':'World English Bible (US)';const apocrypha=!!groups.get(key)?.[0]?.ap;$('londona').textContent=apocrypha?'Esperanto Apocrypha (2023)':'Londona Biblio';if(apocrypha)$('edition').textContent='King James Version (1769) · Apocrypha';
+$('edition').textContent=edition==='asv'?'American Standard Version (1901)':edition==='kjv'?'King James Version (1769)':'World English Bible (US)';
 const view=$('reading').value||'parallel';
 const english=view==='en', esperanto=view==='eo';
 document.documentElement.dataset.reading=view;
@@ -1346,8 +1343,8 @@ function setupHome(){
  }
  books.forEach((b,i)=>{
   const button=el('button',names[b])
-  button.onclick=()=>openChapter(keys.find(k=>k.startsWith(b+' ')))
-  $(i<39?'oldBooks':i<66?'newBooks':'apocryphaBooks').append(button)
+  button.onclick=()=>openChapter(b+' 1')
+  $(i<39?'oldBooks':'newBooks').append(button)
  })
  $('homeSearch').onsubmit=e=>{
   e.preventDefault()
