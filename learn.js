@@ -290,8 +290,7 @@ async function playAt(v,continuing=false){
   audio.onerror=()=>{if(token===serial){clearLight();$('feedback').textContent='Recording unavailable. Check your connection and try again.';$('listen').textContent='Listen'}}
   highlight(t.start,t.end)
   const messages=[]
-  if(t.provisional)messages.push('Approximate filename mapping · recording not yet verified.')
-  if(continuing&&t.start<n)messages.push('Recording ranges overlap; some verses may repeat.')
+   if(continuing&&t.start<n)messages.push('Recording ranges overlap; some verses may repeat.')
   else if(t.start<n||t.end>playLimit)messages.push('Playing the complete recorded clip; it includes verses outside your selection.')
   $('feedback').textContent=messages.join(' ')||'Recorded Esperanto audio'
   audio.onended=()=>{if(token!==serial)return
@@ -330,13 +329,13 @@ function sectionOptions(){
  let ranges=[],n=1
  while(n<=vs.length){
   const t=audioPlan(clips,n,vs.length)[0]
-  if(t){ranges.push([t.start,t.end,t.provisional?' · unverified':'']);n=t.end+1}
+  if(t){ranges.push([t.start,t.end,'']);n=t.end+1}
   else{
    const next=Math.min(vs.length+1,...clips.filter(t=>t.start>n).map(t=>t.start))
    const end=Math.min(n+9,next-1);ranges.push([n,end,tracks.size?' · no audio':'']);n=end+1
   }
  }
- options(sel,[['all','Entire chapter'],...ranges.map(([a,b,note])=>[a+'-'+b,'Verses '+a+'–'+b+note])])
+ options(sel,[['all','Entire chapter'],...ranges.map(([a,b,note])=>[a+'-'+b,(a===b?'Verse '+a:'Verses '+a+'–'+b)+note])])
  sel.value=[...sel.children].some(x=>x.value===prior)?prior:'all'
  applyRange()
 }
