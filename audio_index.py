@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import tempfile
 
+from merge_apocrypha_audio import apocrypha_tracks
+
 HERE = Path(__file__).resolve().parent
 # Exact exceptions from the VPS coverage report. These are proposed mappings,
 # not a certification of the recording contents. Do not globally clamp ranges.
@@ -59,7 +61,7 @@ def scan(root, books, groups):
         if path.suffix.lower() != '.mp3' or not path.is_file():
             continue
         rel = path.relative_to(root)
-        if any(part.startswith('.') for part in rel.parts):
+        if any(part.startswith('.') for part in rel.parts) or rel.parts[0] == 'apokrifoj':
             continue
         if path.is_symlink() or any(p.is_symlink() for p in path.parents if p != root and root in p.parents):
             rejected.append(str(rel))
@@ -120,8 +122,10 @@ def main():
     print(f"Coverage report: {args.report}")
     if not tracks:
         p.error('No usable MP3s; existing manifest left unchanged')
-    write_json(args.output, dict(version=1, tracks=tracks))
-    print(f"Manifest: {args.output}")
+    # Synthesized Apocrypha verses (generate_esperanto_apocrypha_audio.py) live in apokrifoj/.
+    extra = apocrypha_tracks(args.audio_dir.resolve())
+    write_json(args.output, dict(version=1, tracks=tracks + extra))
+    print(f"Manifest: {args.output}" + (f" (plus {len(extra)} synthesized Apocrypha verses)" if extra else ""))
     if report['missing'] or report['rejected'] or report['overlapping_verse_occurrences'] or report['provisional']:
         print('Review the coverage report before public release. Provisional mappings are marked; other gaps remain unfilled.')
 
