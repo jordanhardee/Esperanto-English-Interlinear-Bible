@@ -214,6 +214,7 @@ html[data-theme=burgundy] #biblio-sitebar{
  #biblio-sitebar .biblio-nav-control{padding-inline:5px;font-size:15px}
  #biblio-github-ribbon{width:65px;height:65px}
 }
+.visitor-map{margin:.9rem 0 0;line-height:0}.visitor-map svg{display:block;width:100%;height:auto}.visitor-map path{fill:var(--line);stroke:var(--paper,#fff);stroke-width:.4}.visitor-map path.has-visits{fill:var(--human);fill-opacity:var(--visits,1)}
 </style>
 </head>
 <body class="biblio-about">
@@ -256,7 +257,6 @@ html[data-theme=burgundy] #biblio-sitebar{
 <p>In addition to the English verse-by-verse audiobook, I used local AI to identify verse boundaries in the original human recordings of the Esperanto Bible and split them into individual verse recordings. I used local AI to generate narration for the few verses for which a usable human recording was unavailable.</p>
 <p>My hope is that this is a full production-ready product for eager learners both of <span lang="eo">la Biblio kaj Esperanto</span>. But fair warning: I haven’t reviewed the whole thing, so if you find problems, please let me know! This project is open source and on <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a>. You can <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/issues">report an issue here</a>.</p>
 <p>I was able to complete this project in a weekend, thanks to the online resources I found, <a href="https://chatgpt.com/">ChatGPT</a> and a spare VPS I wasn’t using.</p>
-<p class="note" id="biblio-visitors" hidden></p>
 <h2>Resources used in the creation of this project</h2>
 <ul class="resources">
 <li><a href="https://ebible.org/details.php?id=epo">La Sankta Biblio (Londona Biblio)</a> — Esperanto Bible text, public domain, via eBible.org.</li>
@@ -273,6 +273,12 @@ html[data-theme=burgundy] #biblio-sitebar{
 <li><a href="https://chatgpt.com/">ChatGPT</a>, <a href="https://www.ionos.com/">IONOS</a> and <a href="https://caddyserver.com/">Caddy</a> — development assistance and hosting.</li>
 </ul>
 <p class="note">See the project’s <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/blob/main/ATTRIBUTION.md">full attribution and license notes</a> for further details. AI-assisted vocabulary glosses and audio alignment may contain errors.</p>
+<section id="biblio-visitors" hidden>
+<h2>Visitors</h2>
+<p class="note" id="biblio-visitors-text"></p>
+<div class="visitor-map" id="biblio-visitor-map" data-map="world-map.svg"></div>
+<p class="note" id="biblio-visitor-countries"></p>
+</section>
 </article></main>
 <footer id="biblio-footer"><div class="credits"><h3>Acknowledgements</h3><p><a href="https://ebible.org/engwebp/copyright.htm">World English Bible</a> · American English, 66-book edition (WEBP), public domain, eBible.org. ASV (1901) · public domain.</p></div><p class="notice">Sources: <a href="https://ebible.org/details.php?id=epo">Londona Biblio</a> · <a href="https://ebible.org/eng-asv/">American Standard Version</a>. Dictionary glosses adapted from Paul Denisowski’s ESPDIC (CSV via Zach Low, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Inflected forms may show a base meaning. Glosses are draft vocabulary aids, not a second translation.  Adapted headwords, pronunciations and meanings from <a href="https://en.wiktionary.org/wiki/Category:Esperanto_lemmas">English Wiktionary contributors</a> via <a href="https://kaikki.org/dictionary/Esperanto/">Kaikki</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><div class="biblio-footer-links">Dictionary checks with <a href="https://reta-vortaro.de/">ReVo</a> · Word analysis with <a href="https://github.com/Rieselhilfe/parseo">Parseo</a> · <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a></div></footer>
 <script id="biblio-direct-script">
@@ -339,11 +345,26 @@ html[data-theme=burgundy] #biblio-sitebar{
 })();
 </script>
 <script id="biblio-visitors-script">
-fetch('visitors.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{
- const n=x=>Number(x).toLocaleString('en-US'),el=document.getElementById('biblio-visitors');
- const since=new Date(v.since+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
- el.textContent=`${n(v.total)} ${v.total==1?'visitor':'visitors'} since ${since} · ${n(v.today)} today. Counted from the server log, with no cookies or trackers.`;
- el.hidden=false;
+// Totals published by GoatCounter on this server: no cookies, no IP addresses stored.
+fetch('visitors.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(async v=>{
+ const ok=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!ok(v.total)||!ok(v.today))return;
+ const n=x=>Number(x).toLocaleString('en-US'),box=document.getElementById('biblio-visitors');
+ const since=/^\d{4}-\d{2}-\d{2}$/.test(v.since)?new Date(v.since+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
+ document.getElementById('biblio-visitors-text').textContent=`${n(v.total)} ${v.total==1?'visitor':'visitors'}${since?' since '+since:''} · ${n(v.today)} today. Each visitor counts once a day. Counted with GoatCounter on this server, with no cookies, and no IP addresses are stored. Countries come from a lookup of the address, which is then discarded.`;
+ box.hidden=false;
+ const countries=Object.entries(v.countries&&typeof v.countries=='object'?v.countries:{}).filter(([c,k])=>/^[A-Z]{2}$/.test(c)&&ok(k)&&k>0).sort((a,b)=>b[1]-a[1]);
+ const map=document.getElementById('biblio-visitor-map');
+ try{
+  const r=await fetch(map.dataset.map);if(!r.ok)throw 0;
+  const svg=new DOMParser().parseFromString(await r.text(),'image/svg+xml').documentElement;if(svg.nodeName!=='svg')throw 0;
+  svg.setAttribute('role','img');svg.setAttribute('aria-label',`World map of visitors from ${countries.length} ${countries.length==1?'country':'countries'}`);
+  const names={},max=countries.length?countries[0][1]:1;
+  for(const p of svg.querySelectorAll('path[id]'))names[p.id]=p.querySelector('title')?.textContent||p.id;
+  for(const [c,k] of countries){const p=svg.getElementById(c);if(!p)continue;p.classList.add('has-visits');p.style.setProperty('--visits',(.3+.7*Math.log(1+k)/Math.log(1+max)).toFixed(3));const t=p.querySelector('title');if(t)t.textContent=`${names[c]}: ${n(k)}`}
+  map.replaceChildren(svg);
+  document.getElementById('biblio-visitor-countries').textContent=countries.length?'Most visitors: '+countries.slice(0,5).map(([c,k])=>`${names[c]||c} ${n(k)}`).join(' · '):'';
+ }catch{map.hidden=true}
 }).catch(()=>{});
 </script>
 </body>
