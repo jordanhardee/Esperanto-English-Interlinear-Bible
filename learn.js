@@ -113,6 +113,17 @@ function wordSource(index,word){
  return typeof src==='string'&&/^word-audio\/[a-f0-9]{2}\/[a-f0-9]{64}\.mp3$/.test(src)?src:null
 }
 $('dict').addEventListener('close',()=>{wordMenuSerial++;wordPlayer.pause();wordPlayer.onerror=null;wordPlayer.removeAttribute('src')})
+// Choosing an English translation always shows the English text.
+const renderTranslation=$('translation').oninput
+$('translation').oninput=()=>{
+ if($('reading').value==='eo')$('reading').value='parallel'
+ if(!$('showASV').checked){$('showASV').checked=true;$('mode').value=$('showGloss').checked?'Beginner':'Intermediate'}
+ renderTranslation()
+ $('editionPick').value=$('translation').value
+}
+// The chapter heading shows the English translation as a picker of its own.
+$('editionPick').value=$('translation').value
+$('editionPick').onchange=()=>{$('translation').value=$('editionPick').value;$('translation').oninput()}
 $('mode').onchange=()=>{let m=$('mode').value;$('showASV').checked=m!=='Advanced';$('showGloss').checked=m==='Beginner';applySettings();save()}
 for(const id of ['showASV','showGloss'])$(id).oninput=()=>{applySettings();afterRender();save()}
 $('focus').onclick=()=>{closeSettings();$('focus').textContent=document.body.classList.toggle('quiet')?'Exit focus':'Focus'}

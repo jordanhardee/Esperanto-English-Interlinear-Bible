@@ -163,7 +163,13 @@ main{max-width:950px;padding-inline:clamp(10px,3vw,32px)}
 .heading h2{font-style:normal;font-variant:small-caps;letter-spacing:.04em}
 :is(#daily,#interlinear) .num{font:bold 15px Georgia,serif;border:0}
 :is(#daily,#interlinear) .asv{color:var(--muted)}
-[data-reading=en] .pair,[data-reading=eo] #settings label:has(#translation),
+#translationPicker{font-weight:600}
+#edition{display:none!important}
+.editions #editionPick{font:inherit;color:inherit;background:color-mix(in srgb,var(--paper) 70%,transparent);border:1px solid var(--line);border-radius:999px;min-height:0;height:auto;width:auto;max-width:100%;padding:1px 6px 1px 10px;margin:0 0 0 .5em;cursor:pointer;vertical-align:baseline}
+#settings #translationPicker{flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#settings #translationPicker select{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+#edition[hidden]+#editionPick{display:none}
+[data-reading=en] .pair,
 [data-reading=en] #settings label:has(#size),[data-reading=eo] #settings label:has(#englishSize),
 html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,#glossMode,#glossSize){display:none}
 [data-reading=en] :is(#daily,#interlinear) .asv{margin:0;color:var(--ink)}
@@ -185,6 +191,7 @@ html:not([data-reading=parallel]) #settings label:has(#mode,#showGloss,#showASV,
  #bannerText{width:58%;margin-right:40%}
  header h1{font-size:clamp(22px,6vw,32px);letter-spacing:.02em}
  .editions span{display:block;font-size:13px}
+ .editions #editionPick{font-size:13px;margin:4px 0 0}
  #londona:not([hidden])+#edition:before{content:none}
  .toolbar select,.views button{padding-inline:4px;font-size:15px}
  #passageBar{padding:6px;gap:4px}
