@@ -69,10 +69,10 @@ eval(js+`
  $('stop').onclick();tracks.clear()
  $('book').value='PSA';$('book').onchange();$('chapter').value='PSA 3';$('chapter').onchange()
  loadHosted([clip('PSA 3',1,8,true)])
- $('playHere').onclick();assert($('feedback').textContent.includes('not yet verified'))
- assert($('sectionRange').children[1].textContent.includes('unverified'))
+ $('playHere').onclick();assert(!$('feedback').textContent.includes('verified'))
+ assert.equal($('sectionRange').children[1].textContent,'Verses 1–8')
  $('stop').onclick()
- console.log('PASS VPS overlap cases, alternate clip choice and provisional notice')
+ console.log('PASS VPS overlap cases, alternate clip choice and provisional clips play without a warning')
  console.log('PASS hosted direct URLs, section playback, continuous chapter, missing clip, boundaries and media error')
 })().catch(e=>{console.error(e);process.exitCode=1});
 `)
