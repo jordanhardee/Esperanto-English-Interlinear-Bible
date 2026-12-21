@@ -50,13 +50,14 @@ function bookmarkResult(verse){
  remove.onclick=()=>{toggleBookmark(ref);shelf('marks')}
  row.append(open,remove);list.append(row)
 }
+function englishText(v){const t=$('translation').value;return t==='asv'?v.asv:t==='kjv'?v.kjv:v.web}
 function verseMenu(v){
  $('verse').value=String(+v.ref.split(':')[1]-1);save()
- $('vtitle').textContent=label(v.ref);$('reveal').textContent=($('translation').value==='asv'?v.asv:v.web)||'No main-text verse at this number.'
+ $('vtitle').textContent=label(v.ref);$('reveal').textContent=englishText(v)||'No main-text verse at this number.'
  if($('translation').value==='web'&&v.webRef)$('reveal').append(el('small',' · WEB '+label(v.webRef),'muted'))
  const webNoteReveal=$('webNoteReveal')
  webNoteReveal.replaceChildren()
- if($('translation').value!=='asv'){
+ if($('translation').value==='web'){
   const footnotes=webFootnoteList(v)
   if(footnotes)webNoteReveal.append(footnotes)
  }
@@ -151,10 +152,12 @@ let searchIndex
 function search(){
  list.replaceChildren();let q=fold($('query').value.trim())
  if(!q){$('matches').textContent='Search both languages, or enter a reference like John 3:16.';return}
- searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.web,v.asv,v.webRef?label(v.webRef):""] .map(fold))
+ searchIndex??=DATA.verses.map(v=>[label(v.ref),v.text,v.web,v.asv,v.webRef?label(v.webRef):"",v.kjv||""] .map(fold))
  let total=0
+ const preferred={asv:3,kjv:5}[$('translation').value]
  searchIndex.forEach((a,i)=>{let n=a.findIndex(s=>s.includes(q));if(n<0||++total>60)return
- let v=DATA.verses[i];result(v.ref,label(v.ref),(n===2||n===4)?v.web+(v.webRef?' (WEB '+label(v.webRef)+')':' (WEB)'):n===3?v.asv+' (ASV)':v.text)})
+ if(n>1&&preferred&&a[preferred].includes(q))n=preferred
+ let v=DATA.verses[i];result(v.ref,label(v.ref),(n===2||n===4)?v.web+(v.webRef?' (WEB '+label(v.webRef)+')':' (WEB)'):n===3?v.asv+' (ASV)':n===5?v.kjv+' (KJV)':v.text)})
  $('matches').textContent=total+(total===1?' match':' matches')+(total>60?' · first 60 shown':'')
 }
 $('query').oninput=search

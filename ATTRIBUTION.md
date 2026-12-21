@@ -58,6 +58,8 @@ All new choices are AI-assisted learning suggestions. An empty automatic queue m
 
 Esperanto and ASV 1901 text supplied from https://ebible.org/details.php?id=epo and https://ebible.org/details.php?id=eng-asv . All 16 empty ASV references are retained.
 
+The optional King James Version is the 1769 standardized text from https://ebible.org/details.php?id=eng-kjv2006 (eng-kjv2006_vpl.zip, public domain outside the United Kingdom, courtesy of CrossWire and eBible.org). A pinned snapshot is bundled in data/engkjv_vpl.txt.gz.part* and checked by SHA-256. Its 31,102 references match the Esperanto references one to one. Paragraph marks (¶) and the square brackets around translator-supplied italic words are removed for display; no words are changed.
+
 ESPDIC by Paul Denisowski via Zach Low (https://www.zachlow.com/), CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Definitions adapted to vocabulary glosses. The user-supplied Kaikki archive is stored as inputs/kaikki.zip. English Wiktionary contributors via https://kaikki.org/dictionary/Esperanto/ . See https://en.wiktionary.org/wiki/Category:Esperanto_lemmas and the respective headword's page history. Adapted lexical material, including selected senses, headword pronunciations, inflection matches and merged dictionary data, is shared under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Keep credits and notices with redistributions. No change to the Scripture texts.
 
 ReVo contributors, https://github.com/revuloj/revo-fonto/tree/57ef73a06f2464bc56e505e3e9a672895bebb2b5 (see sources/ReVo-LICENSE). To regenerate the compact lookup run python sources/import_revo.py with the extracted revo directory as its argument. A headword can lack English equivalents.
