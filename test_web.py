@@ -4,6 +4,7 @@ from web_layer import parse,MOVED,BLANKS
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
     assert z.testzip() is None
     d=json.JSONDecoder().raw_decode(z.read('Interactive.html').decode().split('const DATA=',1)[1])[0]
+    d['verses']=[v for v in d['verses'] if not v.get('ap')]  # the Apocrypha is checked by test_apocrypha.py
     source=parse()
     seen=set()
     for v in d['verses']:

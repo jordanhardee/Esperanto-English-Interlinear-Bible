@@ -4,6 +4,7 @@ from gloss_engine import Engine,PUNCT,morph
 P=pathlib.Path(__file__).resolve().parent
 ns={'__file__':str(P/'baseline_reader.py')};exec((P/'baseline_reader.py').read_text().split('pilot=')[0],ns)
 E=Engine(ns['lex'],ns['manual']); D=json.JSONDecoder().raw_decode((P/'index.html').read_text().split('const DATA=',1)[1])[0]
+D['verses']=[v for v in D['verses'] if not v.get('ap')]  # the Apocrypha is checked by test_apocrypha.py
 from linguistic import context
 from enrichment import names
 from gloss_engine import PUNCT

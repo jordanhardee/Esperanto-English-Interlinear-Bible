@@ -77,6 +77,11 @@ from web_layer import attach
 attach(data)
 import kjv_layer
 kjv_layer.attach(data)
+# The Apocrypha follows Revelation, with the KJV Apocrypha as its English.
+import apocrypha
+from reading import pick
+print(apocrypha.extend(data,dual,ids,entries,pick))
+data['entries']=[list(e) for e in entries]
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 assert json.loads(payload)==data
 (P/'index.html').write_text((P/'reader.html').read_text().replace('galilee.jpg','data:image/jpeg;base64,'+base64.b64encode((P/'galilee.jpg').read_bytes()).decode()).replace('__DATA__',payload))
