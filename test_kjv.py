@@ -8,7 +8,6 @@ source=parse()
 with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
     html=z.read('Interactive.html').decode()
     d=json.JSONDecoder().raw_decode(html.split('const DATA=',1)[1])[0]
-    d['verses']=[v for v in d['verses'] if not v.get('ap')]  # the Apocrypha is checked by test_apocrypha.py
     assert [v['ref'] for v in d['verses']]==list(source) and len(source)==31102
     for v in d['verses']:
         assert v['kjv']==source[v['ref']] and not re.search(r'[\[\]¶]',v['kjv'])
