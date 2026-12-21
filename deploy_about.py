@@ -1161,7 +1161,7 @@ WEB_NOTE_MODAL_OLD = """ const button=$('bookmark')
  paintBookmark(button,v.ref,true)"""
 WEB_NOTE_MODAL_NEW = """ const webNoteReveal=$('webNoteReveal')
  webNoteReveal.replaceChildren()
- if($('translation').value!=='asv'){
+ if($('translation').value==='web'){
   const footnotes=webFootnoteList(v)
   if(footnotes)webNoteReveal.append(footnotes)
  }

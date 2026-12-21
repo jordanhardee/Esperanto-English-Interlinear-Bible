@@ -18,5 +18,7 @@ else:
  validate_ribbon(ribbon.read_bytes())
 from web_layer import read_source
 read_source()
+import kjv_layer
+kjv_layer.read_source()
 run('upgrade.py');run('reader.py');run('pack.py')
 print('Built Biblio-By-Verse.zip. Extract its contents to a static web host.')
