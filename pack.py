@@ -68,7 +68,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
  assert b'id="biblio-sitebar"' in z.read('index.html') and b'id="biblio-reader-tools"' in z.read('index.html')
  assert b'id="biblio-about-link"' not in z.read('index.html') and b'30,839 verses' in z.read('about.html')
  assert b'id="biblio-theme-init"' in z.read('index.html') and b'id="biblio-footer"' in z.read('index.html')
- assert b'id="biblio-saved-menu"' in z.read('about.html') and b'id="biblio-reader-tools"' not in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html')
+ assert b'id="biblio-saved-menu"' in z.read('about.html') and b'id="biblio-reader-tools"' not in z.read('about.html') and b'Fork me on GitHub' in z.read('about.html') and b'id="biblio-visitors"' in z.read('about.html')
  assert b'id="biblio-github-ribbon"' not in z.read('index.html') and b'id="clearHistory"' in z.read('index.html')
  assert b'id="bookmarkAfter"' not in z.read('index.html') and b'function hasBookmark(ref)' in z.read('index.html')
  for page in ('faq.html',):

@@ -256,6 +256,7 @@ html[data-theme=burgundy] #biblio-sitebar{
 <p>In addition to the English verse-by-verse audiobook, I used local AI to identify verse boundaries in the original human recordings of the Esperanto Bible and split them into individual verse recordings. I used local AI to generate narration for the few verses for which a usable human recording was unavailable.</p>
 <p>My hope is that this is a full production-ready product for eager learners both of <span lang="eo">la Biblio kaj Esperanto</span>. But fair warning: I haven’t reviewed the whole thing, so if you find problems, please let me know! This project is open source and on <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible">GitHub</a>. You can <a href="https://github.com/jordanhardee/Esperanto-English-Interlinear-Bible/issues">report an issue here</a>.</p>
 <p>I was able to complete this project in a weekend, thanks to the online resources I found, <a href="https://chatgpt.com/">ChatGPT</a> and a spare VPS I wasn’t using.</p>
+<p class="note" id="biblio-visitors" hidden></p>
 <h2>Resources used in the creation of this project</h2>
 <ul class="resources">
 <li><a href="https://ebible.org/details.php?id=epo">La Sankta Biblio (Londona Biblio)</a> — Esperanto Bible text, public domain, via eBible.org.</li>
@@ -336,6 +337,14 @@ html[data-theme=burgundy] #biblio-sitebar{
   try{const url=new URL(location.href);url.search=params.toString();history.replaceState(null,'',url)}catch{}
  }
 })();
+</script>
+<script id="biblio-visitors-script">
+fetch('visitors.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(v=>{
+ const n=x=>Number(x).toLocaleString('en-US'),el=document.getElementById('biblio-visitors');
+ const since=new Date(v.since+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ el.textContent=`${n(v.total)} ${v.total==1?'visitor':'visitors'} since ${since} · ${n(v.today)} today. Counted from the server log, with no cookies or trackers.`;
+ el.hidden=false;
+}).catch(()=>{});
 </script>
 </body>
 </html>
