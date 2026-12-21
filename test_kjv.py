@@ -14,7 +14,7 @@ with zipfile.ZipFile('Biblio-By-Verse.zip') as z:
         assert v['kjv']==source[v['ref']] and not re.search(r'[\[\]¶]',v['kjv'])
         assert v['kjv'].split()==raw[v['ref']].replace('¶','').replace('[','').replace(']','').split()
     assert d['verses'][0]['kjv']=='In the beginning God created the heaven and the earth.'
-    assert '<option value="kjv">King James Version (1769)</option>' in html
+    assert '<option value="kjv">King James Version (KJV)</option>' in html and 'id="editionPick"' in html
     for name in z.namelist():
         if name.startswith('chapters/'):assert 'begotten Son, that whosoever believeth in him' not in z.read(name).decode()
 print('PASS full KJV source identity, markup removed, WEB stays default for the script-free pages')
